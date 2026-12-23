@@ -9,14 +9,11 @@ It is a static site: plain HTML, CSS and JavaScript, with no dependencies.
 - **On this computer:** double-click `index.html`. It opens in your browser; no setup needed.
 - **On your phone:** double-click `View on phone (same Wi-Fi).cmd`. The window shows an address such as `http://192.168.1.20:5254`; open it on any phone on the same Wi-Fi. Close the window to stop. (Needs Python, which is installed on this PC.)
 
-## Online (Cloudflare Pages)
+## Online (GitHub Pages)
 
-Cloudflare Pages builds the site from the `feature/254-mitumba-premium-frontend` branch on every push:
+Live at **https://baswet.github.io/254-mitumba-bales/**.
 
-- Build command: `node tools/build.mjs`
-- Output directory: `_site`
-
-`tools/build.mjs` bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/js/dist`) into `_site/`, so docs, tools and source files are never served. It works on Windows, macOS and Linux.
+Every push to `feature/254-mitumba-premium-frontend` publishes automatically through `.github/workflows/pages.yml`. The workflow runs `node tools/build.mjs`, which bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/js/dist`) into `_site/`, so docs, tools and source files are not part of the website. Progress shows under the repository's **Actions** tab.
 
 ## After changing the code
 

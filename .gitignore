@@ -13,5 +13,5 @@ __pycache__/
 Thumbs.db
 .env
 
-# Build output (Cloudflare Pages builds it from tools/build.mjs)
+# Build output (the GitHub Pages workflow builds it from tools/build.mjs)
 _site/

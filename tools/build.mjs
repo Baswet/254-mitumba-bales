@@ -1,4 +1,4 @@
-// Cross-platform build (Windows, macOS, Linux; used by Cloudflare Pages).
+// Cross-platform build (Windows, macOS, Linux; used by the GitHub Pages workflow).
 //   node tools/build.mjs            bundle the page scripts, then copy the public site into _site/
 //   node tools/build.mjs --no-bundle  copy only (uses the committed assets/js/dist)
 // Only the files a visitor needs are copied, so docs, tools, research notes and JS source
@@ -23,7 +23,7 @@ for (const dir of ['assets/css', 'assets/img', 'assets/js/dist']) {
   if (existsSync(join(root, dir))) cpSync(join(root, dir), join(out, dir), { recursive: true });
 }
 
-// Basic security headers for Cloudflare Pages (ignored when opened locally).
+// Security headers file (used by hosts that support _headers; harmless elsewhere).
 writeFileSync(join(out, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
