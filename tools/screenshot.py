@@ -1,0 +1,77 @@
+"""Full-page screenshots of the local site with headless Microsoft Edge.
+
+Usage:  python tools/screenshot.py [base_url]
+Needs the site served locally first, e.g.  python -m http.server 5254
+Writes PNGs to docs/screenshots/.
+"""
+import subprocess, sys, os
+from PIL import Image
+
+EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5254/"
+OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "screenshots")
+PAPER = (255, 251, 245)
+
+SHOTS = [
+    ("home-1440", "index.html", 1440),
+    ("home-1280", "index.html", 1280),
+    ("home-1024", "index.html", 1024),
+    ("home-768", "index.html", 768),
+    ("home-430", "index.html", 430),
+    ("home-390", "index.html", 390),
+    ("home-375", "index.html", 375),
+    ("home-360", "index.html", 360),
+    ("shop-1440", "shop.html", 1440),
+    ("shop-1024", "shop.html", 1024),
+    ("shop-390", "shop.html", 390),
+    ("category-kids-1440", "category.html?c=kids", 1440),
+    ("category-shoes-390", "category.html?c=shoes", 390),
+    ("category-men-1280", "category.html?c=men", 1280),
+    ("product-1440", "product.html?id=creme-ladies-jeans-bale", 1440),
+    ("product-1280", "product.html?id=unisex-designer-sneakers-bale", 1280),
+    ("product-768", "product.html?id=premium-children-tshirts-bale", 768),
+    ("product-390", "product.html?id=creme-ladies-jeans-bale", 390),
+    ("new-arrivals-1440", "new-arrivals.html", 1440),
+    ("most-watched-1440", "best-sellers.html", 1440),
+    ("about-1440", "about.html", 1440),
+    ("contact-1440", "contact.html", 1440),
+    ("contact-375", "contact.html", 375),
+    ("basket-empty-1280", "basket.html", 1280),
+]
+
+
+def crop(path, mobile):
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    bottom = h - (90 if mobile else 0)
+    y = bottom - 150
+    while y > 0:
+        row = [px[x, y] for x in range(0, w, max(1, w // 40))]
+        if any(abs(r - PAPER[0]) + abs(g - PAPER[1]) + abs(b - PAPER[2]) > 12 and min(r, g, b) < 235 and max(r, g, b) > 0 for r, g, b in row):
+            break
+        y -= 1
+    im.crop((0, 0, w, min(h, y + 2))).save(path, optimize=True)
+
+
+def main(only=None):
+    import shutil
+    shutil.rmtree(os.path.join(os.environ.get('TEMP', '.'), 'mb254-shot'), ignore_errors=True)
+    os.makedirs(OUT, exist_ok=True)
+    for name, page, width in SHOTS:
+        if only and only not in name:
+            continue
+        path = os.path.abspath(os.path.join(OUT, name + ".png"))
+        narrow = True
+        url = f"{BASE}tools/frame.html?w={width}&src={page.replace('?', '%3F').replace('&', '%26')}" if narrow else BASE + page
+        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--disk-cache-size=1", f"--user-data-dir={os.path.join(os.environ.get('TEMP', '.'), 'mb254-shot')}",
+                        f"--window-size={max(width, 600)},18000", "--virtual-time-budget=5000", f"--screenshot={path}", url],
+                       check=True, capture_output=True)
+        if narrow:
+            Image.open(path).crop((0, 0, width, 18000)).save(path)
+        crop(path, False)
+        print(name, Image.open(path).size)
+
+
+if __name__ == "__main__":
+    main(sys.argv[2] if len(sys.argv) > 2 else None)

@@ -1,0 +1,37 @@
+// Verified business information for 254 Mitumba Bales.
+// Source notes live in docs/research-inventory.md. Edit here only; every page reads from this file.
+
+export const BUSINESS = {
+  name: '254 Mitumba Bales',
+  tradingName: 'Bennar 254 Mitumba Bales',
+  tagline: 'Wholesale mitumba bales from Gikomba',
+  // Phone appears both on the public business listing and in the TikTok bio (@254mitumbabales).
+  phoneDisplay: '+254 716 362 516',
+  phoneLocal: '0716 362 516',
+  phoneTel: '+254716362516',
+  // TikTok captions invite customers to "call, text or WhatsApp 0716362516".
+  whatsapp: '254716362516',
+  // Email is published on the business listing only. It has not yet been seen on the
+  // business's own social profiles, so the site labels it as "listed".
+  email: '254mitumbabales@gmail.com',
+  emailVerifiedOnOwnProfiles: false,
+  location: {
+    market: 'Gikomba Market',
+    building: 'Platinum 7 Building, 3rd Floor, Room T4',
+    city: 'Nairobi',
+    country: 'Kenya',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gikomba+Market+Nairobi',
+  },
+  social: {
+    tiktok: { handle: '@254mitumbabales', url: 'https://www.tiktok.com/@254mitumbabales' },
+    instagram: { handle: '@bennar_254_mitumba_bales', url: 'https://www.instagram.com/bennar_254_mitumba_bales' },
+  },
+  // Snapshot of the public TikTok profile, read on 23 Dec 2026.
+  tiktokStats: { followers: '320.3K', likes: '5.3M', asOf: '23 Dec 2026' },
+  // What the business itself advertises about delivery. Individual product posts say
+  // "free delivery"; no delivery areas, times or fees beyond that have been published.
+  deliveryNote:
+    'Several bale adverts on our TikTok say "free delivery". Delivery area, timing and any charges are confirmed with you on WhatsApp or by phone before you pay.',
+  paymentNote:
+    'No payment is taken on this website. Payment is agreed directly with 254 Mitumba Bales when your order is confirmed.',
+};

@@ -1,0 +1,14 @@
+# Third-party reference images (Pinterest): kept local, sources listed in design-references/README.md
+design-references/**/*.jpg
+design-references/**/*.jpeg
+design-references/**/*.png
+design-references/**/*.gif
+design-references/**/*.webp
+
+# Local tooling
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env

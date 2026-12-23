@@ -1,0 +1,64 @@
+import { CATALOGUE_AS_OF } from '../data/catalogue.js';
+
+export const ksh = (n) => (n == null ? null : 'KSh ' + Number(n).toLocaleString('en-KE'));
+
+export const esc = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const compact = (n) =>
+  n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(n);
+
+export const formatDate = (iso) =>
+  new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+// "New" means posted within 30 days of the catalogue snapshot date, never a manual label.
+export const NEW_WINDOW_DAYS = 30;
+export const isNew = (p) => {
+  const ref = new Date(CATALOGUE_AS_OF + 'T00:00:00');
+  const posted = new Date(p.postedAt + 'T00:00:00');
+  return (ref - posted) / 864e5 <= NEW_WINDOW_DAYS;
+};
+
+export const piecesLabel = (p) =>
+  p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
+
+export const AVAILABILITY = {
+  'in-stock': { label: 'In stock', tone: 'ok' },
+  confirm: { label: 'Ask to confirm stock', tone: 'ask' },
+  'sold-out': { label: 'Sold out', tone: 'out' },
+};
+
+export const productUrl = (p) => `product.html?id=${encodeURIComponent(p.id)}`;
+export const categoryUrl = (slug) => `category.html?c=${encodeURIComponent(slug)}`;
+export const tiktokUrl = (p) => (p.video ? `https://www.tiktok.com/@254mitumbabales/video/${p.video.id}` : null);
+
+export const qs = (sel, root = document) => root.querySelector(sel);
+export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+export function announce(msg) {
+  let live = document.getElementById('live-region');
+  if (!live) {
+    live = document.createElement('div');
+    live.id = 'live-region';
+    live.className = 'sr-only';
+    live.setAttribute('aria-live', 'polite');
+    document.body.append(live);
+  }
+  live.textContent = '';
+  setTimeout(() => (live.textContent = msg), 30);
+}
+
+export function toast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    document.body.append(t);
+  }
+  t.textContent = msg;
+  t.classList.add('is-on');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('is-on'), 2600);
+}

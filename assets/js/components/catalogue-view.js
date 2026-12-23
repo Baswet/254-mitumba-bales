@@ -1,0 +1,210 @@
+// Searchable, filterable product grid used by Shop, Category, New Arrivals and Most Watched.
+// Every filter is built from the data actually present, so no filter is ever decorative:
+// a filter group appears only when the catalogue has values for it.
+import { CATEGORIES, categoryBySlug } from '../data/categories.js';
+import { productCard } from './product-card.js';
+import { I } from './icons.js';
+import { esc, ksh, isNew, qs, qsa, announce, AVAILABILITY } from '../lib/util.js';
+import { generalLink } from '../lib/whatsapp.js';
+
+const SORTS = {
+  newest: { label: 'Newest first', fn: (a, b) => b.postedAt.localeCompare(a.postedAt) },
+  'price-asc': { label: 'Price: low to high', fn: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) },
+  'price-desc': { label: 'Price: high to low', fn: (a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity) },
+  watched: { label: 'Most watched on TikTok', fn: (a, b) => (b.video?.views || 0) - (a.video?.views || 0) },
+};
+
+const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '');
+
+export function matchesQuery(p, q) {
+  if (!q) return true;
+  const hay = norm([p.name, p.code, p.grade, p.description, p.sizes, p.origin, categoryBySlug(p.category)?.name, ...(p.highlights || [])].join(' '));
+  return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w) || hay.includes(w.replace(/s$/, '')));
+}
+
+/**
+ * @param {HTMLElement} root
+ * @param {object} o
+ * @param {Array} o.products base product list
+ * @param {string} [o.lockCategory] hide the category filter and keep this category
+ * @param {string} [o.defaultSort]
+ * @param {string} [o.emptyText]
+ */
+export function mountCatalogue(root, o) {
+  const base = o.products.filter((p) => p.published !== false && (!o.lockCategory || p.category === o.lockCategory));
+  const params = new URLSearchParams(location.search);
+  const grades = [...new Set(base.map((p) => p.grade).filter(Boolean))].sort();
+  const origins = [...new Set(base.map((p) => p.origin).filter(Boolean))];
+  const hasWeight = base.some((p) => p.weightKg);
+  const priced = base.filter((p) => p.price != null).map((p) => p.price);
+  const cats = CATEGORIES.filter((c) => base.some((p) => p.category === c.slug));
+  const avails = [...new Set(base.map((p) => p.availability))];
+
+  const group = (title, body, open = true) =>
+    `<details class="fgroup" ${open ? 'open' : ''}><summary>${title}${I.chevron}</summary><div class="fgroup__body">${body}</div></details>`;
+  const check = (name, value, label, count) =>
+    `<label class="fcheck"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="fcheck__box" aria-hidden="true">${I.check}</span><span>${esc(label)}</span>${count != null ? `<small>${count}</small>` : ''}</label>`;
+
+  root.innerHTML = `
+<div class="catalog ${base.length ? '' : 'catalog--empty'}">
+  <div class="catalog__filters" id="filters-panel">
+    <div class="catalog__filters-head only-mobile"><h2 class="h-card">Filter bales</h2><button class="icon-btn" type="button" data-filters-close aria-label="Close filters">${I.close}</button></div>
+    <form class="filters" id="filters" aria-label="Filter bales">
+      <div class="filters__search">
+        <label for="f-q" class="flabel">Search name, code or category</label>
+        <div class="finput">${I.search}<input id="f-q" name="q" type="search" placeholder="e.g. jeans, 254-SN-02" value="${esc(params.get('q') || '')}"></div>
+      </div>
+      ${!o.lockCategory && cats.length > 1 ? group('Category', cats.map((c) => check('category', c.slug, c.name, base.filter((p) => p.category === c.slug).length)).join('')) : ''}
+      ${grades.length ? group('Grade', grades.map((g) => check('grade', g, g, base.filter((p) => p.grade === g).length)).join('') + check('grade', '__none', 'Not stated', base.filter((p) => !p.grade).length)) : ''}
+      ${priced.length ? group('Price (KSh)', `
+        <div class="frange">
+          <label><span class="sr-only">Minimum price</span><input name="min" type="number" inputmode="numeric" min="0" step="1000" placeholder="Min"></label>
+          <span aria-hidden="true">–</span>
+          <label><span class="sr-only">Maximum price</span><input name="max" type="number" inputmode="numeric" min="0" step="1000" placeholder="Max"></label>
+        </div>
+        <div class="fpills">
+          <button type="button" class="pill" data-price="0-30000">Under 30K</button>
+          <button type="button" class="pill" data-price="30000-40000">30K–40K</button>
+          <button type="button" class="pill" data-price="40000-">40K+</button>
+        </div>
+        ${check('priced', '1', 'Only bales with a published price')}`) : ''}
+      ${hasWeight ? group('Weight (kg)', `<div class="frange"><input name="wmin" type="number" placeholder="Min"><span>–</span><input name="wmax" type="number" placeholder="Max"></div>`) : ''}
+      ${origins.length ? group('Origin', origins.map((x) => check('origin', x, x, base.filter((p) => p.origin === x).length)).join('')) : ''}
+      ${group('Availability', avails.map((a) => check('avail', a, AVAILABILITY[a].label, base.filter((p) => p.availability === a).length)).join(''))}
+      ${group('More', check('video', '1', 'Has a bale video', base.filter((p) => p.video).length) + check('new', '1', 'New arrivals (last 30 days)', base.filter(isNew).length))}
+      <button type="reset" class="btn btn--ghost btn--block">Reset filters</button>
+    </form>
+    <div class="catalog__filters-foot only-mobile"><button type="button" class="btn btn--dark btn--block" data-filters-close>Show <span data-count-inline>0</span> bales</button></div>
+  </div>
+  <div class="catalog__main">
+    <div class="catalog__bar">
+      <p class="catalog__count" aria-live="polite"><strong data-count>0</strong> <span data-count-word>bales</span></p>
+      <div class="catalog__chips" data-chips></div>
+      <button type="button" class="btn btn--ghost btn--sm only-mobile" data-filters-open aria-controls="filters-panel">${I.filter} Filters <span class="count count--inline" data-filter-n hidden></span></button>
+      <label class="sort"><span>Sort</span>
+        <select name="sort" form="filters" aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select>
+      </label>
+    </div>
+    <div class="grid grid--catalog" data-grid></div>
+  </div>
+</div>`;
+
+  const form = qs('#filters', root);
+  const grid = qs('[data-grid]', root);
+  const sortSel = qs('select[name="sort"]', root);
+  const panel = qs('#filters-panel', root);
+
+  // Initial state from URL (category, sort, new, video).
+  sortSel.value = params.get('sort') && SORTS[params.get('sort')] ? params.get('sort') : o.defaultSort || 'newest';
+  params.getAll('category').forEach((c) => { const el = qs(`input[name="category"][value="${CSS.escape(c)}"]`, form); el && (el.checked = true); });
+  ['video', 'new'].forEach((k) => { if (params.get(k)) { const el = qs(`input[name="${k}"]`, form); el && (el.checked = true); } });
+
+  function state() {
+    const fd = new FormData(form);
+    return {
+      q: (fd.get('q') || '').trim(),
+      category: fd.getAll('category'),
+      grade: fd.getAll('grade'),
+      min: fd.get('min') ? Number(fd.get('min')) : null,
+      max: fd.get('max') ? Number(fd.get('max')) : null,
+      priced: fd.get('priced') === '1',
+      origin: fd.getAll('origin'),
+      avail: fd.getAll('avail'),
+      video: fd.get('video') === '1',
+      isnew: fd.get('new') === '1',
+      sort: sortSel.value,
+    };
+  }
+
+  function apply() {
+    const s = state();
+    const priceActive = s.min != null || s.max != null;
+    let list = base.filter((p) =>
+      (!o.lockCategory || p.category === o.lockCategory) &&
+      matchesQuery(p, s.q) &&
+      (!s.category.length || s.category.includes(p.category)) &&
+      (!s.grade.length || s.grade.includes(p.grade || '__none')) &&
+      (!priceActive || (p.price != null && (s.min == null || p.price >= s.min) && (s.max == null || p.price <= s.max))) &&
+      (!s.priced || p.price != null) &&
+      (!s.origin.length || s.origin.includes(p.origin)) &&
+      (!s.avail.length || s.avail.includes(p.availability)) &&
+      (!s.video || p.video) &&
+      (!s.isnew || isNew(p))
+    );
+    list = list.sort(SORTS[s.sort].fn);
+
+    qs('[data-count]', root).textContent = list.length;
+    qs('[data-count-word]', root).textContent = list.length === 1 ? 'bale' : 'bales';
+    qsa('[data-count-inline]', root).forEach((el) => (el.textContent = list.length));
+
+    // Active filter chips.
+    const chips = [];
+    if (s.q) chips.push(['q', '', `“${s.q}”`]);
+    s.category.forEach((c) => chips.push(['category', c, categoryBySlug(c).name]));
+    s.grade.forEach((g) => chips.push(['grade', g, g === '__none' ? 'Grade not stated' : g]));
+    if (priceActive) chips.push(['price', '', `${s.min != null ? ksh(s.min) : 'Any'} – ${s.max != null ? ksh(s.max) : 'any'}`]);
+    if (s.priced) chips.push(['priced', '1', 'Has price']);
+    s.origin.forEach((x) => chips.push(['origin', x, x]));
+    s.avail.forEach((a) => chips.push(['avail', a, AVAILABILITY[a].label]));
+    if (s.video) chips.push(['video', '1', 'Has video']);
+    if (s.isnew) chips.push(['new', '1', 'New']);
+    qs('[data-chips]', root).innerHTML = chips
+      .map(([n, v, l]) => `<button type="button" class="chip" data-chip="${n}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ${I.close}</button>`)
+      .join('');
+    const fn = qs('[data-filter-n]', root);
+    fn.textContent = chips.length;
+    fn.hidden = !chips.length;
+
+    grid.innerHTML = list.length
+      ? list.map((p) => productCard(p)).join('')
+      : `<div class="empty empty--wide"><div class="empty__art">${I.search}</div>
+          <p><strong>${o.emptyText || 'No bales match these filters.'}</strong></p>
+          <p>Stock changes daily in Gikomba. Ask us what we have right now.</p>
+          <div class="empty__actions">${base.length ? '<button type="button" class="btn btn--ghost" data-reset>Reset filters</button>' : '<a class="btn btn--ghost" href="shop.html">See all bales</a>'}
+          <a class="btn btn--wa" target="_blank" rel="noopener" href="${generalLink(`Hello 254 Mitumba Bales, I am looking for ${s.q || (o.lockCategory ? categoryBySlug(o.lockCategory).name.toLowerCase() : 'a bale')}. What do you have?`)}">${I.whatsapp} Ask on WhatsApp</a></div></div>`;
+
+    // Reflect the main state in the URL so results can be shared.
+    const u = new URL(location.href);
+    ['q', 'category', 'sort', 'video', 'new'].forEach((k) => u.searchParams.delete(k));
+    if (s.q) u.searchParams.set('q', s.q);
+    if (!o.lockCategory) s.category.forEach((c) => u.searchParams.append('category', c));
+    if (s.sort !== (o.defaultSort || 'newest')) u.searchParams.set('sort', s.sort);
+    if (s.video) u.searchParams.set('video', '1');
+    if (s.isnew) u.searchParams.set('new', '1');
+    history.replaceState(null, '', u);
+    return list.length;
+  }
+
+  let t;
+  form.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 120); });
+  form.addEventListener('change', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => setTimeout(() => { form.q.value = ''; sortSel.value = o.defaultSort || 'newest'; announce(`Filters reset. ${apply()} bales.`); }));
+  sortSel.addEventListener('change', apply);
+
+  root.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-price]');
+    if (pill) {
+      const [a, b] = pill.dataset.price.split('-');
+      form.min.value = a; form.max.value = b || '';
+      apply();
+    }
+    const chip = e.target.closest('[data-chip]');
+    if (chip) {
+      const n = chip.dataset.chip, v = chip.dataset.v;
+      if (n === 'q') form.q.value = '';
+      else if (n === 'price') { form.min.value = ''; form.max.value = ''; }
+      else { const el = qs(`input[name="${n}"][value="${CSS.escape(v)}"]`, form); el && (el.checked = false); }
+      apply();
+    }
+    if (e.target.closest('[data-reset]')) form.reset();
+    if (e.target.closest('[data-filters-open]')) { panel.classList.add('is-open'); document.body.classList.add('no-scroll'); qs('input', panel).focus(); }
+    if (e.target.closest('[data-filters-close]')) { panel.classList.remove('is-open'); document.body.classList.remove('no-scroll'); qs('[data-filters-open]', root).focus(); }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { panel.classList.remove('is-open'); document.body.classList.remove('no-scroll'); } });
+
+  // Keep the header search in step when searching from the header while on this page.
+  qsa('.search input[name="q"]').forEach((i) => i.closest('form').addEventListener('submit', (e) => { e.preventDefault(); form.q.value = i.value; apply(); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+
+  apply();
+}
