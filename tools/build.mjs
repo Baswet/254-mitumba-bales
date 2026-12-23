@@ -1,0 +1,35 @@
+// Cross-platform build (Windows, macOS, Linux; used by Cloudflare Pages).
+//   node tools/build.mjs            bundle the page scripts, then copy the public site into _site/
+//   node tools/build.mjs --no-bundle  copy only (uses the committed assets/js/dist)
+// Only the files a visitor needs are copied, so docs, tools, research notes and JS source
+// are never served. tools/build.cmd (double-click on Windows) still only re-bundles.
+import { execSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, '_site');
+
+if (!process.argv.includes('--no-bundle')) {
+  const pages = readdirSync(join(root, 'assets/js/pages')).filter((f) => f.endsWith('.js')).map((f) => `assets/js/pages/${f}`);
+  execSync(`npx --yes esbuild@0.24.0 ${pages.join(' ')} --bundle --format=iife --target=es2019 --minify --outdir=assets/js/dist`, { cwd: root, stdio: 'inherit' });
+}
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out);
+for (const f of readdirSync(root)) if (f.endsWith('.html')) cpSync(join(root, f), join(out, f));
+for (const dir of ['assets/css', 'assets/img', 'assets/js/dist']) {
+  if (existsSync(join(root, dir))) cpSync(join(root, dir), join(out, dir), { recursive: true });
+}
+
+// Basic security headers for Cloudflare Pages (ignored when opened locally).
+writeFileSync(join(out, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+`);
+
+const count = (d) => readdirSync(d, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? count(join(d, e.name)) : 1), 0);
+console.log(`Built _site/ with ${count(out)} files.`);

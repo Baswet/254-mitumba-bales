@@ -12,3 +12,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .env
+
+# Build output (Cloudflare Pages builds it from tools/build.mjs)
+_site/

@@ -9,6 +9,15 @@ It is a static site: plain HTML, CSS and JavaScript, with no dependencies.
 - **On this computer:** double-click `index.html`. It opens in your browser; no setup needed.
 - **On your phone:** double-click `View on phone (same Wi-Fi).cmd`. The window shows an address such as `http://192.168.1.20:5254`; open it on any phone on the same Wi-Fi. Close the window to stop. (Needs Python, which is installed on this PC.)
 
+## Online (Cloudflare Pages)
+
+Cloudflare Pages builds the site from the `feature/254-mitumba-premium-frontend` branch on every push:
+
+- Build command: `node tools/build.mjs`
+- Output directory: `_site`
+
+`tools/build.mjs` bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/js/dist`) into `_site/`, so docs, tools and source files are never served. It works on Windows, macOS and Linux.
+
 ## After changing the code
 
 The pages load bundled scripts from `assets/js/dist/` so they work without a server. After editing anything in `assets/js/`, rebuild them by double-clicking `tools/build.cmd` (needs Node.js).
