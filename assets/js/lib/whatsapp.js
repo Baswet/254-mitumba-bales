@@ -4,7 +4,9 @@ import { ksh, piecesLabel } from './util.js';
 
 const link = (text) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 
+// Only share a link when the site is actually online (not opened from a file on this computer).
 const pageUrl = (p) => {
+  if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) return '';
   try {
     return new URL(`product.html?id=${encodeURIComponent(p.id)}`, location.href).href;
   } catch {

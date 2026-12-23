@@ -2,15 +2,16 @@
 
 A colourful wholesale catalogue for **254 Mitumba Bales** (Bennar 254 Mitumba Bales), Platinum 7 Building, Gikomba Market, Nairobi. Customers browse bales, watch the bale video, add bales to a basket and send the exact order on WhatsApp.
 
-It is a static site: plain HTML, CSS and JavaScript modules, with no build step and no dependencies.
+It is a static site: plain HTML, CSS and JavaScript, with no dependencies.
 
-## Run it locally
+## View it
 
-```powershell
-python -m http.server 5254
-```
+- **On this computer:** double-click `index.html`. It opens in your browser; no setup needed.
+- **On your phone:** double-click `View on phone (same Wi-Fi).cmd`. The window shows an address such as `http://192.168.1.20:5254`; open it on any phone on the same Wi-Fi. Close the window to stop. (Needs Python, which is installed on this PC.)
 
-Then open http://localhost:5254. It has to be served over http, because ES modules do not load from `file://`.
+## After changing the code
+
+The pages load bundled scripts from `assets/js/dist/` so they work without a server. After editing anything in `assets/js/`, rebuild them by double-clicking `tools/build.cmd` (needs Node.js).
 
 ## Pages
 
@@ -37,7 +38,8 @@ assets/
   js/lib/                     basket (localStorage), WhatsApp messages, helpers
   js/components/              header/footer, product card, catalogue + filters,
                               bale illustration, icons, contact cards
-  js/pages/                   one small script per page
+  js/pages/                   one small script per page (source)
+  js/dist/                    bundled page scripts the HTML loads (built by tools/build.cmd)
 docs/
   research-inventory.md       what was verified and where each product came from
   design-reference-comparison.md
