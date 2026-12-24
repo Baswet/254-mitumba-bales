@@ -1,6 +1,6 @@
 # Business research and product inventory
 
-Researched on 23 December 2026.
+Researched on 23 December 2026. **Updated on 24 December:** the Facebook page was found and photos were added, so sections 1 (Facebook), 3 and 4 are replaced by [frontend-research-december-2026.md](frontend-research-december-2026.md) and `media-register.csv`.
 
 ## 1. Business identity: verified
 

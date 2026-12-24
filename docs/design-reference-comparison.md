@@ -1,10 +1,12 @@
 # Reference comparison
 
+> This describes the first version, which used drawn bales. The photo-led redesign is in [frontend-research-december-2026.md](frontend-research-december-2026.md).
+
 Each row pairs a saved Pinterest reference (see `design-references/README.md` for the links; the images are local only) with the implementation screenshot in `docs/screenshots/`. Side-by-side images are in `design-references/comparisons/` on the research machine.
 
 The main difference everywhere: the references use fashion photography and the implementation uses **drawn bale illustrations**, because no business photographs have permission to be used yet (see `docs/research-inventory.md`). The layouts are built so that real photos drop into the same 4:5 frames.
 
-## 01: Colourful homepage (AFTERGLOW) → `home-1440.png`
+## 01: Colourful homepage (AFTERGLOW) → `home-1440.jpg`
 Source: https://www.pinterest.com/pin/936889528754295565/ · Section: homepage
 
 | Feature reproduced | Implementation |
@@ -22,7 +24,7 @@ Source: https://www.pinterest.com/pin/936889528754295565/ · Section: homepage
 Corrections made after comparing: the lime swoosh first covered the eyebrow text, so it moved to the bottom-left. The hero's main card price tag was hidden under the right card, so the tag now stacks within the left 62% of the card.
 Remaining difference: no people photography; mood tiles use garment shapes, not photos.
 
-## 02: Premium homepage structure (VELORA) → `home-1280.png`
+## 02: Premium homepage structure (VELORA) → `home-1280.jpg`
 Source: https://www.pinterest.com/pin/1148980923713779317/ · Section: header, categories, promo row
 
 | Feature reproduced | Implementation |
@@ -34,7 +36,7 @@ Source: https://www.pinterest.com/pin/1148980923713779317/ · Section: header, c
 
 Correction made: the category tiles first left an orphan tile in a 2+4+1 layout. They now sit 3 + 4 on desktop and 1 + 2×3 on mobile.
 
-## 04: Product page (ASTRO) → `product-1440.png`, `product-1280.png`, `product-390.png`
+## 04: Product page (ASTRO) → `product-1440.jpg`, `product-1280.jpg`, `product-390.jpg`
 Source: https://www.pinterest.com/pin/1112529914223354162/ · Section: product details
 
 | Feature reproduced | Implementation |
@@ -47,7 +49,7 @@ Source: https://www.pinterest.com/pin/1112529914223354162/ · Section: product d
 
 Corrections made: the order panel overflowed its card at 1440px (quantity and button row), so the row was made shrinkable and the button allowed to wrap. An odd spec cell left an empty grey square, so the last odd cell now spans both columns. Video-count pills collided with the category icon on cards, so the icon badge now appears only on hero art.
 
-## 05: Marketplace grid and basket panel (Shopora) → `shop-1440.png`
+## 05: Marketplace grid and basket panel (Shopora) → `shop-1440.jpg`
 Source: https://www.pinterest.com/pin/139259813454551635/ · Section: catalogue and basket
 
 | Feature reproduced | Implementation |
@@ -58,7 +60,7 @@ Source: https://www.pinterest.com/pin/139259813454551635/ · Section: catalogue 
 
 Correction made: on category pages the filter counts first came from the whole catalogue. They are now scoped to the category, and empty categories hide the filters.
 
-## 06: Mobile shop (UrbanFit) → `home-390.png`, `shop-390.png`, `product-390.png`
+## 06: Mobile shop (UrbanFit) → `home-390.jpg`, `shop-390.jpg`, `product-390.jpg`
 Source: https://www.pinterest.com/pin/266064290483300912/ · Section: mobile layouts
 
 | Feature reproduced | Implementation |

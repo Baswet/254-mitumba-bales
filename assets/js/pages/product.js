@@ -38,8 +38,8 @@ function render(p) {
   );
   root.style.cssText = `--c-bg:${t.bg};--c-ink:${t.ink};--c-deep:${t.deep};--c-pop:${t.pop}`;
 
-  // Gallery views: real photos when present, else three illustration views; plus the video.
-  const views = hasPhotos(p) ? p.images.map((_, i) => ({ type: 'img', i })) : [0, 1, 2].map((i) => ({ type: 'img', i }));
+  // Gallery views: the bale's photos (or one store photo), plus the video.
+  const views = hasPhotos(p) ? p.images.map((_, i) => ({ type: 'img', i })) : [{ type: 'img', i: 0 }];
   if (p.video) views.push({ type: 'video' });
 
   const spec = (k, v, muted) => `<div><dt>${k}</dt><dd ${muted ? 'class="muted"' : ''}>${v}</dd></div>`;
@@ -110,7 +110,7 @@ function render(p) {
     <section class="panel" aria-labelledby="hl-title">
       <h2 id="hl-title">What’s in this bale</h2>
       <ul class="ticks">${(p.highlights || []).map((h) => `<li>${I.check}<span>${esc(h)}</span></li>`).join('')}</ul>
-      <p class="source">Details come from our TikTok post of ${formatDate(p.postedAt)}${p.video ? `: <a href="${tiktokUrl(p)}" target="_blank" rel="noopener">watch it on TikTok</a> (${compact(p.video.views)} views)` : ''}. Weight and anything marked “Not stated” are confirmed when you order.</p>
+      <p class="source">Details come from our ${p.video ? 'TikTok' : 'Facebook'} post of ${formatDate(p.postedAt)}: <a href="${p.video ? tiktokUrl(p) : p.sourceUrl}" target="_blank" rel="noopener">see the post</a>${p.video?.views ? ` (${compact(p.video.views)} views)` : ''}. Weight and anything marked “Not stated” are confirmed when you order.</p>
     </section>
     <section class="panel" aria-labelledby="dl-title" style="background:var(--c-bg);box-shadow:none">
       <h2 id="dl-title">Ordering this bale</h2>
@@ -136,12 +136,12 @@ function render(p) {
   // Gallery behaviour.
   const main = qs('[data-main]', root);
   const badges = `<div class="gallery__badges">${p.grade ? `<span class="badge badge--grade">${esc(p.grade)}</span>` : ''}${p.video ? `<span class="badge">${I.play} Video</span>` : ''}</div>`;
-  const note = hasPhotos(p) ? '' : `<p class="gallery__note">${I.info}<span>Illustration. The real bale is in the video${p.video ? '' : ' we can send on WhatsApp'}; photos will be added here.</span></p>`;
+  const note = `<p class="gallery__note">${I.info}<span>${hasPhotos(p) ? 'Photo from our own posts. Pieces differ from bale to bale.' : `A photo of our bales, not this exact one. ${p.video ? 'The video shows this bale.' : 'Ask us for photos.'}`}</span></p>`;
   function show(n) {
     const v = views[n];
     qsa('[data-view]', root).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === n)));
     if (v.type === 'video') {
-      main.innerHTML = `<button type="button" class="video-poster" data-play><span class="video-poster__btn">${I.play}</span><strong>Watch the bale</strong><small>Plays our TikTok video of this bale (${compact(p.video.views)} views). Loads from TikTok.</small></button>`;
+      main.innerHTML = `<button type="button" class="video-poster" data-play>${productMedia(p)}<span class="video-poster__btn">${I.play}</span><strong>Watch the bale</strong><small>Plays our TikTok video of this bale ${p.video.views ? ` (${compact(p.video.views)} views)` : ''}. Loads from TikTok.</small></button>`;
     } else {
       main.innerHTML = badges + productMedia(p, { index: v.i, eager: n === 0 }) + note;
     }

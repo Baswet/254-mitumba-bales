@@ -4,7 +4,7 @@ import { BUSINESS } from '../data/business.js';
 import { CATEGORIES } from '../data/categories.js';
 import { productById } from '../data/catalogue.js';
 import { I } from './icons.js';
-import { iconSvg, productMedia } from './bale-art.js';
+import { iconSvg, pic, productMedia } from './bale-art.js';
 import { basket } from '../lib/basket.js';
 import { esc, ksh, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
@@ -12,7 +12,7 @@ import { generalLink } from '../lib/whatsapp.js';
 const NAV = [
   { href: 'shop.html', label: 'Shop all', key: 'shop' },
   { href: 'new-arrivals.html', label: 'New arrivals', key: 'new' },
-  { href: 'best-sellers.html', label: 'Most watched', key: 'best' },
+  { href: 'inside-the-bales.html', label: 'Inside the Bales', key: 'videos' },
   { href: 'about.html', label: 'About', key: 'about' },
   { href: 'contact.html', label: 'Contact', key: 'contact' },
 ];
@@ -44,7 +44,7 @@ function header(active) {
         <div class="mega" id="mega">
           ${CATEGORIES.map(
             (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}" style="--c-bg:${c.theme.bg};--c-ink:${c.theme.ink}">
-              <span class="mega__icon">${iconSvg(c.icon)}</span><span><strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></span></a>`
+              <span class="mega__icon">${pic(c.cover, { sizes: '56px', alt: '' })}</span><span><strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></span></a>`
           ).join('')}
         </div>
       </div>
@@ -100,6 +100,7 @@ function footer() {
       <p class="site-footer__tag">Wholesale mitumba bales <em>straight from Gikomba.</em></p>
       <div class="social">
         <a href="${BUSINESS.social.tiktok.url}" target="_blank" rel="noopener" aria-label="TikTok ${BUSINESS.social.tiktok.handle}">${I.tiktok}</a>
+        <a href="${BUSINESS.social.facebook.url}" target="_blank" rel="noopener" aria-label="Facebook ${BUSINESS.social.facebook.handle}">${I.facebook}</a>
         <a href="${BUSINESS.social.instagram.url}" target="_blank" rel="noopener" aria-label="Instagram ${BUSINESS.social.instagram.handle}">${I.instagram}</a>
         <a href="${generalLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whatsapp}</a>
       </div>
@@ -107,11 +108,13 @@ function footer() {
     <nav aria-label="Categories"><h2 class="site-footer__h">Shop</h2>
       ${CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}">${esc(c.name)}</a>`).join('')}
       <a href="new-arrivals.html">New arrivals</a>
+      <a href="best-sellers.html">Most watched</a>
     </nav>
     <nav aria-label="Help"><h2 class="site-footer__h">Help</h2>
       <a href="index.html#how-to-order">How to order</a>
       <a href="about.html#delivery">Delivery</a>
       <a href="about.html#policies">Ordering &amp; payment policy</a>
+      <a href="inside-the-bales.html">Bale videos</a>
       <a href="contact.html">Customer support</a>
       <a href="basket.html">Your basket</a>
     </nav>
@@ -123,9 +126,11 @@ function footer() {
   </div>
   <div class="wrap site-footer__base">
     <p>© ${new Date().getFullYear()} ${BUSINESS.name}. Prices and stock are confirmed on WhatsApp before payment.</p>
-    <p>Bale pictures marked “Illustration” are drawings until our photos are added.</p>
+    <p>“Store photo” means a picture of our bales, not that exact bale.</p>
   </div>
 </footer>
+
+<a class="wa-float hide-mobile" href="${generalLink()}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${I.whatsapp}<span>Chat with us</span></a>
 
 <nav class="bottom-bar only-mobile" aria-label="Quick">
   <a href="index.html">${I.home}<span>Home</span></a>

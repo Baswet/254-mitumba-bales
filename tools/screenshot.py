@@ -2,7 +2,7 @@
 
 Usage:  python tools/screenshot.py [base_url]
 Needs the site served locally first, e.g.  python -m http.server 5254
-Writes PNGs to docs/screenshots/.
+Writes JPEGs to docs/screenshots/.
 """
 import subprocess, sys, os
 from PIL import Image
@@ -36,6 +36,9 @@ SHOTS = [
     ("about-1440", "about.html", 1440),
     ("contact-1440", "contact.html", 1440),
     ("contact-375", "contact.html", 375),
+    ("videos-1440", "inside-the-bales.html", 1440),
+    ("videos-390", "inside-the-bales.html", 390),
+    ("about-390", "about.html", 390),
     ("basket-empty-1280", "basket.html", 1280),
 ]
 
@@ -70,7 +73,10 @@ def main(only=None):
         if narrow:
             Image.open(path).crop((0, 0, width, 18000)).save(path)
         crop(path, False)
-        print(name, Image.open(path).size)
+        im = Image.open(path).convert('RGB')
+        print(name, im.size)
+        im.save(path[:-4] + '.jpg', quality=68, optimize=True)
+        os.remove(path)
 
 
 if __name__ == "__main__":

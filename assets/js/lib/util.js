@@ -20,7 +20,7 @@ export const isNew = (p) => {
 };
 
 export const piecesLabel = (p) =>
-  p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
+  p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : p.piecesOver ? 'Over ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
 
 export const AVAILABILITY = {
   'in-stock': { label: 'In stock', tone: 'ok' },

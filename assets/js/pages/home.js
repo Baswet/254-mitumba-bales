@@ -1,78 +1,96 @@
 import { mountLayout } from '../components/layout.js';
 import { productCard } from '../components/product-card.js';
-import { baleArt, iconSvg } from '../components/bale-art.js';
+import { pic } from '../components/bale-art.js';
+import { videoCard, wireVideos } from '../components/video-modal.js';
+import { mountGallery } from '../components/lightbox.js';
 import { I } from '../components/icons.js';
 import { PRODUCTS } from '../data/catalogue.js';
-import { CATEGORIES, categoryBySlug } from '../data/categories.js';
+import { categoryBySlug } from '../data/categories.js';
+import { MEDIA } from '../data/media.js';
+import { VIDEOS } from '../data/videos.js';
+import { STORE_SHOTS } from '../data/gallery.js';
+import { REVIEWS } from '../data/reviews.js';
 import { BUSINESS } from '../data/business.js';
-import { esc, ksh, isNew, compact, qs, qsa, productUrl, categoryUrl, tiktokUrl, formatDate } from '../lib/util.js';
+import { esc, isNew, qs, qsa, categoryUrl, formatDate } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 mountLayout('home');
 
 const live = PRODUCTS.filter((p) => p.published !== false);
-const byViews = [...live].sort((a, b) => (b.video?.views || 0) - (a.video?.views || 0));
-const newest = [...live].filter(isNew).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-const featured = live.filter((p) => p.featured);
-
 qsa('[data-wa-general]').forEach((a) => (a.href = generalLink()));
 
-// Hero: three priced, featured bales.
-const heroPicks = ['creme-ladies-jeans-bale', 'unisex-designer-sneakers-bale', 'premium-children-tshirts-bale'].map((id) => live.find((p) => p.id === id)).filter(Boolean);
-const heroCls = ['hero__card--main', 'hero__card--b', 'hero__card--c'];
-qs('[data-hero-stack]').innerHTML = heroPicks
-  .map((p, i) => `<a class="hero__card ${heroCls[i]}" href="${productUrl(p)}">${baleArt(p, { variant: 'hero' })}
-    <span class="hero__card-tag"><span>${esc(p.name.replace(' Bale', ''))}</span><b>${p.price ? ksh(p.price) : 'Ask'}</b></span></a>`)
-  .join('');
+// Hero columns: our own photos, each opening the matching part of the shop.
+const HERO = [
+  ['dresses-print-colour', 'category.html?c=ladies', 'Dresses'],
+  ['man-among-bales', 'about.html', 'Our bales'],
+  ['sneakers-pile', 'category.html?c=shoes', 'Sneakers'],
+  ['leather-jackets-tan', 'category.html?c=outerwear', 'Leather jackets'],
+];
+qs('[data-hero-cols]').innerHTML = HERO.map(([n, href, label], i) => `<a class="hcol hcol--${i + 1}" href="${href}">${pic(n, { sizes: '(max-width: 760px) 40vw, 300px', eager: true })}<span>${label}</span></a>`).join('');
 
 qs('[data-hero-proof]').innerHTML = `
-  <span>${I.tiktok} ${BUSINESS.tiktokStats.followers} TikTok followers</span>
-  <span>${I.pin} ${BUSINESS.location.market}, Nairobi</span>`;
+  <span>${I.tiktok} ${BUSINESS.tiktokStats.followers} on TikTok</span>
+  <span>${I.facebook} ${BUSINESS.social.facebook.followers} on Facebook</span>
+  <span>${I.pin} ${BUSINESS.location.market}</span>`;
 
 qs('[data-strip]').innerHTML = [
   [I.grid, 'Sold by the bale', 'Wholesale stock for resellers'],
-  [I.play, 'Bale videos', 'Watch the opening before you buy'],
+  [I.play, 'Bale videos', 'Watch before you buy'],
   [I.whatsapp, 'Order on WhatsApp', 'Your message names the exact bale'],
   [I.pin, 'Platinum 7, Gikomba', '3rd floor, Room T4'],
 ]
   .map(([i, a, b]) => `<div class="strip__item">${i}<span><strong>${a}</strong>${b}</span></div>`)
   .join('');
 
-// Categories: the six main categories with real counts. Categories with no bales listed yet still link
-// to their page, which explains that and offers a WhatsApp enquiry.
-const order = ['ladies', 'kids', 'shoes', 'bags', 'men', 'outerwear', 'home-lifestyle'];
-qs('[data-cats]').innerHTML = order
+// Category mosaic with real counts.
+qs('[data-cats]').innerHTML = ['ladies', 'shoes', 'kids', 'men', 'outerwear', 'bags', 'home-lifestyle']
   .map((slug) => {
     const c = categoryBySlug(slug);
     const n = live.filter((p) => p.category === slug).length;
-    return `<a class="cat-tile" href="${categoryUrl(slug)}" style="--c-bg:${c.theme.bg};--c-ink:${c.theme.ink};--c-pop:${c.theme.pop}">
-      <span class="cat-tile__icon">${iconSvg(c.icon)}</span>
-      <span><span class="cat-tile__name">${esc(c.name)}</span><p class="cat-tile__blurb">${esc(c.blurb)}</p></span>
-      <span class="cat-tile__foot"><span class="cat-tile__go">${I.arrow}</span><span class="cat-tile__count">${n ? `${n} bale${n > 1 ? 's' : ''}` : 'Ask us'}</span></span>
+    return `<a class="tile tile--${slug}" href="${categoryUrl(slug)}" style="--c-pop:${c.theme.pop}">
+      ${pic(c.cover, { sizes: '(max-width: 760px) 92vw, 620px' })}
+      <span class="tile__txt"><strong>${esc(c.name)}</strong><small>${n} bale${n === 1 ? '' : 's'}</small></span>
+      ${MEDIA[c.cover].stock ? '<span class="tile__note">Style photo</span>' : ''}
     </a>`;
   })
   .join('');
 
-qs('[data-new-rail]').innerHTML = newest.slice(0, 8).map((p) => productCard(p)).join('');
+// Featured: one of each kind first, bales with a price and their own photo.
+const FEATURED = ['super-premium-dresses-bale', 'premium-leather-jackets-bale', 'unisex-designer-sneakers-bale', 'creme-ladies-jeans-bale', 'kids-canvas-shoes-bale', 'hawaii-shirts-bale', 'creme-kids-jeans-bale', 'premium-children-tshirts-bale'];
+qs('[data-featured]').innerHTML = FEATURED.map((id) => live.find((p) => p.id === id)).filter(Boolean).map((p) => productCard(p)).join('');
 
-const promoPicks = [live.find((p) => p.id === 'premium-puff-jackets-bale'), live.find((p) => p.id === 'premium-schoolbags-bale')].filter(Boolean);
-qs('[data-promo-cards]').innerHTML = promoPicks.map((p) => `<div class="promo__card">${baleArt(p)}</div>`).join('');
+const newest = live.filter(isNew).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+qs('[data-new-rail]').innerHTML = newest.filter((p) => !FEATURED.slice(0, 4).includes(p.id)).slice(0, 8).map((p) => productCard(p)).join('');
 
-qs('[data-featured]').innerHTML = featured.slice(0, 8).map((p) => productCard(p)).join('');
-qs('[data-popular]').innerHTML = byViews.slice(0, 4).map((p) => productCard(p)).join('');
+const HOME_VIDEOS = ['7333659313489104134', '7710295550133882120', '7702142168084778248', '7712897102522682632', '7712005185186385159', '7719965666589035784', '7706848238061505810', '7706848329837088018'];
+const homeVideos = HOME_VIDEOS.map((id) => VIDEOS.find((v) => v.id === id)).filter(Boolean);
+const rail = qs('[data-videos]');
+rail.innerHTML = homeVideos.map((v) => videoCard(v)).join('');
+wireVideos(rail, () => homeVideos);
 
-const L = BUSINESS.location;
-qs('[data-trust]').innerHTML = `
-  <div class="fact"><strong>${BUSINESS.tiktokStats.followers}</strong><span>TikTok followers</span><small>as of ${BUSINESS.tiktokStats.asOf}</small></div>
-  <div class="fact"><strong>${BUSINESS.tiktokStats.likes}</strong><span>TikTok likes</span><small>as of ${BUSINESS.tiktokStats.asOf}</small></div>
-  <div class="fact fact--wide">${I.pin}<span><b>${L.building}</b><br>${L.market}, ${L.city}</span></div>
-  <div class="fact fact--wide">${I.phone}<span><b><a href="tel:${BUSINESS.phoneTel}" style="text-decoration:none">${BUSINESS.phoneDisplay}</a></b><br>Call, text or WhatsApp</span></div>`;
-
-qs('[data-tt]').innerHTML = byViews
-  .slice(0, 4)
-  .map((p) => `<a class="tt-tile" href="${tiktokUrl(p)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(p.name)} video on TikTok">
-    ${baleArt(p, { seedShift: 2 })}
-    <span class="tt-tile__play">${I.play}</span>
-    <span class="tt-tile__over"><span>${esc(p.name)}</span><span>${compact(p.video.views)} views · ${formatDate(p.postedAt)}</span></span>
-  </a>`)
+// Popular lines: each opens a search that has results.
+qs('[data-lines]').innerHTML = [
+  ['jeans-sorting-table', 'Jeans', 'jeans'],
+  ['sneakers-shelves', 'Sneakers', 'sneakers'],
+  ['dresses-print-pile', 'Dresses', 'dresses'],
+  ['bales-boys-tshirts-stack', 'T-shirts', 'shirts'],
+  ['leather-jackets-brown', 'Jackets', 'jackets'],
+  ['hawaii-shirts-rack-2', 'Hawaii prints', 'hawaii'],
+  ['sweatshirts-rack', 'Hoodies', 'hoodies'],
+  ['kids-canvas-orange', 'Kids canvas', 'canvas'],
+]
+  .map(([n, label, q]) => `<a class="line" href="shop.html?q=${q}">${pic(n, { sizes: '(max-width: 760px) 40vw, 200px', alt: '' })}<span>${label}</span></a>`)
   .join('');
+
+mountGallery(qs('[data-store]'), STORE_SHOTS);
+
+qs('[data-why-photo]').innerHTML = `${pic('man-hawaii-shirt', { sizes: '(max-width: 900px) 92vw, 460px' })}${pic('hawaii-shirts-rack', { sizes: '220px' })}`;
+qs('[data-stats]').innerHTML = `
+  <p><strong>${BUSINESS.tiktokStats.followers}</strong> TikTok followers</p>
+  <p><strong>${BUSINESS.tiktokStats.likes}</strong> TikTok likes</p>
+  <p><strong>${BUSINESS.social.facebook.followers}</strong> Facebook followers</p>
+  <small>Read from our public pages, December 2026</small>`;
+
+qs('[data-reviews]').innerHTML = REVIEWS.map((r) => `<figure class="quote"><blockquote>${esc(r.text)}</blockquote><figcaption><strong>${esc(r.name)}</strong> Facebook review, ${formatDate(r.date)}</figcaption></figure>`).join('');
+
+qs('[data-wa-photo]').innerHTML = pic('shopper-clothes-racks', { sizes: '(max-width: 900px) 92vw, 480px' });

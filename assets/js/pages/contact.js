@@ -10,6 +10,9 @@ mountLayout('contact');
 renderHeroArt(qs('[data-hero-art]'), ['premium-schoolbags-bale', 'creme-ladies-jeans-bale']);
 qs('[data-contact-cards]').innerHTML = contactCards();
 
+qs('[data-map-link]').href = BUSINESS.location.mapUrl;
+qs('[data-map]').innerHTML = `<iframe src="${BUSINESS.location.mapEmbed}" title="Map of Gikomba Market, Nairobi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+
 const validPhone = (v) => /^(?:\+?254|0)(?:7|1)\d{8}$/.test(v.replace(/[\s-]/g, ''));
 const form = qs('[data-contact-form]');
 

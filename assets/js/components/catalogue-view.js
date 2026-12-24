@@ -14,6 +14,8 @@ const SORTS = {
   watched: { label: 'Most watched on TikTok', fn: (a, b) => (b.video?.views || 0) - (a.video?.views || 0) },
 };
 
+const PAGE = 12; // bales shown at a time; "Show more" adds the next group
+
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '');
 
 export function matchesQuery(p, q) {
@@ -86,6 +88,7 @@ export function mountCatalogue(root, o) {
       </label>
     </div>
     <div class="grid grid--catalog" data-grid></div>
+    <div class="more" data-more hidden></div>
   </div>
 </div>`;
 
@@ -114,6 +117,14 @@ export function mountCatalogue(root, o) {
       isnew: fd.get('new') === '1',
       sort: sortSel.value,
     };
+  }
+
+  let shown = PAGE;
+  let current = [];
+  function drawMore() {
+    const m = qs('[data-more]', root);
+    m.hidden = current.length <= shown;
+    m.innerHTML = `<p>Showing ${Math.min(shown, current.length)} of ${current.length} bales</p><button type="button" class="btn btn--dark" data-show-more>Show more bales</button>`;
   }
 
   function apply() {
@@ -155,13 +166,17 @@ export function mountCatalogue(root, o) {
     fn.textContent = chips.length;
     fn.hidden = !chips.length;
 
+    shown = PAGE;
+    current = list;
     grid.innerHTML = list.length
-      ? list.map((p) => productCard(p)).join('')
+      ? list.slice(0, shown).map((p) => productCard(p)).join('')
       : `<div class="empty empty--wide"><div class="empty__art">${I.search}</div>
           <p><strong>${o.emptyText || 'No bales match these filters.'}</strong></p>
           <p>Stock changes daily in Gikomba. Ask us what we have right now.</p>
           <div class="empty__actions">${base.length ? '<button type="button" class="btn btn--ghost" data-reset>Reset filters</button>' : '<a class="btn btn--ghost" href="shop.html">See all bales</a>'}
           <a class="btn btn--wa" target="_blank" rel="noopener" href="${generalLink(`Hello 254 Mitumba Bales, I am looking for ${s.q || (o.lockCategory ? categoryBySlug(o.lockCategory).name.toLowerCase() : 'a bale')}. What do you have?`)}">${I.whatsapp} Ask on WhatsApp</a></div></div>`;
+
+    drawMore();
 
     // Reflect the main state in the URL so results can be shared.
     const u = new URL(location.href);
@@ -183,6 +198,14 @@ export function mountCatalogue(root, o) {
   sortSel.addEventListener('change', apply);
 
   root.addEventListener('click', (e) => {
+    if (e.target.closest('[data-show-more]')) {
+      const from = shown;
+      shown += PAGE;
+      grid.insertAdjacentHTML('beforeend', current.slice(from, shown).map((p) => productCard(p)).join(''));
+      drawMore();
+      const next = grid.children[from]?.querySelector('.pcard__title a');
+      next && next.focus({ preventScroll: true });
+    }
     const pill = e.target.closest('[data-price]');
     if (pill) {
       const [a, b] = pill.dataset.price.split('-');

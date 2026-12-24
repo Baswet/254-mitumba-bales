@@ -15,3 +15,6 @@ Thumbs.db
 
 # Build output (the GitHub Pages workflow builds it from tools/build.mjs)
 _site/
+
+# Full-size media originals (the site uses the WebP copies in assets/images)
+media-originals/
