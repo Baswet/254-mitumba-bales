@@ -27,3 +27,9 @@ design-research/**/*.webp
 
 # Internal reports: price research and catalogue suggestions the business has not approved
 reports/
+
+# Research screenshots of other websites and working captures (sources are listed in research/*/ registers)
+research/**/*.jpg
+research/**/*.jpeg
+research/**/*.png
+research/**/*.webp

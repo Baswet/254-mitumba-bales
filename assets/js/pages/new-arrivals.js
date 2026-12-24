@@ -130,7 +130,7 @@ if (moment) {
       <button type="button" class="moment__add" data-add="${esc(moment.id)}">Add to basket</button>
       <a class="moment__wa" href="${productEnquiryLink(moment)}" target="_blank" rel="noopener">${I.whatsapp} Ask on WhatsApp</a>
     </div>
-    <p class="moment__line">${esc(moment.grade || '')}<br>Ask our team to confirm this bale</p>
+    <p class="moment__line">${esc(moment.grade || '')}</p>
   </div></div>`;
   qs('[data-moment]').addEventListener('click', (e) => { if (e.target.closest('[data-mplay]')) openVideo(moment.video.id, [VIDEOS.find((v) => v.id === moment.video.id)]); });
 } else hide('[data-moment]');

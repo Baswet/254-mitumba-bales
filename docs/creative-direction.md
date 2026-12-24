@@ -1,5 +1,7 @@
 # Creative direction (24 December 2026)
 
+> **Colours updated 24 December 2026.** The palette now comes from the official logo. See `research/colour-sweep/05-COLOUR-DESIGN-SYSTEM.md`. Colour notes below describe the earlier design.
+
 ## The look
 
 254's own office sign sets the palette: black lettering on an orange-red map of Kenya. Bales arrive with stencilled shipping marks. The site joins the two.

@@ -68,7 +68,7 @@ function render(p) {
       <div class="px__price">
         ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
       </div>
-      <p class="px__stock px__stock--${av.tone}">${esc(av.label)}</p>
+      ${av.label ? `<p class="px__stock px__stock--${av.tone}">${esc(av.label)}</p>` : ''}
       <dl class="px__facts">
         <div><dt>Contents</dt><dd>${pcs ? esc(pcs) : 'Shared on enquiry'}</dd></div>
         <div><dt>Grade</dt><dd>${p.grade ? esc(p.grade) : 'Shared on enquiry'}</dd></div>

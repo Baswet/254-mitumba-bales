@@ -5,54 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact 254 Mitumba Bales | Call, WhatsApp or Visit Gikomba</title>
   <meta name="description" content="Call or WhatsApp 254 Mitumba Bales on 0716 362 516, email, or visit Platinum 7 Building, 3rd Floor, Room T4, Gikomba Market, Nairobi.">
-  <meta name="theme-color" content="#121212">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
   <script defer src="assets/js/dist/contact.js"></script>
 </head>
 <body>
-<main id="main">
-  <section class="call call--page" aria-labelledby="ct-title">
-    <div class="call__photo" data-ct-photo></div>
-    <div class="call__copy">
+<main id="main" class="ct">
+  <!-- 1. HERO: the title runs across the man and turns light where it crosses him -->
+  <section class="ch" aria-labelledby="ct-title">
+    <div class="ch__in">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
-      <h1 class="h-sec" id="ct-title">Talk to us directly</h1>
-      <p>Found the right bale, or still deciding? Get in touch with our team for the latest availability, current prices and help planning your order.</p>
-    </div>
-    <a class="call__num" href="tel:+254716362516">0716 362 516</a>
-  </section>
-  <section class="section">
-    <div class="wrap contact">
-      <div>
-        <h2 class="h-sec">Reach us</h2>
-        <div class="contact-list" data-contact-cards></div>
+      <h1 class="ch__title" id="ct-title">Contact us</h1>
+      <p class="ch__intro">Found a bale, planning your first order or on your way to Gikomba? Talk to the team that opens the bales.</p>
+      <div class="ch__ways" data-ways></div>
+      <div class="ch__man" data-man></div>
+      <p class="ch__title ch__title--over" aria-hidden="true">Contact us</p>
+      <div class="ch__faq">
+        <h2>Before you<br>message us</h2>
+        <div data-faq></div>
       </div>
-      <section aria-labelledby="form-title">
-        <h2 class="h-sec" id="form-title">Send a message</h2>
-        <p class="note">Tell us which bale you are interested in. Your message opens in WhatsApp or your email app, ready to send.</p>
-        <form class="form" novalidate data-contact-form>
-          <div class="field"><label for="m-name">Your name</label><input id="m-name" name="name" autocomplete="name" required><p class="field__err" id="e-m-name"></p></div>
-          <div class="field"><label for="m-phone">Phone number</label><input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required><p class="field__err" id="e-m-phone"></p></div>
-          <div class="field"><label for="m-topic">What is it about?</label>
-            <select id="m-topic" name="topic"><option>Stock and prices</option><option>Placing an order</option><option>Delivery</option><option>Something else</option></select></div>
-          <div class="field"><label for="m-msg">Message</label><textarea id="m-msg" name="message" required maxlength="800"></textarea><p class="field__err" id="e-m-message"></p></div>
-          <div class="btns">
-            <button class="btn btn--wa" type="submit" value="wa">Send on WhatsApp</button>
-            <button class="btn btn--dark" type="submit" value="mail">Send by email</button>
-          </div>
-          <div data-form-status></div>
-        </form>
-      </section>
     </div>
   </section>
-  <section class="map" aria-labelledby="map-title">
-    <div class="map__copy">
-      <h2 class="h-sec" id="map-title">Find us in Gikomba</h2>
-      <p>Platinum 7 Building, 3rd Floor, Room T4, Gikomba Market, Nairobi. Come and see the bales for yourself. Call when you reach the market and our team will direct you to the store.</p>
-      <div class="btns"><a class="btn btn--dark" data-map-link target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Gikomba+Market+Nairobi">Open in Google Maps</a><a class="btn btn--line-ink" href="tel:+254716362516">Call for directions</a></div>
+
+  <!-- 2. CONTACT OPTIONS: voice on one half, a typed message on the other -->
+  <section class="co" id="message" aria-labelledby="form-title">
+    <div class="co__say">
+      <p class="co__big">Ask<span>first.</span></p>
+      <a class="co__down" href="#find" aria-label="Skip to the store location" data-down></a>
+      <div class="co__call">
+        <h2>Prefer to<br>talk?</h2>
+        <p>Tell us what your customers buy. We will help you choose the bale that suits them.</p>
+        <a class="co__btn" href="tel:+254716362516">Call the store</a>
+      </div>
+      <div class="co__shoe" data-shoe></div>
     </div>
-    <div class="map__frame" data-map></div>
+    <div class="co__form">
+      <h2 id="form-title">Message us</h2>
+      <p>Fill this in and WhatsApp opens with your message typed, ready for you to send.</p>
+      <form novalidate data-contact-form>
+        <div class="cf"><label for="m-name">Name</label><input id="m-name" name="name" autocomplete="name" required><p class="field__err" id="e-m-name"></p></div>
+        <div class="cf"><label for="m-phone">Phone</label><input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required><p class="field__err" id="e-m-phone"></p></div>
+        <div class="cf"><label for="m-topic">Subject</label><select id="m-topic" name="topic"><option>Stock and prices</option><option>Placing an order</option><option>Delivery</option><option>Visiting the store</option><option>Something else</option></select></div>
+        <div class="cf"><label for="m-bale">Bale or code (optional)</label><input id="m-bale" name="bale" placeholder="e.g. 254-KJ-01" maxlength="80"></div>
+        <div class="cf cf--full"><label for="m-msg">Message</label><textarea id="m-msg" name="message" required maxlength="800"></textarea><p class="field__err" id="e-m-message"></p></div>
+        <div class="cf--full co__send">
+          <button class="co__wa" type="submit" value="wa"><span data-wa-icon></span>Open in WhatsApp</button>
+          <button class="co__mail" type="submit" value="mail">Send by email instead</button>
+        </div>
+        <div class="cf--full" data-form-status></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. FIND OUR STORE: address, store photograph and map in one row -->
+  <section class="cs" id="find" aria-labelledby="map-title">
+    <h2 id="map-title">Find our store</h2>
+    <div class="cs__row">
+      <div class="cs__card">
+        <div>
+          <p class="cs__eye">Gikomba Market, Nairobi</p>
+          <h3>Platinum 7 Building</h3>
+          <p class="cs__room">3rd Floor, Room T4</p>
+          <i aria-hidden="true"></i>
+          <p>Head for Gikomba Market, find Platinum 7 and come up to the third floor. The pin on the map is our own Google Maps listing. Call when you arrive and we will guide you to the door.</p>
+          <button type="button" class="cs__copy" data-copy>Copy the address</button>
+        </div>
+        <a class="cs__go" data-map-link target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gikomba+Market,+Nairobi">Get directions</a>
+      </div>
+      <button type="button" class="cs__photo" data-store-photo aria-label="Open the store photograph larger"></button>
+      <div class="cs__map" data-map></div>
+    </div>
+  </section>
+
+  <!-- 4. VISIT US: photographs dropped on the table -->
+  <section class="cv" aria-labelledby="visit-title">
+    <div class="cv__in">
+      <h2 id="visit-title">Drop by and see<br>the bales yourself.</h2>
+      <p>Walk between the stacks, see the straps and labels up close and talk through your order with the people who sort it. Every photograph here is from our own posts. Call before you travel so the team can expect you.</p>
+      <ul class="cv__pile" data-pile></ul>
+    </div>
+  </section>
+
+  <!-- 5. SOCIAL: a bent ribbon of our own videos -->
+  <section class="cn" aria-labelledby="social-title">
+    <p class="cn__eye">Follow the bales</p>
+    <h2 id="social-title">Let’s connect</h2>
+    <div class="cn__ribbon" data-ribbon></div>
+    <div class="cn__bar" data-social></div>
+    <p class="cn__note" data-social-note></p>
+  </section>
+
+  <!-- 6. LAST WORD -->
+  <section class="ce" aria-label="Start a WhatsApp chat">
+    <div class="ce__card">
+      <div class="ce__photo" data-end-photo></div>
+      <p class="ce__big">Let’s talk</p>
+      <a class="ce__btn" data-wa target="_blank" rel="noopener" href="https://wa.me/254716362516">Start on WhatsApp<span data-arrow></span></a>
+    </div>
   </section>
 </main>
 </body>

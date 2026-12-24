@@ -48,7 +48,7 @@ export function mountCatalogue(root, o) {
   const hasWeight = base.some((p) => p.weightKg);
   const priced = base.filter((p) => low(p) != null).map(low);
   const cats = CATEGORIES.filter((c) => base.some((p) => p.category === c.slug));
-  const avails = [...new Set(base.map((p) => p.availability))];
+  const avails = [...new Set(base.map((p) => p.availability))].filter((a) => AVAILABILITY[a].label);
 
   const group = (title, body, open = true) =>
     `<details class="fgroup" ${open ? 'open' : ''}><summary>${title}${I.chevron}</summary><div class="fgroup__body">${body}</div></details>`;
@@ -87,7 +87,7 @@ export function mountCatalogue(root, o) {
         ${check('priced', '1', 'Only bales with a price', priced.length)}`) : ''}
       ${hasWeight ? group('Weight (kg)', `<div class="frange"><input name="wmin" type="number" placeholder="Min"><span>–</span><input name="wmax" type="number" placeholder="Max"></div>`) : ''}
       ${origins.length ? group('Origin', origins.map((x) => check('origin', x, x, base.filter((p) => p.origin === x).length)).join('')) : ''}
-      ${group('Availability', avails.map((a) => check('avail', a, AVAILABILITY[a].label, base.filter((p) => p.availability === a).length)).join(''))}
+      ${avails.length ? group('Availability', avails.map((a) => check('avail', a, AVAILABILITY[a].label, base.filter((p) => p.availability === a).length)).join('')) : ''}
       ${group('More', check('video', '1', 'Has a bale video', base.filter((p) => p.video).length) + check('new', '1', 'New arrivals (last 30 days)', base.filter(isNew).length))}
       <button type="reset" class="btn btn--ghost btn--block">Reset filters</button>
     </form>

@@ -48,10 +48,10 @@ mountCatalogue(qs('[data-catalogue]'), {
 });
 
 /* ---------- shelves ---------- */
-const shelf = (title, href, link, list) => (list.length ? `<section class="mk-shelf"><div class="mk-shelf__head"><h2>${title}</h2><a class="mk-pill" href="${href}">${link} ${I.arrow}</a></div><div class="mk-shelf__row">${list.map((p) => productCard(p, { showViews: true })).join('')}</div></section>` : '');
+const shelf = (title, href, link, list, tone) => (list.length ? `<section class="mk-shelf mk-shelf--${tone}"><div class="mk-shelf__head"><h2>${title}</h2><a class="mk-pill" href="${href}">${link} ${I.arrow}</a></div><div class="mk-shelf__row">${list.map((p) => productCard(p, { showViews: true })).join('')}</div></section>` : '');
 qs('[data-shelves]').innerHTML =
-  shelf('Most watched on TikTok', 'best-sellers.html', 'Most watched', live.filter((p) => p.video?.views).sort((a, b) => b.video.views - a.video.views).slice(0, 10)) +
-  shelf('Under KSh 30,000', 'shop.html?max=29999#bales', 'See them all', cheap.sort((a, b) => own(b) - own(a) || a.price - b.price).slice(0, 10));
+  shelf('Most watched on TikTok', 'best-sellers.html', 'Most watched', live.filter((p) => p.video?.views).sort((a, b) => b.video.views - a.video.views).slice(0, 10), 'deep') +
+  shelf('Under KSh 30,000', 'shop.html?max=29999#bales', 'See them all', cheap.sort((a, b) => own(b) - own(a) || a.price - b.price).slice(0, 10), 'honey');
 
 // Someone who searched or followed a filter link wants the results, not the top of the page.
 if (location.search) qs('#bales').scrollIntoView({ block: 'start', behavior: 'instant' });

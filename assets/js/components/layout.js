@@ -10,6 +10,7 @@ import { esc, ksh, priceText, qs, qsa, toast, announce, categoryUrl, productUrl 
 import { generalLink } from '../lib/whatsapp.js';
 
 const NAV = [
+  { href: 'index.html', label: 'Home', key: 'home' },
   { href: 'shop.html', label: 'Shop all', key: 'shop' },
   { href: 'new-arrivals.html', label: 'New arrivals', key: 'new' },
   { href: 'inside-254.html', label: 'Inside 254', key: 'videos' },
@@ -17,40 +18,26 @@ const NAV = [
   { href: 'contact.html', label: 'Contact', key: 'contact' },
 ];
 
+// The business's own logo artwork: emblem and lettering, cut from the official Facebook cover.
 const logo = (extra = '') => `<a class="logo ${extra}" href="index.html" aria-label="${BUSINESS.name}, home">
-  <span class="logo__mark" aria-hidden="true">254</span>
-  <span class="logo__word">Mitumba Bales</span>
+  <img class="logo__mark" src="assets/img/logo-254-mark.webp" width="140" height="176" alt=""><img class="logo__word" src="assets/img/logo-254-word.webp" width="606" height="48" alt="">
 </a>`;
 
 function header(active) {
   return `
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar" role="note">
-  <p class="wrap"><span>${BUSINESS.location.building}, ${BUSINESS.location.market}</span><a href="tel:${BUSINESS.phoneTel}">Call or WhatsApp ${BUSINESS.phoneLocal}</a></p>
-</div>
 <header class="site-header" id="top">
   <div class="site-header__in wrap">
-    <button class="icon-btn only-mobile" type="button" data-open="menu" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">${I.menu}</button>
+    <button class="icon-btn menu-btn" type="button" data-open="menu" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">${I.menu}</button>
     ${logo()}
-    <nav class="main-nav" aria-label="Main">
-      <div class="main-nav__item has-mega">
-        <button type="button" class="main-nav__link" aria-expanded="false" aria-controls="mega">Categories ${I.chevron}</button>
-        <div class="mega" id="mega">
-          ${CATEGORIES.map(
-            (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}">${pic(c.cover, { sizes: '180px', alt: '' })}<strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></a>`
-          ).join('')}
-        </div>
-      </div>
-      ${NAV.map((n) => `<a class="main-nav__link ${active === n.key ? 'is-active' : ''}" href="${n.href}" ${active === n.key ? 'aria-current="page"' : ''}>${n.label}</a>`).join('')}
-    </nav>
     <form class="search" role="search" action="shop.html" method="get">
       <label class="sr-only" for="site-search">Search bales</label>
       <input id="site-search" name="q" type="search" placeholder="Search bales, e.g. sneakers, jeans, 254-KJ-01" autocomplete="off">
-      <button type="submit" aria-label="Search">${I.search}</button>
+      <button type="submit">${I.search}<span>Search</span></button>
     </form>
-    <a class="icon-btn hide-mobile wa-head" href="${generalLink()}" target="_blank" rel="noopener" aria-label="WhatsApp 254 Mitumba Bales">${I.whatsapp}</a>
-    <button class="icon-btn basket-btn" type="button" data-open="basket" aria-controls="basket-drawer" aria-label="Open basket">
-      ${I.bag}<span class="count" data-basket-count>0</span>
+    <a class="head-act hide-mobile" href="${generalLink()}" target="_blank" rel="noopener" aria-label="WhatsApp 254 Mitumba Bales on ${BUSINESS.phoneLocal}">${I.whatsapp}<span><small>WhatsApp us</small>${BUSINESS.phoneLocal}</span></a>
+    <button class="head-act basket-btn" type="button" data-open="basket" aria-controls="basket-drawer" aria-label="Open basket">
+      <span class="head-act__i">${I.bag}<span class="count" data-basket-count hidden>0</span></span><span class="head-act__t">Basket</span>
     </button>
   </div>
   <form class="search search--mobile wrap only-mobile" role="search" action="shop.html" method="get">
@@ -59,12 +46,27 @@ function header(active) {
     <button type="submit" aria-label="Search">${I.search}</button>
   </form>
 </header>
+<div class="nav-bar">
+  <div class="wrap nav-bar__in">
+    <nav class="main-nav" aria-label="Main">
+      <div class="main-nav__item has-mega">
+        <button type="button" class="main-nav__cats" aria-expanded="false" aria-controls="mega">${I.menu} Categories ${I.chevron}</button>
+        <div class="mega" id="mega">
+          ${CATEGORIES.map(
+            (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}">${pic(c.cover, { sizes: '180px', alt: '' })}<strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></a>`
+          ).join('')}
+        </div>
+      </div>
+      ${NAV.map((n) => `<a class="main-nav__link ${active === n.key ? 'is-active' : ''}" href="${n.href}" ${active === n.key ? 'aria-current="page"' : ''}>${n.label}</a>`).join('')}
+    </nav>
+    <p class="nav-bar__place">${I.pin}${BUSINESS.location.building}, ${BUSINESS.location.market}</p>
+  </div>
+</div>
 
 <div class="drawer drawer--left" id="menu-drawer" hidden>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer__head">${logo('logo--sm')}<button class="icon-btn" type="button" data-close aria-label="Close menu">${I.close}</button></div>
     <nav class="drawer__nav" aria-label="Mobile">
-      <a href="index.html">Home</a>
       ${NAV.map((n) => `<a href="${n.href}" ${active === n.key ? 'aria-current="page"' : ''}>${n.label}</a>`).join('')}
     </nav>
     <p class="drawer__label">Categories</p>
@@ -89,7 +91,7 @@ function footer() {
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
-      ${logo('logo--light')}
+      <a class="site-footer__logo" href="index.html" aria-label="${BUSINESS.name}, home"><img src="assets/img/logo-254-full.webp" width="740" height="730" loading="lazy" alt=""></a>
       <p class="site-footer__tag">Wholesale fashion from the heart of Gikomba: clothing, footwear and everyday essentials for resellers, boutiques and market traders.</p>
       <div class="social">
         <a href="${BUSINESS.social.tiktok.url}" target="_blank" rel="noopener" aria-label="TikTok ${BUSINESS.social.tiktok.handle}">${I.tiktok}</a>
@@ -105,7 +107,7 @@ function footer() {
     </nav>
     <nav aria-label="Help"><h2 class="site-footer__h">Help</h2>
       <a href="index.html#how-to-order">How to order</a>
-      <a href="about.html#delivery">Collection &amp; delivery</a>
+      <a href="index.html#how-to-order">Collection &amp; delivery</a>
       <a href="about.html">About 254</a>
       <a href="inside-254.html">Bale videos</a>
       <a href="contact.html">Talk to our team</a>
@@ -130,7 +132,7 @@ function footer() {
   <a href="index.html">${I.home}<span>Home</span></a>
   <a href="shop.html">${I.grid}<span>Shop</span></a>
   <button type="button" data-focus-search>${I.search}<span>Search</span></button>
-  <button type="button" data-open="basket">${I.bag}<span>Basket</span><i class="count" data-basket-count>0</i></button>
+  <button type="button" data-open="basket">${I.bag}<span>Basket</span><i class="count" data-basket-count hidden>0</i></button>
   <a href="${generalLink()}" target="_blank" rel="noopener" class="bottom-bar__wa">${I.whatsapp}<span>WhatsApp</span></a>
 </nav>`;
 }
@@ -187,7 +189,7 @@ function openDrawer(id) {
   f && f.focus();
 }
 function closeDrawers() {
-  qsa('.drawer.is-open').forEach((d) => {
+  qsa('.drawer:not([hidden])').forEach((d) => {
     d.classList.remove('is-open');
     qsa(`[aria-controls="${d.id}"]`).forEach((b) => b.setAttribute('aria-expanded', 'false'));
     setTimeout(() => (d.hidden = true), 250);
@@ -242,7 +244,7 @@ export function mountLayout(active) {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeDrawers();
-      qsa('.has-mega.is-open').forEach((m) => m.classList.remove('is-open'));
+      qsa('.has-mega.is-open').forEach((m) => { m.classList.remove('is-open'); qs('button', m).setAttribute('aria-expanded', 'false'); });
     }
     // Keep keyboard focus inside an open drawer.
     if (e.key === 'Tab') {

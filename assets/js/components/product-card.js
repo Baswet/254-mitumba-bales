@@ -21,8 +21,8 @@ export function productCard(p, o = {}) {
     <p class="pcard__meta">${o.date ? formatDate(p.postedAt) : `<span>${esc(cat.name)}</span><span>${esc(p.code)}</span>`}</p>
     <h3 class="pcard__title"><a href="${url}">${esc(p.name)}</a></h3>
     <p class="pcard__facts">${facts ? esc(facts) : 'Quantity on enquiry'}</p>
-    <p class="pcard__price">${p.price != null ? `<strong class="price">${ksh(p.price)}</strong>${p.previousPrice ? ` <s class="price-was">${ksh(p.previousPrice)}</s>` : ''} <span>per bale</span>` : p.priceRange ? `<strong class="price">${priceText(p)}</strong> <span>per bale</span>` : '<strong class="price price--ask">Price on request</strong>'}</p>
-    <p class="avail avail--${av.tone}">${esc(av.label)}</p>
+    <p class="pcard__price">${p.price != null ? `<strong class="price">${ksh(p.price)}</strong>${p.previousPrice ? ` <s class="price-was">${ksh(p.previousPrice)}</s>` : ''} <span>per bale</span>` : p.priceRange ? `<strong class="price price--range">${priceText(p)}</strong> <span>per bale</span>` : '<strong class="price price--ask">Price on request</strong>'}</p>
+    ${av.label ? `<p class="avail avail--${av.tone}">${esc(av.label)}</p>` : ''}
     <div class="pcard__actions">
       <a class="btn btn--sm pcard__view" href="${url}" aria-label="View ${esc(p.name)}">View bale</a>
       <button class="btn btn--sm pcard__add" type="button" data-add="${esc(p.id)}" ${soldOut ? 'disabled' : ''} aria-label="Add ${esc(p.name)} to basket">${I.bag}<span>Add</span></button>

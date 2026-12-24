@@ -22,9 +22,10 @@ export const isNew = (p) => {
 export const piecesLabel = (p) =>
   p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : p.piecesOver ? 'Over ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
 
+// A bale marked 'confirm' shows no stock wording at all.
 export const AVAILABILITY = {
   'in-stock': { label: 'In stock', tone: 'ok' },
-  confirm: { label: 'Ask about availability', tone: 'ask' },
+  confirm: { label: '', tone: '' },
   'sold-out': { label: 'Sold out', tone: 'out' },
 };
 

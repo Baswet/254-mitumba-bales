@@ -48,7 +48,7 @@ Also published: "We have varieties of children clothes from 11k to 65k" (video 7
 
 ### Not available anywhere (left as "Not stated" / "Ask us" and editable in `assets/js/data/catalogue.js`)
 - Bale **weights**: no post states one.
-- Live **stock**: unknown, so every bale shows "Ask to confirm stock".
+- Live **stock**: unknown, so the site makes no stock claim on any bale.
 - The business's own **product codes**: the codes above were assigned by the website so that orders identify the bale. Replace them with the business's own codes if it has any.
 - **Delivery** areas, times and fees beyond "free delivery" in individual adverts.
 - **Payment** methods: none are shown on the site.

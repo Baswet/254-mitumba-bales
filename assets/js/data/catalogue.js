@@ -10,7 +10,7 @@
 // - pieces:     number of pieces/pairs stated in the post (approximate if `piecesApprox`).
 // - weightKg:   no post states a weight yet, so all are null.
 // - grade:      the quality words the business used in the caption (e.g. "Creme (new)").
-// - availability: the website cannot see live stock, so every bale is "confirm" (ask to confirm).
+// - availability: the website cannot see live stock, so every bale is "confirm" (no stock wording shown).
 //                 Set to 'in-stock' or 'sold-out' when the business confirms.
 // - images:     names from data/media.js (photos from the business's own Facebook page). Three
 //               per bale: one item close up, several together, then in bulk. Licensed photos (stock in

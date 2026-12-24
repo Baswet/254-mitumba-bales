@@ -60,6 +60,6 @@ export function basketOrderLink(lines, totals, customer) {
   return link(text);
 }
 
-export function generalLink(message = `Hello ${BUSINESS.name}, I would like to know which bales are available today.`) {
+export function generalLink(message = `Hello ${BUSINESS.name}, I would like to ask about your bales.`) {
   return link(message);
 }

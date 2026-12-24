@@ -115,7 +115,7 @@ qs('[data-book]').innerHTML = `<a class="az__fig az__fig--l" href="${productUrl(
 qs('[data-trio]').innerHTML = [['leather-jackets-brown', 'Leather', 'premium-leather-jackets-bale'], ['college-jackets-rail', 'College', 'college-jackets-bale'], ['denim-jackets-orange', 'Denim', 'premium-designer-jackets-bale']]
   .map(([n, t, id]) => `<a href="${productUrl({ id })}">${pic(n, { sizes: '(max-width: 760px) 60vw, 34vw', alt: '' })}<span>The<b>${t}</b></span></a>`).join('');
 
-/* ---------- 7. find us: diamonds over the market ---------- */
+/* ---------- 6. find us: diamonds over the market ---------- */
 const L = BUSINESS.location;
 qs('[data-find]').innerHTML = `<div class="af__photo">${pic('container-offloading-gikomba', { sizes: '100vw' })}</div>
   <i class="af__tri af__tri--l" aria-hidden="true"></i><i class="af__tri af__tri--r" aria-hidden="true"></i><i class="af__tri af__tri--c" aria-hidden="true"></i><i class="af__base" aria-hidden="true"></i>
@@ -127,7 +127,7 @@ qs('[data-find]').innerHTML = `<div class="af__photo">${pic('container-offloadin
   <i class="af__d af__d--p" aria-hidden="true">${pic('bales-green-strap', { sizes: '16vw', alt: '' })}</i>
   <a class="af__mail" href="mailto:${BUSINESS.email}">${BUSINESS.email}</a>`;
 
-/* ---------- 8. connect: our own videos around the words ---------- */
+/* ---------- 7. connect: our own videos around the words ---------- */
 // [photo, x, y, width, height, further back?] in per cent of the stage, read from the reference.
 const CLOUD = [
   ['sneakers-shelves', 17, 17.5, 12.8, 27.5], ['hawaii-shirts-rack', 38, 15.8, 12.6, 13.6], ['kids-sneakers-pink', 51.7, 16.5, 12.6, 13.6],
@@ -145,18 +145,5 @@ qs('[data-cloud]').addEventListener('click', (e) => { const b = e.target.closest
 qs('[data-social]').innerHTML = [['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['instagram', 'Instagram']]
   .map(([k, t]) => `<a href="${BUSINESS.social[k].url}" target="_blank" rel="noopener">${I[k]}${t}</a>`).join('');
 
-/* ---------- 9. closing ---------- */
+/* ---------- 8. closing ---------- */
 qs('[data-man]').innerHTML = `<a href="${productUrl({ id: 'hawaii-shirts-bale' })}" aria-label="See the Hawaii Shirts Bale">${cutout('man-standing', { alt: 'Man in a printed Hawaii shirt from one of our posts' })}</a>`;
-
-/* ---------- the ordering line draws itself as it is read ---------- */
-const path = qs('.aw__path path');
-if (!calm) {
-  const map = qs('.aw__map');
-  const draw = () => {
-    const r = map.getBoundingClientRect();
-    path.style.strokeDashoffset = 1 - Math.min(1, Math.max(0, (innerHeight * 0.82 - r.top) / r.height));
-  };
-  path.style.strokeDasharray = 1;
-  addEventListener('scroll', draw, { passive: true });
-  draw();
-}

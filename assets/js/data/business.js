@@ -20,9 +20,10 @@ export const BUSINESS = {
     building: 'Platinum 7 Building, 3rd Floor, Room T4',
     city: 'Nairobi',
     country: 'Kenya',
-    // Shows Gikomba Market. Swap for the exact pin when the business shares it.
-    mapEmbed: 'https://www.google.com/maps?q=Gikomba+Market,+Nairobi&z=16&output=embed',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gikomba+Market+Nairobi',
+    // The business's own Google Maps listing (same phone number and TikTok link), read 24 Dec 2026.
+    mapEmbed: 'https://www.google.com/maps?q=-1.2851434,36.8437398+(254+Mitumba+Bales)&z=17&output=embed',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=254+Mitumba+Bales&query_place_id=ChIJtTIDlEwRLxgR2WZSAnNU82k',
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=-1.2851434,36.8437398',
   },
   social: {
     tiktok: { handle: '@254mitumbabales', url: 'https://www.tiktok.com/@254mitumbabales' },
