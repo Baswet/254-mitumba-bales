@@ -4,7 +4,8 @@
 // Only the files a visitor needs are copied, so docs, tools, research notes and JS source
 // are never served. tools/build.cmd (double-click on Windows) still only re-bundles.
 import { execSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,6 +22,14 @@ mkdirSync(out);
 for (const f of readdirSync(root)) if (f.endsWith('.html')) cpSync(join(root, f), join(out, f));
 for (const dir of ['assets/css', 'assets/fonts', 'assets/img', 'assets/images', 'assets/js/dist']) {
   if (existsSync(join(root, dir))) cpSync(join(root, dir), join(out, dir), { recursive: true });
+}
+
+// Stamp the CSS and script addresses with a version, so returning visitors never mix a new page with old styles.
+for (const f of readdirSync(out)) {
+  if (!f.endsWith('.html')) continue;
+  const html = readFileSync(join(out, f), 'utf8').replace(/(assets\/(?:css|js\/dist)\/[\w-]+\.(?:css|js))"/g, (_, path) =>
+    `${path}?v=${createHash('sha256').update(readFileSync(join(out, path))).digest('hex').slice(0, 8)}"`);
+  writeFileSync(join(out, f), html);
 }
 
 // Security headers file (used by hosts that support _headers; harmless elsewhere).
