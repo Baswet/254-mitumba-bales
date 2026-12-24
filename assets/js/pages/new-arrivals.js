@@ -3,7 +3,7 @@
 import { mountLayout } from '../components/layout.js';
 import { mountCatalogue } from '../components/catalogue-view.js';
 import { productCard } from '../components/product-card.js';
-import { pic, productMedia, hasPhotos } from '../components/bale-art.js';
+import { pic, productMedia, photoKind, ownFirst } from '../components/bale-art.js';
 import { openVideo } from '../components/video-modal.js';
 import { I } from '../components/icons.js';
 import { PRODUCTS } from '../data/catalogue.js';
@@ -11,14 +11,14 @@ import { CATEGORIES } from '../data/categories.js';
 import { MEDIA } from '../data/media.js';
 import { VIDEOS } from '../data/videos.js';
 import { cutout, cutoutName } from '../data/cutouts.js';
-import { categoryUrl, compact, esc, isNew, NEW_WINDOW_DAYS, onSwipe, piecesLabel, priceText, productUrl, qs } from '../lib/util.js';
+import { categoryUrl, compact, esc, isNew, onSwipe, piecesLabel, priceText, productUrl, qs } from '../lib/util.js';
 import { generalLink, productEnquiryLink } from '../lib/whatsapp.js';
 
 mountLayout('new');
 
 const live = PRODUCTS.filter((p) => p.published !== false);
 const fresh = live.filter(isNew).sort((a, b) => b.postedAt.localeCompare(a.postedAt));
-const withPhoto = fresh.filter(hasPhotos);
+const withPhoto = fresh.filter((p) => photoKind(p.images[0]) === 'own');
 const facts = (p) => [piecesLabel(p), priceText(p) || 'Price on request'].filter(Boolean).join(' · ');
 const hide = (sel) => (qs(sel).hidden = true);
 
@@ -28,7 +28,7 @@ const list = mountCatalogue(qs('[data-catalogue]'), {
 });
 const freshCats = CATEGORIES.filter((c) => fresh.some((p) => p.category === c.slug));
 qs('[data-tabs]').innerHTML = `<a href="new-arrivals.html#latest" data-tab="">View all</a>${freshCats.map((c) => `<a href="new-arrivals.html?category=${c.slug}#latest" data-tab="${c.slug}">${esc(c.name)}</a>`).join('')}`;
-qs('[data-new-count]').textContent = `${fresh.length} ${fresh.length === 1 ? 'bale' : 'bales'} posted in the last ${NEW_WINDOW_DAYS} days`;
+qs('[data-new-count]').textContent = 'Fresh additions from our latest posts';
 qs('[data-tabs]').addEventListener('click', (e) => {
   const a = e.target.closest('[data-tab]');
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -81,7 +81,7 @@ if (shows.length > 2) {
       <div class="vst__copy">
         <p class="vst__eye">New arrivals · on video</p>
         <h2 class="vst__title">Watch the<br>new bales</h2>
-        <p class="vst__text">See the stock before you order. These videos are from the last ${NEW_WINDOW_DAYS} days of posts.</p>
+        <p class="vst__text">See the stock before you order. Press play, find your favourites and ask our team about them.</p>
       </div>
       <div class="vst__now">
         <p class="vst__flag">Now showing</p>
@@ -111,7 +111,7 @@ if (shows.length > 2) {
 } else hide('[data-stage]');
 
 /* ---------- 4. Categories ---------- */
-qs('[data-strip]').innerHTML = CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}"><span class="strip7__pic">${pic(c.second && !MEDIA[c.second].stock ? c.second : c.cover, { sizes: '(max-width: 760px) 44vw, 200px', alt: '' })}${MEDIA[c.second && !MEDIA[c.second].stock ? c.second : c.cover].stock ? '<span class="tag">Style photo</span>' : ''}</span><span>${esc(c.name)}</span></a>`).join('');
+qs('[data-strip]').innerHTML = CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}"><span class="strip7__pic">${pic(c.second && !MEDIA[c.second].stock ? c.second : c.cover, { sizes: '(max-width: 760px) 44vw, 200px', alt: '' })}${MEDIA[c.second && !MEDIA[c.second].stock ? c.second : c.cover].stock ? '<span class="tag">Representative</span>' : ''}</span><span>${esc(c.name)}</span></a>`).join('');
 
 /* ---------- 6. Bale of the moment ---------- */
 if (moment) {
@@ -130,13 +130,13 @@ if (moment) {
       <button type="button" class="moment__add" data-add="${esc(moment.id)}">Add to basket</button>
       <a class="moment__wa" href="${productEnquiryLink(moment)}" target="_blank" rel="noopener">${I.whatsapp} Ask on WhatsApp</a>
     </div>
-    <p class="moment__line">${esc(moment.grade || '')}<br>Stock is confirmed on WhatsApp</p>
+    <p class="moment__line">${esc(moment.grade || '')}<br>Ask our team to confirm this bale</p>
   </div></div>`;
   qs('[data-moment]').addEventListener('click', (e) => { if (e.target.closest('[data-mplay]')) openVideo(moment.video.id, [VIDEOS.find((v) => v.id === moment.video.id)]); });
 } else hide('[data-moment]');
 
 /* ---------- 7. More to discover: bales that are not on this page yet ---------- */
-const older = live.filter((p) => !isNew(p)).sort((a, b) => hasPhotos(b) - hasPhotos(a) || (b.video?.views || 0) - (a.video?.views || 0)).slice(0, 10);
+const older = live.filter((p) => !isNew(p)).sort((a, b) => ownFirst(a, b) || (b.video?.views || 0) - (a.video?.views || 0)).slice(0, 10);
 qs('[data-more-bales]').innerHTML = older.map((p) => productCard(p)).join('');
 
 if (new URLSearchParams(location.search).size) qs('#latest').scrollIntoView({ behavior: 'instant' });

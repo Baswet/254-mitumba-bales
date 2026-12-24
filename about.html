@@ -4,59 +4,114 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About 254 Mitumba Bales | Wholesale Mitumba in Gikomba, Nairobi</title>
-  <meta name="description" content="254 Mitumba Bales (Bennar 254 Mitumba Bales) sells wholesale mitumba bales from Platinum 7 Building, Gikomba Market, Nairobi.">
+  <meta name="description" content="254 Mitumba Bales (Bennar 254 Mitumba Bales) supplies wholesale clothing, footwear and everyday fashion bales from Platinum 7 Building, Gikomba Market, Nairobi.">
   <meta name="theme-color" content="#121212">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gloock-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/about.css">
   <script defer src="assets/js/dist/about.js"></script>
 </head>
 <body>
-<main id="main">
-  <section class="banner" aria-labelledby="ab-title">
-    <div class="banner__photo" data-banner></div>
-    <div class="wrap banner__copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
-      <h1 class="page-hero__title" id="ab-title">From the heart of Gikomba</h1>
-    </div>
+<main id="main" class="ab">
+
+  <!-- Each section follows one reference. Blueprint: design-research/about-page/README.md -->
+
+  <!-- 1. HERO -->
+  <section class="ah" aria-labelledby="ab-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
+    <h1 class="ah__title" id="ab-title">Wholesale <br>fashion. From <br>the heart of <br>Gikomba</h1>
+    <a class="ah__btn" href="shop.html">Shop all bales</a>
+    <p class="ah__say">Discover clothing, footwear and everyday fashion collections sourced for wholesale buyers.</p>
+    <a class="ah__down" href="#story" aria-label="Go to our story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3v18M6 15l6 6 6-6"/></svg></a>
+    <div data-hero></div>
   </section>
-  <section class="section">
-    <div class="wrap about">
-      <p class="about__say">254 Mitumba Bales, also known as Bennar 254 Mitumba Bales, sells wholesale mitumba to resellers from Gikomba Market in Nairobi.</p>
-      <div class="prose">
-        <h2>What we supply</h2>
-        <p>We sell by the bale: dresses, creme-grade jeans, children’s wear and babylight, sneakers by the pair, T-shirts and shirts, hoodies, leather and puff jackets, school bags and household bales. Each listing shows what we have published about it: the grade, the number of pieces or pairs, the price and the bale-opening video.</p>
-        <p>Our TikTok, <a href="https://www.tiktok.com/@254mitumbabales" target="_blank" rel="noopener">@254mitumbabales</a>, is where we show bale openings and new stock. Customers also share samples from bales they bought from us.</p>
-        <div class="btns"><a class="btn btn--dark" href="shop.html">Shop all bales</a><a class="btn btn--ghost" href="inside-254.html">Watch bale videos</a></div>
+
+  <!-- 2. INTRODUCTION -->
+  <section class="ai" id="story" aria-labelledby="ai-title">
+    <span class="ai__mark" aria-hidden="true">254</span>
+    <p class="ai__eye">Bennar 254 Mitumba Bales</p>
+    <h2 class="ai__title" id="ai-title">Bales <i>from</i> <br>Gikomba Market <br><i>for</i> every reseller</h2>
+    <div class="ai__strip" data-strip></div>
+    <div class="ai__pair">
+      <div class="ai__copy">
+        <p class="ai__eye">Our business</p>
+        <h3>Packed — <br><i>by the</i> <br>bale</h3>
+        <p>254 Mitumba Bales, also known as Bennar 254 Mitumba Bales, sells wholesale mitumba from Gikomba Market in Nairobi.</p>
+        <p>We work with resellers, boutique owners and market traders. Pick a line you know your customers will love, see what the bale brings and build your stock around it.</p>
+        <a href="#supply">See what we supply</a>
       </div>
+      <div class="ai__pics" data-pair></div>
     </div>
   </section>
-  <div class="film" data-store></div>
-  <section class="section">
-    <div class="wrap about">
-      <h2 class="h-sec">Ordering and delivery</h2>
-      <div class="prose">
-        <h3 id="delivery">Delivery</h3>
-        <p data-delivery></p>
-        <h3 id="policies">Ordering and payment policy</h3>
-        <ul>
-          <li>Prices on this website are the prices we advertised in our posts. We confirm the current price before you pay.</li>
-          <li>Stock moves fast in Gikomba, so every bale is confirmed as available on WhatsApp or by phone before payment.</li>
-          <li>No payment is taken on this website. We agree payment directly with you.</li>
-          <li>Opening WhatsApp from this site does not place or pay for an order. Your order is confirmed when we reply.</li>
-          <li>Details we have not published, such as bale weight, show as “Not stated”. Ask us and we will tell you.</li>
-        </ul>
-        <h3>About the pictures</h3>
-        <p>Photos of clothes, bales and the store come from our own Facebook page. “Store photo” on a bale means a picture of our bales, not that exact one. Pictures marked “Style photo” show how clothes can be worn. They are not our stock or our customers.</p>
-      </div>
+
+  <!-- 3. WHAT WE SUPPLY -->
+  <section class="ap" id="supply" aria-label="What we supply"><div class="ap__grid" data-petals></div></section>
+
+  <!-- 4. INSIDE OUR BUSINESS -->
+  <section class="ag" aria-labelledby="ag-title">
+    <p class="ag__eye">Offloading, sorting and stacking in Gikomba</p>
+    <h2 class="ag__title" id="ag-title">From container <span>to stall.</span></h2>
+    <p class="ag__say">Bales come off the container, up to our store and onto the rail. Every photograph here is from our own posts.</p>
+    <div class="ag__btns"><a class="ag__go" href="inside-254.html">Watch bale videos</a><a href="new-arrivals.html">See new arrivals</a></div>
+    <div class="ag__reel" data-reel role="group" aria-label="Photos of our business. Drag, or use the arrow keys" tabindex="0"></div>
+    <div class="ag__foot"><span>Drag to explore</span><span class="ag__nav"><button type="button" data-turn="-1" aria-label="Previous photos"></button><button type="button" data-turn="1" aria-label="Next photos"></button></span></div>
+  </section>
+
+  <!-- 5. THE BALE EXPERIENCE -->
+  <section class="az" aria-labelledby="az-title">
+    <div class="az__film" data-film></div>
+    <div class="az__text">
+      <p>Every bale brings its own mix of colours, cuts and sizes. That is the pleasure of it: the strap comes off, the pieces come out and a new collection starts to take shape.</p>
+      <p>Our listings show the details we have for each bale, from grade and approximate quantity to price and video, so you can compare one with another before you talk to us.</p>
+    </div>
+    <a class="az__link" href="inside-254.html">Discover our bale openings</a>
+    <div class="az__book" data-book></div>
+    <div class="az__trio" data-trio></div>
+  </section>
+
+  <!-- 6. ORDERING AND DELIVERY -->
+  <section class="aw" id="delivery" aria-labelledby="aw-title">
+    <span id="policies"></span>
+    <span class="aw__stem" aria-hidden="true"></span>
+    <h2 class="aw__title" id="aw-title">Five easy steps from our store in Gikomba to your stall, shop or boutique.</h2>
+    <p class="aw__say aw__say--a">Browse at your own pace, then let our team help you with the details.</p>
+    <p class="aw__say aw__say--b">Collect your bale from our store or arrange delivery with us. Several of our TikTok adverts offer free delivery on the bale shown, so ask what applies to yours.</p>
+    <div class="aw__map">
+      <svg class="aw__path" viewBox="0 0 1000 1220" fill="none" aria-hidden="true"><path pathLength="1" d="M470 20C470 90 462 130 500 160C560 208 640 190 632 140C622 84 520 96 478 178C446 240 446 300 420 330C380 376 196 350 150 456C96 580 216 640 330 650C470 662 600 640 690 700C760 746 730 800 664 786C610 772 700 736 780 800C860 866 800 960 690 980C560 1004 420 980 400 1070C390 1120 430 1160 500 1200"/></svg>
+      <b class="aw__word" style="--x:49%;--y:0%">your order</b>
+      <ol>
+        <li style="--x:12%;--y:18.5%;--dx:44.6%;--dy:25%"><b>Explore the collections</b><span>Browse by category, compare grades and watch the videos.</span></li>
+        <li style="--x:44%;--y:31.5%;--dx:15%;--dy:37.4%"><b>Select a bale</b><span>Choose the line that suits your customers and your budget.</span></li>
+        <li style="--x:62%;--y:44%;--dx:33%;--dy:53.3%"><b>Contact our team</b><span>Send your basket on WhatsApp, or call and talk it through.</span></li>
+        <li style="--x:22%;--y:66%;--dx:80.5%;--dy:68%"><b>Confirm the details</b><span>We confirm availability, the current price and your order.</span></li>
+        <li style="--x:56%;--y:88%;--dx:39.8%;--dy:88.6%"><b>Collect or arrange delivery</b><span>Pick up in Gikomba, or agree the delivery with our team.</span></li>
+      </ol>
+    </div>
+    <a class="aw__btn" data-wa target="_blank" rel="noopener" href="https://wa.me/254716362516">Start on WhatsApp</a>
+  </section>
+
+  <!-- 7. FIND US -->
+  <section class="af" aria-labelledby="af-title" data-find></section>
+
+  <!-- 8. CONNECT -->
+  <section class="ac" aria-labelledby="ac-title">
+    <div class="ac__tiles" data-cloud></div>
+    <div class="ac__copy">
+      <h2 id="ac-title">Follow <br>the bales</h2>
+      <p>New stock, bale openings and customer favourites, straight from our store.</p>
+      <div class="ac__links" data-social></div>
     </div>
   </section>
-  <section class="rack" aria-label="More photos from our store" data-rack></section>
-  <section class="section" aria-labelledby="find-title">
-    <div class="wrap about">
-      <h2 class="h-sec" id="find-title">Find us</h2>
-      <div class="contact-list" data-contact-cards></div>
-    </div>
+
+  <!-- 9. CLOSING -->
+  <section class="ae" aria-labelledby="ae-title">
+    <h2 class="ae__small" id="ae-title">Discover your <br>next wholesale <br>collection.</h2>
+    <p class="ae__big" aria-hidden="true"><span>2</span><span>5</span><span>4</span></p>
+    <div class="ae__man" data-man></div>
+    <div class="ae__btns"><a href="shop.html">Explore all bales</a><a data-wa target="_blank" rel="noopener" href="https://wa.me/254716362516">Chat with us</a></div>
+    <p class="ae__side">Explore our clothing, <br>footwear and everyday <br>fashion bales.</p>
   </section>
 </main>
 </body>

@@ -1,8 +1,9 @@
 import { mountLayout } from '../components/layout.js';
 import { productCard } from '../components/product-card.js';
-import { pic, hasPhotos } from '../components/bale-art.js';
+import { pic, ownFirst } from '../components/bale-art.js';
 import { wireVideos } from '../components/video-modal.js';
 import { mountCategoryBoard } from '../components/category-board.js';
+import { mountFeatured, FEATURED } from '../components/featured.js';
 import { mountWhy } from '../components/why.js';
 import { mountGallery } from '../components/lightbox.js';
 import { I } from '../components/icons.js';
@@ -16,7 +17,7 @@ mountLayout('home');
 
 const live = PRODUCTS.filter((p) => p.published !== false);
 const put = (sel, html) => (qs(sel).innerHTML = html);
-const STYLE = '<span class="tag">Style photo</span>';
+const STYLE = '<span class="tag">Representative</span>';
 
 qsa('[data-wa-general]').forEach((a) => (a.href = generalLink()));
 
@@ -24,9 +25,7 @@ put('[data-hero-photo]', pic('man-among-bales', { sizes: '(max-width: 900px) 100
 
 mountCategoryBoard(qs('[data-cats]'));
 
-// Featured: one large bale and four beside it, all with a price and their own photo.
-const FEATURED = ['premium-leather-jackets-bale', 'super-premium-dresses-bale', 'unisex-designer-sneakers-bale', 'creme-ladies-jeans-bale', 'kids-canvas-shoes-bale'];
-put('[data-featured]', FEATURED.map((id) => live.find((p) => p.id === id)).filter(Boolean).map((p, i) => productCard(p, { lead: i === 0 })).join(''));
+mountFeatured(qs('[data-featured]'));
 
 put('[data-look-a]', `${pic('denim-trio', { sizes: '(max-width: 900px) 100vw, 58vw' })}${STYLE}<span class="look__label">Shop jeans</span>`);
 put('[data-look-b]', `${pic('palm-shirt', { sizes: '(max-width: 900px) 60vw, 26vw' })}${STYLE}<span class="look__label">Shop Hawaii prints</span>`);
@@ -49,7 +48,7 @@ show(homeVideos[0]);
 }));
 wireVideos(qs('.stage'), () => homeVideos);
 
-const newest = live.filter(isNew).sort((a, b) => hasPhotos(b) - hasPhotos(a) || b.postedAt.localeCompare(a.postedAt));
+const newest = live.filter(isNew).sort((a, b) => ownFirst(a, b) || b.postedAt.localeCompare(a.postedAt));
 put('[data-new-rail]', newest.filter((p) => !FEATURED.includes(p.id)).slice(0, 9).map((p) => productCard(p, { date: true })).join(''));
 
 // Popular lines: each opens a search that has results.

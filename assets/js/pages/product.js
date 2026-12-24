@@ -1,6 +1,6 @@
 import { mountLayout } from '../components/layout.js';
 import { productCard } from '../components/product-card.js';
-import { productMedia, hasPhotos, storePhoto } from '../components/bale-art.js';
+import { productMedia, photoKind, photoTag, LABEL } from '../components/bale-art.js';
 import { createViewer } from '../components/lightbox.js';
 import { setMeta } from '../components/page-bits.js';
 import { I } from '../components/icons.js';
@@ -35,8 +35,7 @@ function render(p) {
     `${p.description} Code ${p.code}. Order from 254 Mitumba Bales, Gikomba, Nairobi.`
   );
 
-  const own = hasPhotos(p);
-  const photos = own ? p.images : [storePhoto(p).name];
+  const photos = p.images;
   const views = photos.map((name, i) => ({ type: 'img', name, i }));
   if (p.video) views.push({ type: 'video' });
   const watched = p.video?.views ? ` ${compact(p.video.views)} views on TikTok.` : '';
@@ -58,7 +57,7 @@ function render(p) {
         <p class="sr-only" aria-live="polite" data-view-say></p>
       </div>
       <div class="px__under">
-        <p class="px__note">${I.info}<span>${own ? 'Photos from our own posts. Pieces differ from bale to bale.' : `A photo of bales in our store, not this exact one.${p.video ? ' The video shows this bale.' : ' Ask us for photos.'}`}</span></p>
+        <p class="px__note">${I.info}<span data-note></span></p>
         ${p.video ? `<button type="button" class="btn btn--dark px__watch" data-watch>${I.play} Watch the bale video</button>` : ''}
       </div>
     </section>
@@ -67,12 +66,12 @@ function render(p) {
       <p class="px__tags">${isNew(p) ? '<span class="px__new">New</span>' : ''}<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a><span>Code ${esc(p.code)}</span></p>
       <h1 class="px__title">${esc(p.name)}</h1>
       <div class="px__price">
-        ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for today’s price</small>'}
+        ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
       </div>
       <p class="px__stock px__stock--${av.tone}">${esc(av.label)}</p>
       <dl class="px__facts">
-        <div><dt>Contents</dt><dd>${pcs ? esc(pcs) : 'Ask us'}</dd></div>
-        <div><dt>Grade</dt><dd>${p.grade ? esc(p.grade) : 'Ask us'}</dd></div>
+        <div><dt>Contents</dt><dd>${pcs ? esc(pcs) : 'Shared on enquiry'}</dd></div>
+        <div><dt>Grade</dt><dd>${p.grade ? esc(p.grade) : 'Shared on enquiry'}</dd></div>
         ${p.sizes ? `<div><dt>Sizes / ages</dt><dd>${esc(p.sizes)}</dd></div>` : ''}
         ${p.origin ? `<div><dt>Origin</dt><dd>${esc(p.origin)}</dd></div>` : ''}
         ${p.weightKg ? `<div><dt>Weight</dt><dd>${p.weightKg} kg</dd></div>` : ''}
@@ -88,15 +87,15 @@ function render(p) {
           <button class="btn btn--red btn--lg" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''}>${I.bag} Add to basket</button>
         </div>
         <a class="btn btn--wa btn--lg btn--block" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}">${I.whatsapp} Order on WhatsApp</a>
-        <p class="px__confirm">We confirm stock, price and delivery with you on WhatsApp before you pay.</p>
+        <p class="px__confirm">Prices and stock are confirmed on WhatsApp before payment.</p>
       </div>
       <details class="px__ask"><summary>Add a question to your WhatsApp message ${I.chevron}</summary>
         <label class="sr-only" for="ask">Your question</label>
         <textarea id="ask" maxlength="400" placeholder="e.g. Can you deliver to Nakuru? Do you have more sizes?"></textarea>
       </details>
       <ul class="px__assure">
-        <li>${I.truck}<span><b>Delivery</b>${p.advertisedDelivery ? esc(p.advertisedDelivery) + '. ' : ''}Area and timing are confirmed when you order.</span></li>
-        <li>${I.info}<span><b>Payment</b>${esc(BUSINESS.paymentNote)}</span></li>
+        <li>${I.truck}<span><b>Delivery</b>${p.advertisedDelivery ? esc(p.advertisedDelivery) + '. ' : ''}Our team arranges the area and timing with you.</span></li>
+        <li>${I.info}<span><b>Personal service</b>Speak to our team about the grade, the pieces and the next steps for your order.</span></li>
         <li>${I.pin}<span><b>Collect or visit</b>${esc(BUSINESS.location.building)}, ${esc(BUSINESS.location.market)}.</span></li>
       </ul>
     </section>
@@ -105,24 +104,24 @@ function render(p) {
   <section class="inside ${p.video ? '' : 'inside--novideo'}" aria-labelledby="in-title">
     <div class="inside__copy">
       <h2 class="inside__title" id="in-title">What’s inside this bale?</h2>
-      <p class="inside__lead">${p.video && own ? 'Explore the available bale photographs and opening video to get a closer look at the stock.' : p.video ? 'Watch our video of this bale to get a closer look at the stock.' : own ? 'Explore the available bale photographs to get a closer look at the stock.' : 'Ask us for photos of this bale and we will send them on WhatsApp.'}</p>
+      <p class="inside__lead">${p.video ? 'Watch our video of this bale, then look through the photographs to see the kind of pieces it brings to your stall.' : 'Look through the photographs for the kind of pieces this bale brings to your stall, and ask us for more on WhatsApp.'}</p>
       <ul class="ticks">${(p.highlights || []).map((h) => `<li>${I.check}<span>${esc(h)}</span></li>`).join('')}</ul>
       <p class="inside__src">${esc(p.description)} From our <a href="${p.video ? tiktokUrl(p) : p.sourceUrl}" target="_blank" rel="noopener">${p.video ? 'TikTok' : 'Facebook'} post of ${formatDate(p.postedAt)}</a>.</p>
     </div>
     ${p.video ? `<div class="inside__video" data-inside><button type="button" data-inside-play>${productMedia(p)}<span class="inside__play">${I.play}</span><span class="inside__cap"><b>Play the bale video</b><small>The TikTok video we posted with this bale.${watched}</small></span></button></div>` : ''}
     <div class="inside__photos">
-      <h3>${own ? 'Photos from our posts' : 'From our store'}</h3>
-      <div class="inside__grid">${photos.slice(0, 3).map((n, i) => `<button type="button" data-zoom="${i}" aria-label="Open photo ${i + 1} larger">${productMedia(p, { index: i, variant: 'card' })}</button>`).join('')}</div>
-      <p>${own ? 'They show the kind of stock in this bale. Every bale is packed with different pieces.' : 'This photo shows bales in our store. It is not this exact bale.'}</p>
+      <h3>A closer look</h3>
+      <div class="inside__grid">${photos.slice(0, 3).map((n, i) => `<button type="button" data-zoom="${i}" aria-label="Open photo ${i + 1} larger">${productMedia(p, { index: i, variant: 'card' })}${photoTag(n)}</button>`).join('')}</div>
+      <p>Every bale is packed with its own mix of pieces, colours and sizes.</p>
     </div>
   </section>
 
   <section class="osteps" aria-labelledby="dl-title">
-    <h2 id="dl-title">Ordering this bale</h2>
+    <h2 id="dl-title">Ready to order?</h2>
     <ol>
-      <li><b>Send the order</b><span>Your WhatsApp message names the bale, its code ${esc(p.code)}${p.price ? ` and the price, ${ksh(p.price)}` : ''}.</span></li>
-      <li><b>We confirm</b><span>We reply with stock, the final price, delivery and how to pay.</span></li>
-      <li><b>Collect or get it delivered</b><span>Prefer to talk? Call <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a>.</span></li>
+      <li><b>Send your enquiry</b><span>WhatsApp opens with the bale name, code ${esc(p.code)}${p.price ? `, price` : ''} and quantity already typed out.</span></li>
+      <li><b>Confirm the details</b><span>Our team confirms availability, the current price and your next steps.</span></li>
+      <li><b>Collect or arrange delivery</b><span>Pick up in Gikomba or agree delivery with us. Prefer to talk? Call <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a>.</span></li>
     </ol>
   </section>
 
@@ -153,11 +152,12 @@ function render(p) {
     const v = views[at];
     qsa('[data-view]', root).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === at)));
     main.classList.toggle('is-video', v.type === 'video');
+    qs('[data-note]', root).textContent = v.type === 'video' ? 'Our own video of this bale, posted on TikTok.' : LABEL[photoKind(v.name)][1];
     if (v.type === 'video') {
       if (play && inside) inside.innerHTML = insidePoster; // never two players at once
       main.innerHTML = play ? player : `<button type="button" class="px__poster" data-watch>${productMedia(p)}<span class="px__play">${I.play}</span><strong>Watch the bale</strong><small>Our TikTok video of this bale.${watched}</small></button>`;
     } else {
-      main.innerHTML = `<button type="button" class="px__zoom" data-zoom="${v.i}" aria-label="Open this photo larger">${productMedia(p, { index: v.i, eager: n === 0 })}</button>${own ? '' : '<span class="tag">Store photo</span>'}`;
+      main.innerHTML = `<button type="button" class="px__zoom" data-zoom="${v.i}" aria-label="Open this photo larger">${productMedia(p, { index: v.i, eager: n === 0 })}</button>${photoTag(v.name)}`;
     }
   }
   const go = (d) => {

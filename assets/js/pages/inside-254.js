@@ -14,7 +14,7 @@ wireVideos(topEl, () => top);
 const cats = VIDEO_CATEGORIES.filter((c) => VIDEOS.some((v) => v.cat === c.slug));
 const tabs = qs('[data-tabs]');
 tabs.innerHTML = [{ slug: '', name: 'All videos' }, ...cats]
-  .map((c) => `<button type="button" class="vtab" data-cat="${c.slug}">${c.name} <small>${c.slug ? VIDEOS.filter((v) => v.cat === c.slug).length : VIDEOS.length}</small></button>`)
+  .map((c) => `<button type="button" class="vtab" data-cat="${c.slug}">${c.name}</button>`)
   .join('');
 
 let current = VIDEOS;
@@ -22,7 +22,7 @@ function show(slug) {
   current = slug ? VIDEOS.filter((v) => v.cat === slug) : VIDEOS;
   qsa('.vtab', tabs).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === slug)));
   qs('[data-grid]').innerHTML = current.map((v) => videoCard(v)).join('');
-  qs('[data-vcount]').textContent = `${current.length} video${current.length === 1 ? '' : 's'}, newest first`;
+  qs('[data-vcount]').textContent = slug ? `Showing ${cats.find((c) => c.slug === slug).name.toLowerCase()}` : 'Showing all videos';
   const u = new URL(location.href);
   slug ? u.searchParams.set('c', slug) : u.searchParams.delete('c');
   history.replaceState(null, '', u);

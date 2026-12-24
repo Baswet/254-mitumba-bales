@@ -23,7 +23,7 @@ const arrows = (what) => `<div class="why__arrows"><button type="button" data-go
 
 const TRUST = [
   ['You see it first', 'Bale-opening videos and photos from our own posts.', [['inside-254.html', 'Watch bale videos']]],
-  ['Prices in the open', 'When we have advertised a price, it is on the bale.', [['shop.html', 'Shop all bales']]],
+  ['Prices in the open', 'Advertised prices are shown on the bale, so you can plan your stock.', [['shop.html', 'Shop all bales']]],
   ['You talk to us', 'One number for calls and WhatsApp.', [[`tel:${BUSINESS.phoneTel}`, 'Call us'], ['wa', 'WhatsApp us']]],
   ['You can visit', 'Platinum 7 Building, 3rd floor, Room T4, Gikomba.', [[BUSINESS.location.mapUrl, 'Directions to Gikomba'], ['contact.html', 'Contact us']]],
 ];
@@ -52,7 +52,7 @@ export function mountWhy(el) {
         <p>“Wholesale fashion should be something you can see, explore and buy with confidence. We show you our bales, share advertised prices and make it easy to reach us directly or visit us in Gikomba.”</p>
       </div>
       <div class="why__model">${pic('model-floral-dress-cutout', { sizes: '(max-width: 640px) 80vw, 38vw' })}</div>
-      <small class="why__stock">Style photo</small>
+      <small class="why__stock">Representative</small>
     </div>
     <div class="why__reviews" role="group" aria-labelledby="rev-title">
       ${'abcdefg'.split('').map((k) => `<i class="orb orb--${k}" aria-hidden="true"></i>`).join('')}

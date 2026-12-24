@@ -2,7 +2,6 @@ import { mountLayout } from '../components/layout.js';
 import { productMedia } from '../components/bale-art.js';
 import { I } from '../components/icons.js';
 import { basket } from '../lib/basket.js';
-import { BUSINESS } from '../data/business.js';
 import { categoryBySlug } from '../data/categories.js';
 import { esc, ksh, priceText, piecesLabel, qs, productUrl, announce } from '../lib/util.js';
 import { basketOrderLink } from '../lib/whatsapp.js';
@@ -21,7 +20,7 @@ function saved() {
 function render() {
   const lines = basket.detailed();
   if (!lines.length) {
-    root.innerHTML = `<div class="empty empty--wide"><div class="empty__art">${I.bag}</div><p><strong>Your basket is empty.</strong></p><p>Add bales from the shop, then come back here to send your order on WhatsApp.</p><div class="empty__actions"><a class="btn btn--dark" href="shop.html">Browse bales ${I.arrow}</a></div></div>`;
+    root.innerHTML = `<div class="empty empty--wide"><div class="empty__art">${I.bag}</div><p><strong>Your basket is empty.</strong></p><p>Explore the collection, choose the bales that suit your customers and send us one simple order enquiry.</p><div class="empty__actions"><a class="btn btn--dark" href="shop.html">Browse bales ${I.arrow}</a></div></div>`;
     return;
   }
   const t = basket.totals();
@@ -38,7 +37,7 @@ function render() {
           <div class="bline__info">
             <p class="pcard__meta"><span>${esc(cat.name)} · ${esc(p.code)}</span></p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Contents confirmed on WhatsApp'}</p>
+            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Contents shared on enquiry'}</p>
             <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale` : 'Price on request'}</p>
           </div>
           <div class="bline__side">
@@ -56,14 +55,14 @@ function render() {
     <aside class="summary panel" aria-labelledby="sum-title">
       <h2 id="sum-title">Order summary</h2>
       <div class="sumrow"><span>Priced bales</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
-      ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} no single published price. We will quote ${t.unpriced > 1 ? 'them' : 'it'} on WhatsApp.</p>` : ''}
-      <p class="note">Delivery: arranged with you after you send the order.</p>
+      ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} a price our team will share with you on WhatsApp.</p>` : ''}
+      <p class="note">Collection or delivery is arranged with our team.</p>
       <form class="form" novalidate data-order-form>
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required value="${esc(c.name || '')}"><p class="field__err" id="e-name"></p></div>
         <div class="field"><label for="c-phone">Phone number <small>(Kenyan mobile)</small></label><input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required value="${esc(c.phone || '')}"><p class="field__err" id="e-phone"></p></div>
         <div class="field"><label for="c-loc">Delivery location</label><input id="c-loc" name="location" autocomplete="address-level2" placeholder="Town and area, e.g. Nakuru, Section 58" required value="${esc(c.location || '')}"><p class="field__err" id="e-location"></p></div>
         <div class="field"><label for="c-notes">Questions or notes <small>(optional)</small></label><textarea id="c-notes" name="notes" maxlength="500" placeholder="Anything we should know?">${esc(c.notes || '')}</textarea></div>
-        <p class="notice">${I.info}<span>Sending opens WhatsApp with your order typed out. <b>Your order is placed only when we reply to confirm it.</b> ${esc(BUSINESS.paymentNote)}</span></p>
+        <p class="notice">${I.info}<span>WhatsApp opens with your order typed out, ready to send. <b>Your order is confirmed when our team replies</b> with availability, the current price and your next steps.</span></p>
         <button class="btn btn--wa btn--lg btn--block" type="submit">${I.whatsapp} Send order on WhatsApp</button>
         <div data-sent></div>
       </form>

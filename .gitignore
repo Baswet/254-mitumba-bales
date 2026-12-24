@@ -24,3 +24,6 @@ design-research/**/*.jpg
 design-research/**/*.jpeg
 design-research/**/*.png
 design-research/**/*.webp
+
+# Internal reports: price research and catalogue suggestions the business has not approved
+reports/

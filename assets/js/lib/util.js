@@ -24,7 +24,7 @@ export const piecesLabel = (p) =>
 
 export const AVAILABILITY = {
   'in-stock': { label: 'In stock', tone: 'ok' },
-  confirm: { label: 'Ask to confirm stock', tone: 'ask' },
+  confirm: { label: 'Ask about availability', tone: 'ask' },
   'sold-out': { label: 'Sold out', tone: 'out' },
 };
 

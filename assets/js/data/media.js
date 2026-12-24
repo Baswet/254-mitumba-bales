@@ -473,6 +473,347 @@ export const MEDIA = {
   ],
   "alt": "Orange denim jacket at the front of a full rail"
  },
+ "bale-fleece-pajamas": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1287,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Clear-wrapped bale of fleece pajamas with green straps"
+ },
+ "bale-flannel": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1056,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Bale of flannel shirts in the store, with our caption on it"
+ },
+ "bale-socks": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1652,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Clear-wrapped bale of socks"
+ },
+ "bale-children-medium": {
+  "dir": "products",
+  "w": 1440,
+  "h": 903,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Children’s medium bale with its printed bale tag"
+ },
+ "bale-ladies-tops": {
+  "dir": "products",
+  "w": 1440,
+  "h": 816,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Ladies’ tops bale with its pink bale tag"
+ },
+ "bale-capri": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1536,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Clear-wrapped bale of capri pants"
+ },
+ "bale-crop-tops": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1027,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Crop tops bale with its bale tag, in our store"
+ },
+ "college-jackets-rail": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Lime green college jacket at the front of a full rail"
+ },
+ "college-jackets-rail-2": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of college jackets seen from the side, green one in front"
+ },
+ "college-jersey-2020": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Grey college top with 2020 on the front, on a rail"
+ },
+ "bales-roundneck": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Stacked round-neck T-shirt bales, with our caption on them"
+ },
+ "kids-fleece-close": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Grey children’s fleece piece on a rail"
+ },
+ "kids-fleece-rail": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of animal-print children’s fleece pieces"
+ },
+ "kids-sneakers-purple": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Purple and cream kids high-top sneakers in one hand"
+ },
+ "kids-sneakers-blue": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Blue and white kids high-top sneakers in one hand"
+ },
+ "kids-sneakers-lilac": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pink and lilac kids high-top sneakers in one hand"
+ },
+ "kids-canvas-check": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Checked kids canvas shoes in front of a pile of pairs"
+ },
+ "ladies-knit-top": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Purple knitted top on a hanger with its tag on"
+ },
+ "jackets-rail": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of knitwear and jackets seen from the side"
+ },
+ "bomber-rust-rail": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rust satin jacket at the front of a rail"
+ },
+ "sneakers-pastel": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pastel running shoes in one hand"
+ },
+ "sneakers-blue-black": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Blue and black sneakers in one hand"
+ },
+ "sneakers-yellow": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Yellow sneakers in one hand"
+ },
+ "bedding-orange": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Folded bedding with orange and green leaves"
+ },
+ "bedding-yellow": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Folded yellow and leaf-print bedding"
+ },
+ "bales-green-strap": {
+  "dir": "warehouse",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Colourful bales strapped in green, with their bale tags"
+ },
+ "bales-green-strap-2": {
+  "dir": "warehouse",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Close view of bales strapped in green, with their bale tags"
+ },
+ "sweatshirt-black-mustard": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Black and mustard sweatshirts at the front of a rail"
+ },
+ "sweatshirts-rail-2": {
+  "dir": "products",
+  "w": 3000,
+  "h": 3999,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of sweatshirts, mustard one in front"
+ },
+ "jeans-stack-tags": {
+  "dir": "products",
+  "w": 1440,
+  "h": 1920,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Stack of jeans with the shop tags still on"
+ },
+ "denim-rail-hand": {
+  "dir": "products",
+  "w": 3000,
+  "h": 4000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Hand going through a rail of denim and corduroy"
+ },
  "backpack-wall": {
   "dir": "categories",
   "w": 1800,
@@ -544,5 +885,497 @@ export const MEDIA = {
   ],
   "alt": "Woman in an orange jacket and green velvet trousers",
   "stock": "@xtrovarts"
+ },
+ "baby-onesies-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pink, white and turquoise baby clothes on small hangers",
+  "stock": "@jax969"
+ },
+ "baby-knits-pile": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1125,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pile of rolled blue and white baby clothes",
+  "stock": "@enginakyurt"
+ },
+ "baby-bodysuit-flat": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1127,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Plain white baby bodysuit laid flat with a teddy bear",
+  "stock": "@mediamodifier"
+ },
+ "baby-drawer": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Drawer of neatly folded baby clothes",
+  "stock": "@carrieallenllc"
+ },
+ "baby-onesies-shelf": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Baby bodysuits hanging above a shelf of small shoes",
+  "stock": "@jax969"
+ },
+ "baby-hangers-white": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1874,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "White patterned baby clothes on wooden hangers",
+  "stock": "@ubyyanes"
+ },
+ "girls-dress-blue": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2256,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Blue floral girls’ dress on a hanger",
+  "stock": "@achionetti"
+ },
+ "girls-dresses-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Shop rail full of girls’ dresses",
+  "stock": "unsplash"
+ },
+ "girls-dress-pink": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pink printed girls’ dress on a hanger",
+  "stock": "@pedrotheartist"
+ },
+ "girls-dresses-line": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Three dresses hanging outdoors on a line",
+  "stock": "@fujiphilm"
+ },
+ "tshirts-kids-folded": {
+  "dir": "products",
+  "w": 1500,
+  "h": 844,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Stacks of folded T-shirts in bright colours",
+  "stock": "@ariane_977"
+ },
+ "tshirts-rainbow": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1125,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "T-shirts on hangers from green to yellow",
+  "stock": "@greg_rosenke"
+ },
+ "puffer-yellow": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Mustard puffer jacket hanging up",
+  "stock": "@thomholmes"
+ },
+ "puffer-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of puffer jackets at a market",
+  "stock": "@markusspiske"
+ },
+ "school-bag-green": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1992,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pale green backpack against a plain wall",
+  "stock": "@rachjl"
+ },
+ "school-bags-shop": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Shop wall hung with backpacks",
+  "stock": "@joeir"
+ },
+ "tshirts-flat-five": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2667,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Folded T-shirts in red, white, black, navy and yellow",
+  "stock": "@mohammadsalman"
+ },
+ "tshirts-mono-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 692,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Black and white T-shirts on a rail",
+  "stock": "@420fourtwoo"
+ },
+ "tshirts-stack-hand": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1001,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Hand holding a stack of folded T-shirts",
+  "stock": "@towfiqu999999"
+ },
+ "tshirts-print-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of black printed T-shirts",
+  "stock": "@barncreative"
+ },
+ "tshirts-seven-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Seven coloured tops on a white rail",
+  "stock": "@bennieray"
+ },
+ "sweatshorts-red": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Red drawstring sweatshorts being worn",
+  "stock": "@jornadaprodutora"
+ },
+ "shorts-red-plain": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Red casual shorts being worn",
+  "stock": "@enginakyurt"
+ },
+ "beach-shorts-blue": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2256,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Bright blue beach shorts and a volleyball",
+  "stock": "@tamarabellis"
+ },
+ "beach-shorts-stripe": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1500,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Man in striped board shorts outdoors",
+  "stock": "@kristinoboxers"
+ },
+ "trackpants-three": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Three pairs of drawstring trackpants laid flat",
+  "stock": "@blueeyeaa"
+ },
+ "trackpants-stripe": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1200,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pale green trackpants with a black side stripe",
+  "stock": "@ksbphotography"
+ },
+ "crop-top-blue": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2108,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Pale blue ribbed crop top being worn",
+  "stock": "@enginakyurt"
+ },
+ "crop-top-button": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2171,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "White buttoned crop top being worn",
+  "stock": "@enginakyurt"
+ },
+ "bodysuit-black": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Black long-sleeved bodysuit being worn",
+  "stock": "@martz90"
+ },
+ "skirt-black": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Black flared skirt being worn",
+  "stock": "@enginakyurt"
+ },
+ "skirt-pleated": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2251,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Dark pleated skirt in motion",
+  "stock": "@vickyworld"
+ },
+ "skirts-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1002,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Long rail of clothes in many colours",
+  "stock": "@fujiphilm"
+ },
+ "palazzo-print": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Wide printed palazzo pants in orange and green",
+  "stock": "@enginakyurt"
+ },
+ "palazzo-green": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2250,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Woman in wide green palazzo pants",
+  "stock": "@lauraaoliveira"
+ },
+ "ladies-tops-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Ladies’ tops hanging from a branch rail",
+  "stock": "@priscilladupreez"
+ },
+ "shirt-cotton-collars": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Three cotton shirts on wooden hangers",
+  "stock": "@nimblemade"
+ },
+ "shirts-mixed-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Mixed shirts hanging close together",
+  "stock": "@nickdepartee"
+ },
+ "shirts-cotton-folded": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Three folded cotton shirts",
+  "stock": "@nimblemade"
+ },
+ "shirts-cotton-rail": {
+  "dir": "products",
+  "w": 1500,
+  "h": 1000,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Rail of men’s cotton shirts in blue, white and stripes",
+  "stock": "@waldemarbrandt67w"
+ },
+ "hoodie-grey-back": {
+  "dir": "products",
+  "w": 1500,
+  "h": 2262,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Back of a grey printed hoodie",
+  "stock": "@josefholz"
  }
 };

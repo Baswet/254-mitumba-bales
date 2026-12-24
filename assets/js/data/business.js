@@ -35,7 +35,7 @@ export const BUSINESS = {
   // What the business itself advertises about delivery. Individual product posts say
   // "free delivery"; no delivery areas, times or fees beyond that have been published.
   deliveryNote:
-    'Several bale adverts on our TikTok say "free delivery". Delivery area, timing and any charges are confirmed with you on WhatsApp or by phone before you pay.',
-  paymentNote:
-    'No payment is taken on this website. Payment is agreed directly with 254 Mitumba Bales when your order is confirmed.',
+    'Collect your bale from our store in Gikomba, or arrange delivery with our team. Several of our TikTok adverts offer free delivery on the bale shown, so ask us what applies to the one you choose.',
+  orderNote:
+    'Our team will confirm availability, pricing and the next steps for your order.',
 };

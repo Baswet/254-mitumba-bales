@@ -90,7 +90,7 @@ function footer() {
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
       ${logo('logo--light')}
-      <p class="site-footer__tag">Wholesale mitumba bales from Gikomba Market, Nairobi.</p>
+      <p class="site-footer__tag">Wholesale fashion from the heart of Gikomba: clothing, footwear and everyday essentials for resellers, boutiques and market traders.</p>
       <div class="social">
         <a href="${BUSINESS.social.tiktok.url}" target="_blank" rel="noopener" aria-label="TikTok ${BUSINESS.social.tiktok.handle}">${I.tiktok}</a>
         <a href="${BUSINESS.social.facebook.url}" target="_blank" rel="noopener" aria-label="Facebook ${BUSINESS.social.facebook.handle}">${I.facebook}</a>
@@ -105,10 +105,10 @@ function footer() {
     </nav>
     <nav aria-label="Help"><h2 class="site-footer__h">Help</h2>
       <a href="index.html#how-to-order">How to order</a>
-      <a href="about.html#delivery">Delivery</a>
-      <a href="about.html#policies">Ordering &amp; payment policy</a>
+      <a href="about.html#delivery">Collection &amp; delivery</a>
+      <a href="about.html">About 254</a>
       <a href="inside-254.html">Bale videos</a>
-      <a href="contact.html">Customer support</a>
+      <a href="contact.html">Talk to our team</a>
       <a href="basket.html">Your basket</a>
     </nav>
     <div><h2 class="site-footer__h">Visit or call</h2>
@@ -119,8 +119,8 @@ function footer() {
   </div>
   <p class="site-footer__big" aria-hidden="true">254 Mitumba Bales</p>
   <div class="wrap site-footer__base">
-    <p>© ${new Date().getFullYear()} ${BUSINESS.name}. Prices and stock are confirmed on WhatsApp before payment.</p>
-    <p>“Store photo” means a picture of our bales, not that exact bale.</p>
+    <p>© ${new Date().getFullYear()} ${BUSINESS.name}. All rights reserved.</p>
+    <p>Prices and stock are confirmed on WhatsApp before payment.</p>
   </div>
 </footer>
 
@@ -140,7 +140,7 @@ function renderMiniBasket() {
   if (!box) return;
   const lines = basket.detailed();
   if (!lines.length) {
-    box.innerHTML = `<div class="empty"><div class="empty__art">${I.bag}</div><p><strong>Your basket is empty.</strong></p><p>Add bales while you browse, then send the whole order on WhatsApp.</p><a class="btn btn--dark" href="shop.html">Browse bales ${I.arrow}</a></div>`;
+    box.innerHTML = `<div class="empty"><div class="empty__art">${I.bag}</div><p><strong>Your basket is empty.</strong></p><p>Find a bale you like, add it here and send us your order enquiry on WhatsApp.</p><a class="btn btn--dark" href="shop.html">Browse bales ${I.arrow}</a></div>`;
     return;
   }
   const t = basket.totals();
@@ -160,7 +160,7 @@ function renderMiniBasket() {
     .join('')}</ul>
   <div class="mini-basket__foot">
     <div class="sumrow"><span>${t.bales} bale${t.bales === 1 ? '' : 's'}</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
-    ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's' : ''} without a single published price will be quoted on WhatsApp.</p>` : ''}
+    ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's' : ''} will be priced for you on WhatsApp.</p>` : ''}
     <a class="btn btn--red btn--block" href="basket.html">Review order ${I.arrow}</a>
   </div>`;
 }

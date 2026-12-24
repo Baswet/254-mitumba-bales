@@ -5,7 +5,7 @@ import { CATEGORIES, categoryBySlug } from '../data/categories.js';
 import { productCard } from './product-card.js';
 import { I } from './icons.js';
 import { esc, ksh, isNew, qs, qsa, announce, AVAILABILITY } from '../lib/util.js';
-import { hasPhotos } from './bale-art.js';
+import { ownFirst } from './bale-art.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 // Lowest and highest advertised price (they differ only when a post gives a range).
@@ -13,7 +13,7 @@ const low = (p) => p.price ?? p.priceRange?.[0];
 const high = (p) => p.price ?? p.priceRange?.[1];
 
 const SORTS = {
-  featured: { label: 'Own photos first', fn: (a, b) => hasPhotos(b) - hasPhotos(a) || b.postedAt.localeCompare(a.postedAt) },
+  featured: { label: 'Recommended', fn: (a, b) => ownFirst(a, b) || b.postedAt.localeCompare(a.postedAt) },
   newest: { label: 'Newest first', fn: (a, b) => b.postedAt.localeCompare(a.postedAt) },
   'price-asc': { label: 'Price: low to high', fn: (a, b) => (low(a) ?? Infinity) - (low(b) ?? Infinity) },
   'price-desc': { label: 'Price: high to low', fn: (a, b) => (high(b) ?? -Infinity) - (high(a) ?? -Infinity) },
@@ -38,6 +38,7 @@ export function matchesQuery(p, q) {
  * @param {string} [o.defaultSort]
  * @param {string} [o.emptyText]
  * @param {string} [o.title] heading over the grid
+ * @param {Array} [o.bands] [{after, html}] promotions between the cards, shown while nothing is filtered
  */
 export function mountCatalogue(root, o) {
   const base = o.products.filter((p) => p.published !== false && (!o.lockCategory || p.category === o.lockCategory));
@@ -52,12 +53,12 @@ export function mountCatalogue(root, o) {
   const group = (title, body, open = true) =>
     `<details class="fgroup" ${open ? 'open' : ''}><summary>${title}${I.chevron}</summary><div class="fgroup__body">${body}</div></details>`;
   const check = (name, value, label, count) =>
-    `<label class="fcheck"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="fcheck__box" aria-hidden="true">${I.check}</span><span>${esc(label)}</span>${count != null ? `<small data-n="${name}|${esc(value)}">${count}</small>` : ''}</label>`;
+    `<label class="fcheck"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="fcheck__box" aria-hidden="true">${I.check}</span><span>${esc(label)}</span>${count != null ? `<i hidden data-n="${name}|${esc(value)}"></i>` : ''}</label>`;
   // Shortcuts above the grid. Each one ticks the same box as the filter column.
   const quick = [
     base.some((p) => p.video) && ['video', '1', 'Has a video'],
     base.some(isNew) && !base.every(isNew) && ['new', '1', 'New arrivals'],
-    priced.length && priced.length < base.length && ['priced', '1', 'Published price'],
+    priced.length && priced.length < base.length && ['priced', '1', 'With a price'],
     ...grades.slice(0, 2).map((g) => ['grade', g, g]),
   ].filter(Boolean);
 
@@ -71,7 +72,7 @@ export function mountCatalogue(root, o) {
         <div class="finput">${I.search}<input id="f-q" name="q" type="search" placeholder="e.g. jeans, 254-SN-02" value="${esc(params.get('q') || '')}"></div>
       </div>
       ${!o.lockCategory && cats.length > 1 ? group('Category', cats.map((c) => check('category', c.slug, c.name, base.filter((p) => p.category === c.slug).length)).join('')) : ''}
-      ${grades.length ? group('Grade', grades.map((g) => check('grade', g, g, base.filter((p) => p.grade === g).length)).join('') + check('grade', '__none', 'Not stated', base.filter((p) => !p.grade).length)) : ''}
+      ${grades.length ? group('Grade', grades.map((g) => check('grade', g, g, base.filter((p) => p.grade === g).length)).join('') + check('grade', '__none', 'Ask us about grade', base.filter((p) => !p.grade).length)) : ''}
       ${priced.length ? group('Price (KSh)', `
         <div class="frange">
           <label><span class="sr-only">Minimum price</span><input name="min" type="number" inputmode="numeric" min="0" step="1000" placeholder="Min"></label>
@@ -83,19 +84,19 @@ export function mountCatalogue(root, o) {
           <button type="button" class="pill" data-price="30000-40000">30K–40K</button>
           <button type="button" class="pill" data-price="40000-">40K+</button>
         </div>
-        ${check('priced', '1', 'Only bales with a published price', priced.length)}`) : ''}
+        ${check('priced', '1', 'Only bales with a price', priced.length)}`) : ''}
       ${hasWeight ? group('Weight (kg)', `<div class="frange"><input name="wmin" type="number" placeholder="Min"><span>–</span><input name="wmax" type="number" placeholder="Max"></div>`) : ''}
       ${origins.length ? group('Origin', origins.map((x) => check('origin', x, x, base.filter((p) => p.origin === x).length)).join('')) : ''}
       ${group('Availability', avails.map((a) => check('avail', a, AVAILABILITY[a].label, base.filter((p) => p.availability === a).length)).join(''))}
       ${group('More', check('video', '1', 'Has a bale video', base.filter((p) => p.video).length) + check('new', '1', 'New arrivals (last 30 days)', base.filter(isNew).length))}
       <button type="reset" class="btn btn--ghost btn--block">Reset filters</button>
     </form>
-    <div class="catalog__filters-foot only-mobile"><button type="button" class="btn btn--dark btn--block" data-filters-close>Show <span data-count-inline>0</span> bales</button></div>
+    <div class="catalog__filters-foot only-mobile"><button type="button" class="btn btn--dark btn--block" data-filters-close>Show matching bales</button></div>
   </div>
   <div class="catalog__main">
     <div class="catalog__bar">
       <h2 class="catalog__title">${esc(o.title || 'Bales')}</h2>
-      <p class="catalog__count" aria-live="polite">(<span data-count>0</span> <span data-count-word>bales</span>)</p>
+      <p class="catalog__count sr-only" aria-live="polite"><span data-count>0</span> <span data-count-word>bales</span> found</p>
       <label class="sort"><span>Sort by</span>
         <select name="sort" form="filters" aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select>
       </label>
@@ -143,10 +144,12 @@ export function mountCatalogue(root, o) {
 
   let shown = PAGE;
   let current = [];
+  let banded = false;
+  const cards = (from) => current.slice(from, shown).map((p, i) => productCard(p) + (banded ? (o.bands || []).filter((b) => b.after === from + i + 1).map((b) => b.html).join('') : '')).join('');
   function drawMore() {
     const m = qs('[data-more]', root);
     m.hidden = current.length <= shown;
-    m.innerHTML = `<p>Showing ${Math.min(shown, current.length)} of ${current.length} bales</p><button type="button" class="btn btn--dark" data-show-more>Show more bales</button>`;
+    m.innerHTML = `<button type="button" class="btn btn--dark" data-show-more>Show more bales</button>`;
   }
 
   function apply() {
@@ -191,13 +194,12 @@ export function mountCatalogue(root, o) {
 
     qs('[data-count]', root).textContent = list.length;
     qs('[data-count-word]', root).textContent = list.length === 1 ? 'bale' : 'bales';
-    qsa('[data-count-inline]', root).forEach((el) => (el.textContent = list.length));
 
     // Active filter chips.
     const chips = [];
     if (s.q) chips.push(['q', '', `“${s.q}”`]);
     s.category.forEach((c) => chips.push(['category', c, categoryBySlug(c).name]));
-    s.grade.forEach((g) => chips.push(['grade', g, g === '__none' ? 'Grade not stated' : g]));
+    s.grade.forEach((g) => chips.push(['grade', g, g === '__none' ? 'Ask us about grade' : g]));
     if (priceActive) chips.push(['price', '', `${s.min != null ? ksh(s.min) : 'Any'} – ${s.max != null ? ksh(s.max) : 'any'}`]);
     if (s.priced) chips.push(['priced', '1', 'Has price']);
     s.origin.forEach((x) => chips.push(['origin', x, x]));
@@ -206,6 +208,7 @@ export function mountCatalogue(root, o) {
     if (s.isnew) chips.push(['new', '1', 'New']);
     const chipBox = qs('[data-chips]', root);
     chipBox.hidden = !chips.length;
+    qs('.catalog__count', root).classList.toggle('sr-only', !chips.length);
     chipBox.innerHTML = chips
       .map(([n, v, l]) => `<button type="button" class="chip" data-chip="${n}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ${I.close}</button>`)
       .join('') + (chips.length ? '<button type="button" class="chip chip--clear" data-reset>Clear all</button>' : '');
@@ -215,11 +218,12 @@ export function mountCatalogue(root, o) {
 
     shown = PAGE;
     current = list;
+    banded = !chips.length && s.sort === (o.defaultSort || 'newest');
     grid.innerHTML = list.length
-      ? list.slice(0, shown).map((p) => productCard(p)).join('')
+      ? cards(0)
       : `<div class="empty empty--wide"><div class="empty__art">${I.search}</div>
           <p><strong>${o.emptyText || 'No bales match these filters.'}</strong></p>
-          <p>Stock changes daily in Gikomba. Ask us what we have right now.</p>
+          <p>New stock reaches our Gikomba store regularly. Tell us what you are looking for and our team will help.</p>
           <div class="empty__actions">${base.length ? '<button type="button" class="btn btn--ghost" data-reset>Reset filters</button>' : '<a class="btn btn--ghost" href="shop.html">See all bales</a>'}
           <a class="btn btn--wa" target="_blank" rel="noopener" href="${generalLink(`Hello 254 Mitumba Bales, I am looking for ${s.q || (o.lockCategory ? categoryBySlug(o.lockCategory).name.toLowerCase() : 'a bale')}. What do you have?`)}">${I.whatsapp} Ask on WhatsApp</a></div></div>`;
 
@@ -253,9 +257,9 @@ export function mountCatalogue(root, o) {
     if (e.target.closest('[data-show-more]')) {
       const from = shown;
       shown += PAGE;
-      grid.insertAdjacentHTML('beforeend', current.slice(from, shown).map((p) => productCard(p)).join(''));
+      grid.insertAdjacentHTML('beforeend', cards(from));
       drawMore();
-      const next = grid.children[from]?.querySelector('.pcard__title a');
+      const next = qsa('.pcard__title a', grid)[from];
       next && next.focus({ preventScroll: true });
     }
     const pill = e.target.closest('[data-price]');

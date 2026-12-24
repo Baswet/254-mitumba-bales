@@ -26,6 +26,18 @@ export function storePhoto(p) {
 }
 
 export const hasPhotos = (p) => Array.isArray(p.images) && p.images.length > 0;
+
+// Three kinds of picture, never mixed up: our own merchandise, bales in our store, and licensed
+// representative photos. LABEL is what visitors read beside each one.
+export const photoKind = (n) => (MEDIA[n].stock ? 'rep' : /^(bales?-|container)/.test(n) ? 'store' : 'own');
+export const LABEL = {
+  own: ['', 'From our own posts. The mix of styles and colours varies from bale to bale.'],
+  store: ['Store photo', 'A photo of bales in our store, not this exact one.'],
+  rep: ['Representative', 'Representative product image. Actual bale contents may vary.'],
+};
+export const photoTag = (n) => (LABEL[photoKind(n)][0] ? `<span class="tag">${LABEL[photoKind(n)][0]}</span>` : '');
+export const ownFirst = (a, b) => (photoKind(coverName(b)) === 'own') - (photoKind(coverName(a)) === 'own');
+
 export const coverName = (p) => (hasPhotos(p) ? p.images[0] : storePhoto(p).name);
 
 const SIZES = { thumb: '90px', card: '(max-width: 760px) 46vw, 300px', main: '(max-width: 900px) 94vw, 560px' };

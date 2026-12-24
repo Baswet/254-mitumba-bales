@@ -1,46 +1,54 @@
 // Product categories. Each category owns one flat colour block (bg) and the text colour that reads on it (ink).
 // `cover` is the category photo and `second` the one shown on hover (names in data/media.js).
+// `blurb` is the short line on tiles, `intro` the opening of the category page.
 // `lines` are quick links: [label, word to search]. One is shown only while it still finds a bale.
 
 export const CATEGORIES = [
   {
     slug: 'ladies', cover: 'orange-jacket', second: 'jeans-tagged-rows', name: 'Ladies',
     blurb: 'Dresses, jeans, tops, skirts and palazzo pants.',
+    intro: 'Colour, comfort and everyday style for the woman who loves to dress well. Browse dresses, creme-grade jeans, tops, skirts and flowing palazzo pants for your boutique or stall.',
     lines: [['Dresses', 'dresses'], ['Jeans', 'jeans'], ['Tops', 'tops'], ['Skirts', 'skirts']],
     theme: { bg: '#FFB3CF', ink: '#121212' },
   },
   {
     slug: 'men', cover: 'man-hawaii-shirt', second: 'hawaii-shirts-rack', name: 'Men & Unisex',
     blurb: 'Shirts, T-shirts, hoodies, shorts and trackpants.',
+    intro: 'Easy pieces that sell all year. From bold Hawaii prints and cotton shirts to T-shirts, hoodies, shorts and trackpants, build a rail with something for every customer.',
     lines: [['Shirts', 'shirts'], ['Hoodies', 'hoodies'], ['Trackpants', 'trackpants']],
     theme: { bg: '#2142AB', ink: '#FFFFFF' },
   },
   {
     slug: 'kids', cover: 'kids-jeans-pink', second: 'bales-boys-tshirts-stack', name: 'Kids',
     blurb: 'Babylight, children\u2019s jeans, T-shirts, dresses and winter mix.',
+    intro: 'Little sizes, big variety. Find soft babylight, playful dresses, bright jeans, T-shirts and warm winter mixes for growing children and the parents who shop for them.',
     lines: [['Babylight', 'babylight'], ['Dresses', 'dresses'], ['Jeans', 'jeans']],
     theme: { bg: '#FFB81F', ink: '#121212' },
   },
   {
     slug: 'shoes', cover: 'sneakers-shelves', second: 'sneakers-pile', name: 'Shoes',
     blurb: 'Sneakers and canvas for adults and kids, sold by the pair.',
+    intro: 'Step up your stock with sneakers and canvas in colours people stop for. Every shoe bale is counted by the pair, with adult and children’s lines to choose from.',
     lines: [['Sneakers', 'sneakers'], ['Canvas', 'canvas']],
     theme: { bg: '#0C6B49', ink: '#FFFFFF' },
   },
   {
     slug: 'bags', cover: 'backpack-wall', name: 'Bags',
-    blurb: 'Premium school bag bales.',
+    blurb: 'School bags for every term.',
+    intro: 'Carry-anywhere favourites for school, college and the daily commute. Explore our school bag bales and ask our team about the styles inside.',
     theme: { bg: '#9CCBFF', ink: '#121212' },
   },
   {
     slug: 'outerwear', cover: 'college-jacket-green', second: 'leather-jackets-tan', name: 'Jackets',
     blurb: 'Leather, puff, designer and college jackets.',
+    intro: 'Statement layers with real presence: soft leather, quilted puffers, designer denim and varsity-style college jackets for cold mornings and stylish evenings.',
     lines: [['Leather', 'leather'], ['College', 'college'], ['Puff', 'puff']],
     theme: { bg: '#F4431C', ink: '#121212' },
   },
   {
     slug: 'home-lifestyle', cover: 'bales-household', name: 'Home & Lifestyle',
-    blurb: 'Household bales. Ask us what is available.',
+    blurb: 'Household bales, bed linen and textiles.',
+    intro: 'Bring comfort home. Our household bales cover bed linen and everyday textiles in cheerful prints. Tell us what your customers need and we will help you choose.',
     theme: { bg: '#D9D7D0', ink: '#121212' },
   },
 ];
