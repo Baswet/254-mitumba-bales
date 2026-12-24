@@ -1,6 +1,6 @@
 # 254 Mitumba Bales: website frontend
 
-A colourful wholesale catalogue for **254 Mitumba Bales** (Bennar 254 Mitumba Bales), Platinum 7 Building, Gikomba Market, Nairobi. Customers browse bales, watch the bale video, add bales to a basket and send the exact order on WhatsApp.
+A photo-led wholesale catalogue for **254 Mitumba Bales** (Bennar 254 Mitumba Bales), Platinum 7 Building, Gikomba Market, Nairobi. Customers browse bales, watch the bale video, add bales to a basket and send the exact order on WhatsApp.
 
 It is a static site: plain HTML, CSS and JavaScript, with no dependencies.
 
@@ -13,7 +13,7 @@ It is a static site: plain HTML, CSS and JavaScript, with no dependencies.
 
 Live at **https://baswet.github.io/254-mitumba-bales/**.
 
-Every push to `feature/254-mitumba-premium-frontend` publishes automatically through `.github/workflows/pages.yml`. The workflow runs `node tools/build.mjs`, which bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/images`, `assets/js/dist`) into `_site/`, so docs, tools and source files are not part of the website. Progress shows under the repository's **Actions** tab.
+Every push to `feature/254-mitumba-premium-frontend` publishes automatically through `.github/workflows/pages.yml`. The workflow runs `node tools/build.mjs`, which bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/images`, `assets/fonts`, `assets/js/dist`) into `_site/`, so docs, tools and source files are not part of the website. Progress shows under the repository's **Actions** tab.
 
 ## After changing the code
 
@@ -29,7 +29,7 @@ The pages load bundled scripts from `assets/js/dist/` so they work without a ser
 | Product details | `product.html?id=<product-id>` |
 | New arrivals (posted in the last 30 days) | `new-arrivals.html` |
 | Most watched (TikTok views, not sales) | `best-sellers.html` |
-| Inside the Bales (video library) | `inside-the-bales.html` |
+| Inside 254 (video library) | `inside-254.html` |
 | Basket and WhatsApp order | `basket.html` |
 | About, delivery and policies | `about.html` |
 | Contact | `contact.html` |
@@ -38,7 +38,8 @@ The pages load bundled scripts from `assets/js/dist/` so they work without a ser
 
 ```
 assets/
-  css/styles.css              design tokens, components, responsive rules
+  css/styles.css              colours, type, components, responsive rules
+  fonts/                      Archivo, served from the site itself (SIL Open Font License)
   js/data/business.js         verified contact details: edit here
   js/data/categories.js       categories and their colours
   js/data/catalogue.js        the bales: edit prices, stock and photos here
@@ -53,10 +54,11 @@ assets/
   js/pages/                   one small script per page (source)
   js/dist/                    bundled page scripts the HTML loads (built by tools/build.cmd)
 docs/
+  creative-direction.md       design references, what each one gave us, and the chosen look
   frontend-research-december-2026.md  accounts, suppliers, design and media
   media-register.csv          source, owner and permission of every image
   research-inventory.md       what was verified and where each product came from
-  design-reference-comparison.md
+  design-reference-comparison.md      the first, drawn version (history)
   screenshots/                implementation screenshots at all tested widths
 design-references/README.md   Pinterest sources (images kept out of git)
 tools/screenshot.py           full-page screenshots via headless Edge
@@ -70,7 +72,7 @@ Everything public comes from `assets/js/data/catalogue.js`:
 - **Stock:** set `availability` to `'in-stock'`, `'confirm'` or `'sold-out'`. Sold-out bales cannot be added to the basket, and baskets drop them automatically.
 - **Hide a bale:** add `published: false`.
 - **Photos:** put the original in `media-originals/client/`, add a line to `tools/build_media.py`, run `python tools/build_media.py`, then add the name to the bale's `images`. The “Store photo” label goes away by itself.
-- **Videos:** a bale with a `video` appears on Inside the Bales automatically. Add other videos to `videos.js`.
+- **Videos:** a bale with a `video` appears on Inside 254 automatically. Add other videos to `videos.js`.
 - **New arrivals** are worked out from `postedAt` and `CATALOGUE_AS_OF`, never set by hand.
 
 The data layer is kept apart from the UI, so a backend API can replace these files later.

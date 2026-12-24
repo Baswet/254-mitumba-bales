@@ -62,9 +62,11 @@ CLIENT = [
  ('denim-jackets-orange','products','1432981335510470','Orange denim jacket at the front of a full rail',None),
 ]
 STOCK = [
- ('model-floral-dress','categories','https://unsplash.com/photos/kOLwfl9Vrf4','Woman in a floral dress against a plain wall','Janay Peters (@jpetersbydesign)'),
- ('shopper-clothes-racks','categories','https://unsplash.com/photos/SIheec-QZr4','Smiling woman among racks of clothes','@virgilcayasa'),
  ('backpack-wall','categories','https://unsplash.com/photos/lBrrNzqb-zQ','Wall of colourful backpacks','@aliyaghoubi1'),
+ ('denim-trio','categories','https://unsplash.com/photos/fi54LXMIdHI','Three friends in full denim outfits','Dwayne joe (@spliff_dj_joe)'),
+ ('market-denim','categories','https://unsplash.com/photos/XlKAu2sSpic','Two people holding up denim and wool jackets to choose from','@bienarts14'),
+ ('palm-shirt','categories','https://unsplash.com/photos/yIFLUYV-3eY','Person in a palm-print shirt and ripped jeans','@lens_of_verny'),
+ ('orange-jacket','categories','https://unsplash.com/photos/yjwehHiMGpg','Woman in an orange jacket and green velvet trousers','@xtrovarts'),
 ]
 STOCK_CROP = {'backpack-wall': (0, 0, 1, .44)}
 

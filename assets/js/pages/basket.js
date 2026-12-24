@@ -29,14 +29,14 @@ function render() {
   root.innerHTML = `
   <div class="basket-page">
     <section aria-labelledby="lines-title">
-      <h2 class="h-card" id="lines-title" style="margin-bottom:14px">${t.bales} bale${t.bales === 1 ? '' : 's'} in your basket</h2>
+      <h2 class="h-card" id="lines-title">${t.bales} bale${t.bales === 1 ? '' : 's'} in your basket</h2>
       ${lines.map((l) => {
         const p = l.product;
         const cat = categoryBySlug(p.category);
         return `<article class="bline">
-          <a class="bline__img" href="${productUrl(p)}" style="background:${cat.theme.bg}">${productMedia(p, { variant: 'thumb' })}</a>
+          <a class="bline__img" href="${productUrl(p)}">${productMedia(p, { variant: 'thumb' })}</a>
           <div class="bline__info">
-            <p class="pcard__meta" style="--c-pop:${cat.theme.pop}"><span class="dot"></span>${esc(cat.name)} · <span class="code">${esc(p.code)}</span></p>
+            <p class="pcard__meta"><span>${esc(cat.name)} · ${esc(p.code)}</span></p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
             <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Contents confirmed on WhatsApp'}</p>
             <p class="bline__meta">${p.price != null ? `${ksh(p.price)} per bale` : 'Price on request'}</p>
@@ -46,11 +46,11 @@ function render() {
               <button type="button" data-qty="${p.id}" data-d="-1" aria-label="One fewer">${I.minus}</button><output>${l.qty}</output><button type="button" data-qty="${p.id}" data-d="1" aria-label="One more">${I.plus}</button>
             </div>
             <strong class="bline__total">${p.price != null ? ksh(p.price * l.qty) : 'Quote'}</strong>
-            <button type="button" class="link-arrow" style="border:0;background:none;padding:0;color:var(--muted);font-size:13px" data-remove="${p.id}">${I.trash} Remove</button>
+            <button type="button" class="link-arrow" data-remove="${p.id}">${I.trash} Remove</button>
           </div>
         </article>`;
       }).join('')}
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn btn--ghost btn--sm" href="shop.html">${I.back} Keep shopping</a><button class="btn btn--ghost btn--sm" type="button" data-clear>${I.trash} Empty basket</button></div>
+      <div class="btns"><a class="btn btn--ghost btn--sm" href="shop.html">${I.back} Keep shopping</a><button class="btn btn--ghost btn--sm" type="button" data-clear>${I.trash} Empty basket</button></div>
     </section>
 
     <aside class="summary panel" aria-labelledby="sum-title">

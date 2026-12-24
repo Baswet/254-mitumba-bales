@@ -31,11 +31,11 @@ function draw() {
   dlg.innerHTML = `<div class="vmodal__in ${v.orientation === 'landscape' ? 'is-landscape' : ''}">
     <div class="vmodal__frame"><iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0&description=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>
     <div class="vmodal__info">
-      <p class="eyebrow eyebrow--plain">${esc(videoCategory(v.cat).name)}</p>
+      <p class="vmodal__cat">${esc(videoCategory(v.cat).name)}</p>
       <h2 class="vmodal__title" id="vm-title">${esc(v.title)}</h2>
       <p>${esc(v.desc)}</p>
       <p class="note">Posted ${formatDate(v.date)}${v.views ? ` · ${compact(v.views)} views` : ''}</p>
-      ${p ? `<a class="btn btn--yellow" href="${productUrl(p)}">See this bale${p.price ? ` · ${ksh(p.price)}` : ''}</a>` : ''}
+      ${p ? `<a class="btn btn--light" href="${productUrl(p)}">See this bale${p.price ? ` · ${ksh(p.price)}` : ''}</a>` : ''}
       <a class="btn btn--wa" target="_blank" rel="noopener" href="${p ? productEnquiryLink(p) : generalLink(`Hello 254 Mitumba Bales, I watched your video “${v.title}” and would like to know more.`)}">${I.whatsapp} Ask on WhatsApp</a>
       <a class="vmodal__link" href="${postUrl(v)}" target="_blank" rel="noopener">Open on TikTok</a>
       ${many ? `<div class="vmodal__nav"><button type="button" data-vm="-1">${I.back} Previous</button><button type="button" data-vm="1">Next ${I.arrow}</button></div>` : ''}

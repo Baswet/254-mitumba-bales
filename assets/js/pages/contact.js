@@ -1,14 +1,14 @@
 import { mountLayout } from '../components/layout.js';
-import { renderHeroArt } from '../components/page-bits.js';
-import { contactCards } from '../components/contact-cards.js';
+import { pic } from '../components/bale-art.js';
+import { contactList } from '../components/contact-cards.js';
 import { I } from '../components/icons.js';
 import { BUSINESS } from '../data/business.js';
 import { generalLink } from '../lib/whatsapp.js';
 import { qs, announce } from '../lib/util.js';
 
 mountLayout('contact');
-renderHeroArt(qs('[data-hero-art]'), ['premium-schoolbags-bale', 'creme-ladies-jeans-bale']);
-qs('[data-contact-cards]').innerHTML = contactCards();
+qs('[data-ct-photo]').innerHTML = pic('container-unloading-team', { sizes: '(max-width: 900px) 100vw, 50vw', eager: true });
+qs('[data-contact-cards]').innerHTML = contactList();
 
 qs('[data-map-link]').href = BUSINESS.location.mapUrl;
 qs('[data-map]').innerHTML = `<iframe src="${BUSINESS.location.mapEmbed}" title="Map of Gikomba Market, Nairobi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;

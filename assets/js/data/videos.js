@@ -1,4 +1,4 @@
-// "Inside the Bales" video library. Every video is a post on @254mitumbabales and plays in TikTok's own
+// "Inside 254" video library. Every video is a post on @254mitumbabales and plays in TikTok's own
 // player. Bale videos come from the catalogue, so adding a bale with a video adds it here too.
 // EXTRA holds posts that are not one listed bale. Titles and descriptions follow the captions.
 import { PRODUCTS } from './catalogue.js';

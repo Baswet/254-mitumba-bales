@@ -17,7 +17,7 @@ const p = productById(new URLSearchParams(location.search).get('id'));
 if (!p || p.published === false) {
   document.body.classList.remove('has-mobile-buy');
   setMeta('Bale not found | 254 Mitumba Bales', 'This bale is no longer listed.');
-  root.innerHTML = `<div class="empty empty--wide" style="margin:40px 0"><div class="empty__art">${I.search}</div><h1 class="h-card">We could not find that bale.</h1><p>It may have sold out or been removed.</p><div class="empty__actions"><a class="btn btn--dark" href="shop.html">Browse all bales</a></div></div>`;
+  root.innerHTML = `<div class="empty empty--wide"><div class="empty__art">${I.search}</div><h1 class="h-card">We could not find that bale.</h1><p>It may have sold out or been removed.</p><div class="empty__actions"><a class="btn btn--dark" href="shop.html">Browse all bales</a></div></div>`;
 } else {
   render(p);
 }
@@ -28,15 +28,11 @@ function render(p) {
   const av = AVAILABILITY[p.availability] || AVAILABILITY.confirm;
   const pcs = piecesLabel(p);
   const soldOut = p.availability === 'sold-out';
-  const words = p.name.split(' ');
-  const last = words.pop();
-  const titleHtml = `${esc(words.join(' '))} <span class="accent">${esc(last)}</span>`;
 
   setMeta(
     `${p.name}${p.price ? ` – ${ksh(p.price)}` : ''} | ${cat.name} Mitumba Bale | 254 Mitumba Bales`,
     `${p.description} Code ${p.code}. Order from 254 Mitumba Bales, Gikomba, Nairobi.`
   );
-  root.style.cssText = `--c-bg:${t.bg};--c-ink:${t.ink};--c-deep:${t.deep};--c-pop:${t.pop}`;
 
   // Gallery views: the bale's photos (or one store photo), plus the video.
   const views = hasPhotos(p) ? p.images.map((_, i) => ({ type: 'img', i })) : [{ type: 'img', i: 0 }];
@@ -50,18 +46,18 @@ function render(p) {
     <a class="link-arrow" href="shop.html">${I.back} Back to shop</a>
   </div>
 
-  <div class="pdp__grid pdp__grid--3">
+  <div class="pdp__grid">
     <div class="pdp__info buy">
       <div class="buy__cat">
         ${isNew(p) ? '<span class="badge badge--new">New</span>' : ''}
         <a class="badge" style="background:${t.bg};color:${t.ink}" href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a>
         <span class="buy__code" title="Product code">${esc(p.code)}</span>
       </div>
-      <h1 class="buy__title">${titleHtml}</h1>
+      <h1 class="buy__title">${esc(p.name)}</h1>
       <div class="buy__pricebox">
         ${p.price != null ? `<strong class="price">${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ' · price as advertised in our post'}</small>` : `<strong class="price price--ask">Price on request</strong><small>Ask us on WhatsApp for today’s price.</small>`}
       </div>
-      <div class="prose" style="font-size:16px"><p>${esc(p.description)}</p></div>
+      <p class="buy__desc">${esc(p.description)}</p>
       <dl class="buy__specs">
         ${spec('Grade', p.grade ? esc(p.grade) : 'Not stated', !p.grade)}
         ${spec('Contents', pcs ? esc(pcs) : 'Ask us', !pcs)}
@@ -80,7 +76,7 @@ function render(p) {
     </div>
 
     <aside class="buy buy--panel" aria-label="Order this bale">
-      <p class="avail avail--${av.tone}" style="font-size:15px">${esc(av.label)}</p>
+      <p class="avail avail--${av.tone}">${esc(av.label)}</p>
       <div>
         <label class="flabel" for="qty">Number of bales</label>
         <div class="buy__order">
@@ -89,12 +85,12 @@ function render(p) {
             <input id="qty" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Number of bales">
             <button type="button" data-step="1" aria-label="One more bale">${I.plus}</button>
           </div>
-          <button class="btn btn--pop btn--lg" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''}>${I.bag} Add to basket</button>
+          <button class="btn btn--red btn--lg" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''}>${I.bag} Add to basket</button>
           <a class="btn btn--wa btn--lg" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}">${I.whatsapp} Order on WhatsApp</a>
         </div>
       </div>
       <div class="buy__ask">
-        <label class="flabel" for="ask">Add a question to your WhatsApp message <small style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</small></label>
+        <label class="flabel" for="ask">Add a question to your WhatsApp message <small>(optional)</small></label>
         <textarea id="ask" maxlength="400" placeholder="e.g. Can you deliver to Nakuru? Do you have more sizes?"></textarea>
       </div>
       <div class="buy__assure">
@@ -112,7 +108,7 @@ function render(p) {
       <ul class="ticks">${(p.highlights || []).map((h) => `<li>${I.check}<span>${esc(h)}</span></li>`).join('')}</ul>
       <p class="source">Details come from our ${p.video ? 'TikTok' : 'Facebook'} post of ${formatDate(p.postedAt)}: <a href="${p.video ? tiktokUrl(p) : p.sourceUrl}" target="_blank" rel="noopener">see the post</a>${p.video?.views ? ` (${compact(p.video.views)} views)` : ''}. Weight and anything marked “Not stated” are confirmed when you order.</p>
     </section>
-    <section class="panel" aria-labelledby="dl-title" style="background:var(--c-bg);box-shadow:none">
+    <section class="panel" aria-labelledby="dl-title">
       <h2 id="dl-title">Ordering this bale</h2>
       <ul class="ticks">
         <li>${I.check}<span>Your WhatsApp message names this bale: <b>${esc(p.name)}</b>, code <b>${esc(p.code)}</b>${p.price ? `, ${ksh(p.price)}` : ''}.</span></li>
@@ -122,14 +118,14 @@ function render(p) {
     </section>
   </div>
 
-  <section class="section section--tight" aria-labelledby="rel-title" style="padding-bottom:0">
-    <div class="sec-head"><div class="sec-head__copy"><p class="eyebrow">Related bales</p><h2 class="h-sec" id="rel-title">You may <span class="serif">also like.</span></h2></div><a class="link-arrow" href="${categoryUrl(cat.slug)}">More ${esc(cat.name.toLowerCase())}</a></div>
+  <section class="section section--tight" aria-labelledby="rel-title">
+    <div class="sec-head"><h2 class="h-sec" id="rel-title">Related bales</h2><a class="link-arrow" href="${categoryUrl(cat.slug)}">More ${esc(cat.name.toLowerCase())}</a></div>
     <div class="grid" data-related></div>
   </section>
 
   <div class="mobile-buy" aria-label="Quick order">
     <span class="price ${p.price == null ? 'price--ask' : ''}">${p.price != null ? ksh(p.price) : 'Ask price'}</span>
-    <button class="btn btn--pop" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.bag} Add</button>
+    <button class="btn btn--red" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.bag} Add</button>
     <a class="btn btn--wa" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}" aria-label="Order on WhatsApp">${I.whatsapp} Order</a>
   </div>`;
 
@@ -151,7 +147,7 @@ function render(p) {
     if (b) show(Number(b.dataset.view));
     if (e.target.closest('[data-play]')) {
       main.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${p.video.id}?autoplay=1&rel=0&description=0" title="TikTok video: ${esc(p.name)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe>
-        <a class="btn btn--light btn--sm" style="position:absolute;right:12px;bottom:12px" href="${tiktokUrl(p)}" target="_blank" rel="noopener">Open on TikTok</a>`;
+        <a class="btn btn--light btn--sm gallery__tt" href="${tiktokUrl(p)}" target="_blank" rel="noopener">Open on TikTok</a>`;
     }
     const step = e.target.closest('[data-step]');
     if (step) {

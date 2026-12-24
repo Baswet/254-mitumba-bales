@@ -1,5 +1,7 @@
 # Design references
 
+> These belong to the first, drawn version. The references for the current design are in [docs/creative-direction.md](../docs/creative-direction.md).
+
 The reference images were saved from Pinterest pins on 23 Dec 2026. **The images are not committed to git** (see `.gitignore`): they belong to other designers. They exist only on the machine where the research was done. The source links below let anyone open the originals.
 
 | # | Folder / file | Pinterest source | Used for |

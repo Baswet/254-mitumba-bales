@@ -473,30 +473,6 @@ export const MEDIA = {
   ],
   "alt": "Orange denim jacket at the front of a full rail"
  },
- "model-floral-dress": {
-  "dir": "categories",
-  "w": 1800,
-  "h": 2700,
-  "sizes": [
-   400,
-   800,
-   1440
-  ],
-  "alt": "Woman in a floral dress against a plain wall",
-  "stock": "Janay Peters (@jpetersbydesign)"
- },
- "shopper-clothes-racks": {
-  "dir": "categories",
-  "w": 1800,
-  "h": 2700,
-  "sizes": [
-   400,
-   800,
-   1440
-  ],
-  "alt": "Smiling woman among racks of clothes",
-  "stock": "@virgilcayasa"
- },
  "backpack-wall": {
   "dir": "categories",
   "w": 1800,
@@ -508,5 +484,53 @@ export const MEDIA = {
   ],
   "alt": "Wall of colourful backpacks",
   "stock": "@aliyaghoubi1"
+ },
+ "denim-trio": {
+  "dir": "categories",
+  "w": 2200,
+  "h": 2750,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Three friends in full denim outfits",
+  "stock": "Dwayne joe (@spliff_dj_joe)"
+ },
+ "market-denim": {
+  "dir": "categories",
+  "w": 2200,
+  "h": 3300,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Two people holding up denim and wool jackets to choose from",
+  "stock": "@bienarts14"
+ },
+ "palm-shirt": {
+  "dir": "categories",
+  "w": 2200,
+  "h": 3300,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Person in a palm-print shirt and ripped jeans",
+  "stock": "@lens_of_verny"
+ },
+ "orange-jacket": {
+  "dir": "categories",
+  "w": 2200,
+  "h": 3300,
+  "sizes": [
+   400,
+   800,
+   1440
+  ],
+  "alt": "Woman in an orange jacket and green velvet trousers",
+  "stock": "@xtrovarts"
  }
 };

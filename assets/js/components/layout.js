@@ -4,7 +4,7 @@ import { BUSINESS } from '../data/business.js';
 import { CATEGORIES } from '../data/categories.js';
 import { productById } from '../data/catalogue.js';
 import { I } from './icons.js';
-import { iconSvg, pic, productMedia } from './bale-art.js';
+import { pic, productMedia } from './bale-art.js';
 import { basket } from '../lib/basket.js';
 import { esc, ksh, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
@@ -12,27 +12,21 @@ import { generalLink } from '../lib/whatsapp.js';
 const NAV = [
   { href: 'shop.html', label: 'Shop all', key: 'shop' },
   { href: 'new-arrivals.html', label: 'New arrivals', key: 'new' },
-  { href: 'inside-the-bales.html', label: 'Inside the Bales', key: 'videos' },
+  { href: 'inside-254.html', label: 'Inside 254', key: 'videos' },
   { href: 'about.html', label: 'About', key: 'about' },
   { href: 'contact.html', label: 'Contact', key: 'contact' },
 ];
 
 const logo = (extra = '') => `<a class="logo ${extra}" href="index.html" aria-label="${BUSINESS.name}, home">
   <span class="logo__mark" aria-hidden="true">254</span>
-  <span class="logo__word">Mitumba<em>Bales</em></span>
+  <span class="logo__word">Mitumba Bales</span>
 </a>`;
 
 function header(active) {
   return `
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar" role="note">
-  <div class="topbar__track">
-    <span>${I.pin} ${BUSINESS.location.market}, ${BUSINESS.location.building}</span>
-    <span class="ast" aria-hidden="true">✱</span>
-    <span>${I.phone} Call or WhatsApp <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneLocal}</a></span>
-    <span class="ast" aria-hidden="true">✱</span>
-    <span>Wholesale bales · no payment taken online</span>
-  </div>
+  <p class="wrap"><span>${BUSINESS.location.building}, ${BUSINESS.location.market}</span><a href="tel:${BUSINESS.phoneTel}">Call or WhatsApp ${BUSINESS.phoneLocal}</a></p>
 </div>
 <header class="site-header" id="top">
   <div class="site-header__in wrap">
@@ -43,8 +37,7 @@ function header(active) {
         <button type="button" class="main-nav__link" aria-expanded="false" aria-controls="mega">Categories ${I.chevron}</button>
         <div class="mega" id="mega">
           ${CATEGORIES.map(
-            (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}" style="--c-bg:${c.theme.bg};--c-ink:${c.theme.ink}">
-              <span class="mega__icon">${pic(c.cover, { sizes: '56px', alt: '' })}</span><span><strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></span></a>`
+            (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}">${pic(c.cover, { sizes: '180px', alt: '' })}<strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></a>`
           ).join('')}
         </div>
       </div>
@@ -76,7 +69,7 @@ function header(active) {
     </nav>
     <p class="drawer__label">Categories</p>
     <div class="drawer__cats">
-      ${CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}" style="--c-bg:${c.theme.bg};--c-ink:${c.theme.ink}">${iconSvg(c.icon)}<span>${esc(c.name)}</span></a>`).join('')}
+      ${CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}" style="--c-bg:${c.theme.bg};--c-ink:${c.theme.ink}">${esc(c.name)}</a>`).join('')}
     </div>
     <a class="btn btn--wa btn--block" href="${generalLink()}" target="_blank" rel="noopener">${I.whatsapp} WhatsApp us</a>
   </div>
@@ -97,7 +90,7 @@ function footer() {
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
       ${logo('logo--light')}
-      <p class="site-footer__tag">Wholesale mitumba bales <em>straight from Gikomba.</em></p>
+      <p class="site-footer__tag">Wholesale mitumba bales from Gikomba Market, Nairobi.</p>
       <div class="social">
         <a href="${BUSINESS.social.tiktok.url}" target="_blank" rel="noopener" aria-label="TikTok ${BUSINESS.social.tiktok.handle}">${I.tiktok}</a>
         <a href="${BUSINESS.social.facebook.url}" target="_blank" rel="noopener" aria-label="Facebook ${BUSINESS.social.facebook.handle}">${I.facebook}</a>
@@ -114,7 +107,7 @@ function footer() {
       <a href="index.html#how-to-order">How to order</a>
       <a href="about.html#delivery">Delivery</a>
       <a href="about.html#policies">Ordering &amp; payment policy</a>
-      <a href="inside-the-bales.html">Bale videos</a>
+      <a href="inside-254.html">Bale videos</a>
       <a href="contact.html">Customer support</a>
       <a href="basket.html">Your basket</a>
     </nav>
@@ -124,6 +117,7 @@ function footer() {
       <p class="site-footer__line">${I.mail}<a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p>
     </div>
   </div>
+  <p class="site-footer__big" aria-hidden="true">254 Mitumba Bales</p>
   <div class="wrap site-footer__base">
     <p>© ${new Date().getFullYear()} ${BUSINESS.name}. Prices and stock are confirmed on WhatsApp before payment.</p>
     <p>“Store photo” means a picture of our bales, not that exact bale.</p>
@@ -167,7 +161,7 @@ function renderMiniBasket() {
   <div class="mini-basket__foot">
     <div class="sumrow"><span>${t.bales} bale${t.bales === 1 ? '' : 's'}</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
     ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's' : ''} without a published price will be quoted on WhatsApp.</p>` : ''}
-    <a class="btn btn--pop btn--block" href="basket.html">Review order ${I.arrow}</a>
+    <a class="btn btn--red btn--block" href="basket.html">Review order ${I.arrow}</a>
   </div>`;
 }
 

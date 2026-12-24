@@ -4,13 +4,14 @@ Usage:  python tools/screenshot.py [base_url]
 Needs the site served locally first, e.g.  python -m http.server 5254
 Writes JPEGs to docs/screenshots/.
 """
-import subprocess, sys, os
+import os, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5254/"
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "screenshots")
-PAPER = (255, 251, 245)
+PAPER = (255, 255, 255)
 
 SHOTS = [
     ("home-1440", "index.html", 1440),
@@ -36,8 +37,8 @@ SHOTS = [
     ("about-1440", "about.html", 1440),
     ("contact-1440", "contact.html", 1440),
     ("contact-375", "contact.html", 375),
-    ("videos-1440", "inside-the-bales.html", 1440),
-    ("videos-390", "inside-the-bales.html", 390),
+    ("videos-1440", "inside-254.html", 1440),
+    ("videos-390", "inside-254.html", 390),
     ("about-390", "about.html", 390),
     ("basket-empty-1280", "basket.html", 1280),
 ]
@@ -57,26 +58,28 @@ def crop(path, mobile):
     im.crop((0, 0, w, min(h, y + 2))).save(path, optimize=True)
 
 
+def shoot(shot):
+    name, page, width = shot
+    path = os.path.abspath(os.path.join(OUT, name + ".png"))
+    prof = os.path.join(os.environ.get("TEMP", "."), "mb254-shot-" + name)
+    url = f"{BASE}tools/frame.html?w={width}&src={page.replace('?', '%3F').replace('&', '%26')}"
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", f"--user-data-dir={prof}",
+                    f"--window-size={max(width, 600)},16000", "--virtual-time-budget=5000", f"--screenshot={path}", url], check=True, capture_output=True)
+    shutil.rmtree(prof, ignore_errors=True)
+    Image.open(path).crop((0, 0, width, 16000)).save(path)
+    crop(path, False)
+    im = Image.open(path).convert("RGB")
+    im.save(path[:-4] + ".jpg", quality=68, optimize=True)
+    os.remove(path)
+    return f"{name} {im.size}"
+
+
 def main(only=None):
-    import shutil
-    shutil.rmtree(os.path.join(os.environ.get('TEMP', '.'), 'mb254-shot'), ignore_errors=True)
+    """Four pages at a time, so the full set takes about a minute."""
     os.makedirs(OUT, exist_ok=True)
-    for name, page, width in SHOTS:
-        if only and only not in name:
-            continue
-        path = os.path.abspath(os.path.join(OUT, name + ".png"))
-        narrow = True
-        url = f"{BASE}tools/frame.html?w={width}&src={page.replace('?', '%3F').replace('&', '%26')}" if narrow else BASE + page
-        subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", "--disk-cache-size=1", f"--user-data-dir={os.path.join(os.environ.get('TEMP', '.'), 'mb254-shot')}",
-                        f"--window-size={max(width, 600)},18000", "--virtual-time-budget=5000", f"--screenshot={path}", url],
-                       check=True, capture_output=True)
-        if narrow:
-            Image.open(path).crop((0, 0, width, 18000)).save(path)
-        crop(path, False)
-        im = Image.open(path).convert('RGB')
-        print(name, im.size)
-        im.save(path[:-4] + '.jpg', quality=68, optimize=True)
-        os.remove(path)
+    shots = [s for s in SHOTS if not only or only in s[0]]
+    with ThreadPoolExecutor(4) as ex:
+        print("\n".join(ex.map(shoot, shots)))
 
 
 if __name__ == "__main__":

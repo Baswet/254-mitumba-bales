@@ -1,9 +1,8 @@
 // Store and container photos from the business's own Facebook page.
 export const STORE_SHOTS = [
-  { name: 'container-offloading-gikomba', caption: 'Offloading a container in Gikomba', cls: 'shot--tall' },
-  { name: 'container-full-of-bales', caption: 'Packed to the roof' },
+  { name: 'container-offloading-gikomba', caption: 'Offloading a container in Gikomba' },
   { name: 'bales-mountain', caption: 'Canadian bales in stock' },
-  { name: 'container-unloading-team', caption: 'Bales coming off the truck', cls: 'shot--tall' },
+  { name: 'container-unloading-team', caption: 'Bales coming off the truck' },
   { name: 'bales-container-doors', caption: 'Just in' },
   { name: 'bales-wall-colour', caption: 'Bales stacked in the store' },
 ];

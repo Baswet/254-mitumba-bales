@@ -24,22 +24,14 @@ Customer WhatsApp chats shown in some Facebook posts hold private conversations 
 
 ## 3. Design references
 
-Opened: Jumia Kenya, ASOS, Zalando, H&M, Uniqlo, Awwwards (fashion), Pinterest. Zara's Kenya address showed "page not found".
-Not opened: Shein, Behance, Dribbble, Land-book, Godly, Siteinspire.
-
-| Idea | Seen on | How it became ours |
-|---|---|---|
-| Tall photo columns in the hero | Pinterest (fashion hero collage) | Four pill-shaped columns of 254's own photos |
-| Large search, category row | Jumia, ASOS, Zalando | Search in the header on every page |
-| Photo category tiles | ASOS, H&M | Mosaic with the real number of bales in each |
-| Sideways product rows | Zalando, ASOS | New arrivals and video rows |
+See [creative-direction.md](creative-direction.md): every reference with its link, what was useful and where it is used.
 
 ## 4. Media
 
 `docs/media-register.csv` lists every image with its source, owner, permission and where it is used. `docs/video-register.csv` does the same for the 40 videos.
 
 - **43 photos** come from 254's Facebook page. Status **B: client-owned, awaiting approval**.
-- **3 stock photos** (Unsplash License): the floral dress, the shopper at the racks and the backpack wall. Category tiles using them say "Style photo".
+- **Stock photos** (Unsplash License) are used where 254 has no photo of people wearing the clothes. Every one is labelled "Style photo" on the site and listed with its photographer in the register.
 - Watermarks are kept. Three photos were cropped to remove black bars or a caption, not a watermark.
 - Videos are embedded, never downloaded. Cover pictures are photos from 254's posts, and the page says so.
 

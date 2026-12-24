@@ -1,24 +1,22 @@
 import { mountLayout } from '../components/layout.js';
 import { mountCatalogue } from '../components/catalogue-view.js';
-import { renderCatStrip, setMeta } from '../components/page-bits.js';
-import { pic } from '../components/bale-art.js';
+import { renderCatStrip, renderHeroArt, setMeta } from '../components/page-bits.js';
 import { PRODUCTS } from '../data/catalogue.js';
 import { CATEGORIES, categoryBySlug } from '../data/categories.js';
-import { esc, qs } from '../lib/util.js';
+import { qs } from '../lib/util.js';
 
 const slug = new URLSearchParams(location.search).get('c');
 const cat = categoryBySlug(slug) || CATEGORIES[0];
 mountLayout('shop');
 
-const t = cat.theme;
 const hero = qs('[data-cat-hero]');
-hero.style.cssText = `--c-bg:${t.bg};--c-ink:${t.ink};--c-deep:${t.deep};--c-pop:${t.pop}`;
+hero.style.cssText = `--c-bg:${cat.theme.bg};--c-ink:${cat.theme.ink}`;
 qs('[data-cat-name]').textContent = cat.name;
-const [a, b, c] = cat.heroLine;
-qs('[data-cat-title]').innerHTML = `${esc(a)} ${esc(b)} <span class="serif">${esc(c)}</span>`;
+qs('[data-cat-title]').textContent = cat.name;
 qs('[data-cat-blurb]').textContent = cat.blurb;
-const photos = [cat.cover, ...PRODUCTS.filter((p) => p.category === cat.slug).flatMap((p) => p.images)].filter((n, i, a) => a.indexOf(n) === i).slice(0, 3);
-qs('[data-cat-icon]').innerHTML = photos.map((n) => pic(n, { sizes: '260px', alt: '', eager: true })).join('');
+// The category cover plus one of its own bale photos when there is one.
+const photos = [cat.cover, ...PRODUCTS.filter((p) => p.category === cat.slug).flatMap((p) => p.images)].filter((n, i, a) => a.indexOf(n) === i).slice(0, 2);
+renderHeroArt(qs('[data-cat-icon]'), photos);
 renderCatStrip(qs('[data-cat-strip]'), cat.slug);
 
 const count = PRODUCTS.filter((p) => p.category === cat.slug).length;
