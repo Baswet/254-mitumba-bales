@@ -4,7 +4,7 @@ import { I } from '../components/icons.js';
 import { basket } from '../lib/basket.js';
 import { BUSINESS } from '../data/business.js';
 import { categoryBySlug } from '../data/categories.js';
-import { esc, ksh, piecesLabel, qs, productUrl, announce } from '../lib/util.js';
+import { esc, ksh, priceText, piecesLabel, qs, productUrl, announce } from '../lib/util.js';
 import { basketOrderLink } from '../lib/whatsapp.js';
 
 mountLayout('basket');
@@ -39,7 +39,7 @@ function render() {
             <p class="pcard__meta"><span>${esc(cat.name)} · ${esc(p.code)}</span></p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
             <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Contents confirmed on WhatsApp'}</p>
-            <p class="bline__meta">${p.price != null ? `${ksh(p.price)} per bale` : 'Price on request'}</p>
+            <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale` : 'Price on request'}</p>
           </div>
           <div class="bline__side">
             <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(p.name)}">
@@ -56,7 +56,7 @@ function render() {
     <aside class="summary panel" aria-labelledby="sum-title">
       <h2 id="sum-title">Order summary</h2>
       <div class="sumrow"><span>Priced bales</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
-      ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} no published price. We will quote ${t.unpriced > 1 ? 'them' : 'it'} on WhatsApp.</p>` : ''}
+      ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} no single published price. We will quote ${t.unpriced > 1 ? 'them' : 'it'} on WhatsApp.</p>` : ''}
       <p class="note">Delivery: arranged with you after you send the order.</p>
       <form class="form" novalidate data-order-form>
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required value="${esc(c.name || '')}"><p class="field__err" id="e-name"></p></div>

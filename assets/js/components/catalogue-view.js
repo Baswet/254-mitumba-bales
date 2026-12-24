@@ -7,10 +7,14 @@ import { I } from './icons.js';
 import { esc, ksh, isNew, qs, qsa, announce, AVAILABILITY } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 
+// Lowest and highest advertised price (they differ only when a post gives a range).
+const low = (p) => p.price ?? p.priceRange?.[0];
+const high = (p) => p.price ?? p.priceRange?.[1];
+
 const SORTS = {
   newest: { label: 'Newest first', fn: (a, b) => b.postedAt.localeCompare(a.postedAt) },
-  'price-asc': { label: 'Price: low to high', fn: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) },
-  'price-desc': { label: 'Price: high to low', fn: (a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity) },
+  'price-asc': { label: 'Price: low to high', fn: (a, b) => (low(a) ?? Infinity) - (low(b) ?? Infinity) },
+  'price-desc': { label: 'Price: high to low', fn: (a, b) => (high(b) ?? -Infinity) - (high(a) ?? -Infinity) },
   watched: { label: 'Most watched on TikTok', fn: (a, b) => (b.video?.views || 0) - (a.video?.views || 0) },
 };
 
@@ -38,7 +42,7 @@ export function mountCatalogue(root, o) {
   const grades = [...new Set(base.map((p) => p.grade).filter(Boolean))].sort();
   const origins = [...new Set(base.map((p) => p.origin).filter(Boolean))];
   const hasWeight = base.some((p) => p.weightKg);
-  const priced = base.filter((p) => p.price != null).map((p) => p.price);
+  const priced = base.filter((p) => low(p) != null).map(low);
   const cats = CATEGORIES.filter((c) => base.some((p) => p.category === c.slug));
   const avails = [...new Set(base.map((p) => p.availability))];
 
@@ -135,8 +139,8 @@ export function mountCatalogue(root, o) {
       matchesQuery(p, s.q) &&
       (!s.category.length || s.category.includes(p.category)) &&
       (!s.grade.length || s.grade.includes(p.grade || '__none')) &&
-      (!priceActive || (p.price != null && (s.min == null || p.price >= s.min) && (s.max == null || p.price <= s.max))) &&
-      (!s.priced || p.price != null) &&
+      (!priceActive || (low(p) != null && (s.min == null || high(p) >= s.min) && (s.max == null || low(p) <= s.max))) &&
+      (!s.priced || low(p) != null) &&
       (!s.origin.length || s.origin.includes(p.origin)) &&
       (!s.avail.length || s.avail.includes(p.availability)) &&
       (!s.video || p.video) &&

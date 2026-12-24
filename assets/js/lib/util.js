@@ -62,3 +62,6 @@ export function toast(msg) {
   clearTimeout(t._h);
   t._h = setTimeout(() => t.classList.remove('is-on'), 2600);
 }
+
+/** "KSh 24,000", "KSh 35,000–38,000" when the post gives a range, or '' when no price is published. */
+export const priceText = (p) => (p.price != null ? ksh(p.price) : p.priceRange ? `${ksh(p.priceRange[0])}–${p.priceRange[1].toLocaleString('en-KE')}` : '');

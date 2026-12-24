@@ -71,3 +71,32 @@ Also published: "We have varieties of children clothes from 11k to 65k" (video 7
 | File | Product | Source | Permission |
 |---|---|---|---|
 | none yet | | | |
+
+## Prices read from the videos (24 December 2026)
+
+These figures are written on the videos themselves, not in the captions. Each was read from the official player.
+
+| Code | Bale | Price (KSh) | Pieces | Free delivery | TikTok video ID |
+|---|---|---|---|---|---|
+| 254-GD-01 | Korean girls' dresses, ages 0–12 | 28,000 | approx. 250 | no | 7719979962513542408 |
+| 254-GD-02 | Canadian girls' dresses, ages 0–12 | 38,000 | approx. 350 | no | 7719979962513542408 |
+| 254-WM-01 | Premium children winter mix | 22,000 | approx. 300 | yes | 7717395456455691538 |
+| 254-LD-01 | Premium mixed dresses | 40,000 | 50 | yes | 7717384869130620168 |
+| 254-PJ-01 | Premium puff jackets | 30,000 | approx. 100 | yes | 7716620857031871762 |
+| 254-SB-01 | Premium schoolbags | 21,000 | 50 | yes | 7719901798286265608 |
+| 254-HS-01 | Premium Hawaii shirts | 42,000 | approx. 200 | yes | 7719965666589035784 |
+| 254-MS-01 | Premium men's cotton shirts | 38,000 | approx. 200 | yes | 7717656149834714369 |
+| 254-DJ-01 | Premium designer jackets | 30,000 | approx. 100 | yes | 7717739042711850258 |
+| 254-CJ-01 | Premium college jackets | 45,000 | approx. 150 | yes | 7716987038494428434 |
+| 254-DT-01 | Premium designer T-shirts | 28,000 | approx. 280 | yes | 7719985311706533127 |
+| 254-TP-01 | Premium trackpants | 28,000 | approx. 120 | yes | 7701433590042660114 |
+| 254-CT-01 | Premium crop tops (Canada) | 30,000 | approx. 450 | yes | 7716898961361030418 |
+| 254-BD-01 | Premium bodysuits | 34,000 | approx. 350 | yes | 7711392116819217672 |
+| 254-SK-01 | Premium skirts ("on offer") | 25,000 | approx. 200 | yes | 7711308970987621650 |
+| 254-PP-01 | Premium palazzo pants | 35,000–38,000 | approx. 200 | yes | 7702083373937806600 |
+| 254-BY-01 | Premium boys' shirts | 32,000 | approx. 300 | yes | 7712782246708595975 |
+| 254-LT-01 | Super premium ladies' tops (new listing) | 32,000 | approx. 350 | yes | 7706848216427384071 |
+
+Still without a price: the babylight bale (its video only says children's clothes cost "from 11K to 65K"), and the hoodies, children's hoodies and household bales, which have no video.
+
+A second video (7712789922737835282, 27 November) gives the super premium dresses as approx. 160 pieces; the bale's own video says approx. 150, which the site shows. The price is the same.

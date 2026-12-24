@@ -68,7 +68,7 @@ tools/screenshot.py           full-page screenshots via headless Edge
 
 Everything public comes from `assets/js/data/catalogue.js`:
 
-- **Price:** set `price` (KSh number), or `null` for "Price on request". Use `previousPrice` only for a real promotion.
+- **Price:** set `price` (KSh number), or `null` for "Price on request". If the post gives a range, keep `price: null` and set `priceRange: [lowest, highest]`. Use `previousPrice` only for a real promotion.
 - **Stock:** set `availability` to `'in-stock'`, `'confirm'` or `'sold-out'`. Sold-out bales cannot be added to the basket, and baskets drop them automatically.
 - **Hide a bale:** add `published: false`.
 - **Photos:** put the original in `media-originals/client/`, add a line to `tools/build_media.py`, run `python tools/build_media.py`, then add the name to the bale's `images`. The “Store photo” label goes away by itself.

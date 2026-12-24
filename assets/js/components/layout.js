@@ -6,7 +6,7 @@ import { productById } from '../data/catalogue.js';
 import { I } from './icons.js';
 import { pic, productMedia } from './bale-art.js';
 import { basket } from '../lib/basket.js';
-import { esc, ksh, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
+import { esc, ksh, priceText, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 const NAV = [
@@ -149,7 +149,7 @@ function renderMiniBasket() {
       (l) => `<li class="mini-line">
       <a class="mini-line__img" href="${productUrl(l.product)}">${productMedia(l.product, { variant: 'thumb' })}</a>
       <div class="mini-line__info"><a href="${productUrl(l.product)}"><strong>${esc(l.product.name)}</strong></a>
-        <small>${esc(l.product.code)} · ${l.product.price != null ? ksh(l.product.price) : 'Price on request'}</small>
+        <small>${esc(l.product.code)} · ${priceText(l.product) || 'Price on request'}</small>
         <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(l.product.name)}">
           <button type="button" data-qty="${l.id}" data-d="-1" aria-label="One fewer">${I.minus}</button><output>${l.qty}</output><button type="button" data-qty="${l.id}" data-d="1" aria-label="One more">${I.plus}</button>
         </div>
@@ -160,7 +160,7 @@ function renderMiniBasket() {
     .join('')}</ul>
   <div class="mini-basket__foot">
     <div class="sumrow"><span>${t.bales} bale${t.bales === 1 ? '' : 's'}</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
-    ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's' : ''} without a published price will be quoted on WhatsApp.</p>` : ''}
+    ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's' : ''} without a single published price will be quoted on WhatsApp.</p>` : ''}
     <a class="btn btn--red btn--block" href="basket.html">Review order ${I.arrow}</a>
   </div>`;
 }

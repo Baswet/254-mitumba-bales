@@ -4,7 +4,7 @@ import { VIDEOS, videoCategory } from '../data/videos.js';
 import { productById } from '../data/catalogue.js';
 import { pic } from './bale-art.js';
 import { I } from './icons.js';
-import { esc, ksh, compact, formatDate, productUrl } from '../lib/util.js';
+import { esc, ksh, priceText, compact, formatDate, productUrl } from '../lib/util.js';
 import { generalLink, productEnquiryLink } from '../lib/whatsapp.js';
 
 const postUrl = (v) => `https://www.tiktok.com/@254mitumbabales/video/${v.id}`;
@@ -35,7 +35,7 @@ function draw() {
       <h2 class="vmodal__title" id="vm-title">${esc(v.title)}</h2>
       <p>${esc(v.desc)}</p>
       <p class="note">Posted ${formatDate(v.date)}${v.views ? ` · ${compact(v.views)} views` : ''}</p>
-      ${p ? `<a class="btn btn--light" href="${productUrl(p)}">See this bale${p.price ? ` · ${ksh(p.price)}` : ''}</a>` : ''}
+      ${p ? `<a class="btn btn--light" href="${productUrl(p)}">See this bale${priceText(p) ? ` · ${priceText(p)}` : ''}</a>` : ''}
       <a class="btn btn--wa" target="_blank" rel="noopener" href="${p ? productEnquiryLink(p) : generalLink(`Hello 254 Mitumba Bales, I watched your video “${v.title}” and would like to know more.`)}">${I.whatsapp} Ask on WhatsApp</a>
       <a class="vmodal__link" href="${postUrl(v)}" target="_blank" rel="noopener">Open on TikTok</a>
       ${many ? `<div class="vmodal__nav"><button type="button" data-vm="-1">${I.back} Previous</button><button type="button" data-vm="1">Next ${I.arrow}</button></div>` : ''}

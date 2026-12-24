@@ -38,6 +38,6 @@ See [creative-direction.md](creative-direction.md): every reference with its lin
 ## 5. Where facts come from
 
 - 21 bales were added from post captions. Prices appear only where a caption gave one.
-- 17 bales have no matching photo, so they show a picture of 254's bales labelled "Store photo".
+- 19 bales have no matching photo, so they show a picture of 254's bales labelled "Store photo".
 - Reviews are word for word from Facebook (2020 and 2021), with surnames shortened.
 - Hoodies, children's hoodies and household bales come from Facebook photos of January 2026, so stock needs confirming.

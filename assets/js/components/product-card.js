@@ -1,7 +1,7 @@
 import { categoryBySlug } from '../data/categories.js';
 import { productMedia, hasPhotos } from './bale-art.js';
 import { I } from './icons.js';
-import { esc, ksh, piecesLabel, isNew, compact, formatDate, productUrl, AVAILABILITY } from '../lib/util.js';
+import { esc, ksh, priceText, piecesLabel, isNew, compact, formatDate, productUrl, AVAILABILITY } from '../lib/util.js';
 import { productEnquiryLink } from '../lib/whatsapp.js';
 
 /** @param o {lead: larger card, date: show the posting date, showViews} */
@@ -21,7 +21,7 @@ export function productCard(p, o = {}) {
     <p class="pcard__meta">${o.date ? `<strong>${formatDate(p.postedAt)}</strong>` : isNew(p) ? '<strong>New</strong>' : ''}<span>${esc(p.grade || cat.name)}</span></p>
     <h3 class="pcard__title"><a href="${url}">${esc(p.name)}</a></h3>
     <p class="pcard__facts">${facts ? esc(facts) : 'Ask us for the piece count'}</p>
-    <p class="pcard__price">${p.price != null ? `<strong class="price">${ksh(p.price)}</strong>${p.previousPrice ? ` <s class="price-was">${ksh(p.previousPrice)}</s>` : ''}` : '<strong class="price price--ask">Price on request</strong>'}</p>
+    <p class="pcard__price">${p.price != null ? `<strong class="price">${ksh(p.price)}</strong>${p.previousPrice ? ` <s class="price-was">${ksh(p.previousPrice)}</s>` : ''}` : `<strong class="price ${p.priceRange ? '' : 'price--ask'}">${priceText(p) || 'Price on request'}</strong>`}</p>
     <p class="avail avail--${av.tone}">${esc(av.label)}</p>
     <div class="pcard__actions">
       <button class="btn btn--sm" type="button" data-add="${esc(p.id)}" ${soldOut ? 'disabled' : ''} aria-label="Add ${esc(p.name)} to basket"><span>Add to basket</span></button>

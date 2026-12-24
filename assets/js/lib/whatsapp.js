@@ -1,6 +1,6 @@
 // Builds WhatsApp links that always name the exact bale(s) being discussed.
 import { BUSINESS } from '../data/business.js';
-import { ksh, piecesLabel } from './util.js';
+import { ksh, piecesLabel, priceText } from './util.js';
 
 const link = (text) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -18,7 +18,7 @@ const productLines = (p, qty) =>
   [
     `• ${p.name}`,
     `  Code: ${p.code}`,
-    `  Price: ${p.price != null ? ksh(p.price) + ' per bale' : 'please quote'}`,
+    `  Price: ${priceText(p) ? priceText(p) + ' per bale' : 'please quote'}`,
     piecesLabel(p) ? `  Contents: ${piecesLabel(p)}` : null,
     `  Quantity: ${qty} bale${qty > 1 ? 's' : ''}`,
   ]

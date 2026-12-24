@@ -6,7 +6,7 @@ import { I } from '../components/icons.js';
 import { PRODUCTS, productById } from '../data/catalogue.js';
 import { categoryBySlug } from '../data/categories.js';
 import { BUSINESS } from '../data/business.js';
-import { esc, ksh, piecesLabel, isNew, compact, formatDate, qs, qsa, categoryUrl, tiktokUrl, AVAILABILITY } from '../lib/util.js';
+import { esc, ksh, priceText, piecesLabel, isNew, compact, formatDate, qs, qsa, categoryUrl, tiktokUrl, AVAILABILITY } from '../lib/util.js';
 import { productEnquiryLink } from '../lib/whatsapp.js';
 
 mountLayout('shop');
@@ -55,7 +55,7 @@ function render(p) {
       </div>
       <h1 class="buy__title">${esc(p.name)}</h1>
       <div class="buy__pricebox">
-        ${p.price != null ? `<strong class="price">${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ' · price as advertised in our post'}</small>` : `<strong class="price price--ask">Price on request</strong><small>Ask us on WhatsApp for today’s price.</small>`}
+        ${p.price != null ? `<strong class="price">${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ' · price as advertised in our post'}</small>` : p.priceRange ? `<strong class="price">${priceText(p)}</strong><small>per bale · price range as advertised in our post</small>` : `<strong class="price price--ask">Price on request</strong><small>Ask us on WhatsApp for today’s price.</small>`}
       </div>
       <p class="buy__desc">${esc(p.description)}</p>
       <dl class="buy__specs">
@@ -124,7 +124,7 @@ function render(p) {
   </section>
 
   <div class="mobile-buy" aria-label="Quick order">
-    <span class="price ${p.price == null ? 'price--ask' : ''}">${p.price != null ? ksh(p.price) : 'Ask price'}</span>
+    <span class="price ${p.price == null ? 'price--ask' : ''}">${priceText(p) || 'Ask price'}</span>
     <button class="btn btn--red" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.bag} Add</button>
     <a class="btn btn--wa" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}" aria-label="Order on WhatsApp">${I.whatsapp} Order</a>
   </div>`;
