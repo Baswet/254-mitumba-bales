@@ -521,6 +521,18 @@ export const MEDIA = {
   "alt": "Person in a palm-print shirt and ripped jeans",
   "stock": "@lens_of_verny"
  },
+ "model-floral-dress-cutout": {
+  "dir": "categories",
+  "w": 1046,
+  "h": 1071,
+  "sizes": [
+   400,
+   800,
+   1046
+  ],
+  "alt": "Woman in a floral print dress and matching gloves",
+  "stock": "Janay Peters (@jpetersbydesign), background removed"
+ },
  "orange-jacket": {
   "dir": "categories",
   "w": 2200,

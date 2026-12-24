@@ -66,6 +66,7 @@ STOCK = [
  ('denim-trio','categories','https://unsplash.com/photos/fi54LXMIdHI','Three friends in full denim outfits','Dwayne joe (@spliff_dj_joe)'),
  ('market-denim','categories','https://unsplash.com/photos/XlKAu2sSpic','Two people holding up denim and wool jackets to choose from','@bienarts14'),
  ('palm-shirt','categories','https://unsplash.com/photos/yIFLUYV-3eY','Person in a palm-print shirt and ripped jeans','@lens_of_verny'),
+ ('model-floral-dress-cutout','categories','https://unsplash.com/photos/kOLwfl9Vrf4','Woman in a floral print dress and matching gloves','Janay Peters (@jpetersbydesign), background removed'),
  ('orange-jacket','categories','https://unsplash.com/photos/yjwehHiMGpg','Woman in an orange jacket and green velvet trousers','@xtrovarts'),
 ]
 STOCK_CROP = {'backpack-wall': (0, 0, 1, .44)}
@@ -91,14 +92,15 @@ def main():
         f = glob.glob(os.path.join(ROOT, 'media-originals', kind, name + '.*'))
         if not f:
             raise SystemExit(f'missing original: {name}')
-        im = Image.open(f[0]).convert('RGB')
+        im = Image.open(f[0])
+        im = im.convert('RGBA' if im.mode == 'RGBA' else 'RGB')
         if crop:
             w, h = im.size
             im = im.crop((int(crop[0]*w), int(crop[1]*h), int(crop[2]*w), int(crop[3]*h)))
         out = os.path.join(ROOT, 'assets/images', folder)
         os.makedirs(out, exist_ok=True)
         sizes = []
-        for w in WIDTHS:
+        for w in (400, 800, im.width) if im.mode == 'RGBA' else WIDTHS:
             if w > im.width:
                 continue
             p = os.path.join(out, f'{name}-{w}.webp')

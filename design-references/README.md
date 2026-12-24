@@ -15,4 +15,6 @@ The reference images were saved from Pinterest pins on 23 Dec 2026. **The images
 | 07 | `mobile/07-shopworld-purple-mobile.jpg` | https://www.pinterest.com/pin/1100919071901760682/ | Purple mobile commerce palette (secondary reference) |
 | 08 | `promotional/08-magenta-split-sale-banner-frame.jpg` | https://www.pinterest.com/pin/718957527996008350/ | Oversized repeated type behind a colour panel → the "254" type in the homepage promo band (first frame of the GIF) |
 
+`category-sections/` and `why-section/` hold the screenshots for the December 2026 category and Why Choose Us work; their sources are listed in [docs/category-and-why-concepts.md](../docs/category-and-why-concepts.md).
+
 `comparisons/` holds side-by-side images of each reference next to the matching implementation screenshot (also local only).

@@ -1,19 +1,41 @@
 """Full-page screenshots of the local site with headless Microsoft Edge.
 
-Usage:  python tools/screenshot.py [base_url]
-Needs the site served locally first, e.g.  python -m http.server 5254
+Usage:  python tools/screenshot.py [base_url] [name-filter]
+Without a base_url (or with "-") it serves the site itself. That is the safer way: the
+simple python server drops photo requests when several pages load at once.
 Writes JPEGs to docs/screenshots/.
 """
-import os, shutil, subprocess, sys
+import os, shutil, subprocess, sys, threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5254/"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 256
+
+
+def serve():
+    srv = Server(("127.0.0.1", 0), partial(Quiet, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{srv.server_port}/"
+
+
+BASE = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "-" else serve()
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "screenshots")
 PAPER = (255, 255, 255)
 
 SHOTS = [
+    ("home-1528", "index.html", 1528),
     ("home-1440", "index.html", 1440),
     ("home-1280", "index.html", 1280),
     ("home-1024", "index.html", 1024),
@@ -27,6 +49,7 @@ SHOTS = [
     ("shop-390", "shop.html", 390),
     ("category-kids-1440", "category.html?c=kids", 1440),
     ("category-shoes-390", "category.html?c=shoes", 390),
+    ("category-ladies-768", "category.html?c=ladies", 768),
     ("category-men-1280", "category.html?c=men", 1280),
     ("product-1440", "product.html?id=creme-ladies-jeans-bale", 1440),
     ("product-1280", "product.html?id=unisex-designer-sneakers-bale", 1280),

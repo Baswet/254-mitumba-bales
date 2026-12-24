@@ -2,16 +2,14 @@ import { mountLayout } from '../components/layout.js';
 import { productCard } from '../components/product-card.js';
 import { pic, hasPhotos } from '../components/bale-art.js';
 import { wireVideos } from '../components/video-modal.js';
+import { mountCategoryBoard } from '../components/category-board.js';
+import { mountWhy } from '../components/why.js';
 import { mountGallery } from '../components/lightbox.js';
 import { I } from '../components/icons.js';
 import { PRODUCTS } from '../data/catalogue.js';
-import { CATEGORIES } from '../data/categories.js';
-import { MEDIA } from '../data/media.js';
 import { VIDEOS, videoCategory } from '../data/videos.js';
 import { STORE_SHOTS } from '../data/gallery.js';
-import { REVIEWS } from '../data/reviews.js';
-import { BUSINESS } from '../data/business.js';
-import { esc, isNew, qs, qsa, categoryUrl, compact, formatDate } from '../lib/util.js';
+import { esc, isNew, qs, qsa, compact } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 mountLayout('home');
@@ -24,16 +22,7 @@ qsa('[data-wa-general]').forEach((a) => (a.href = generalLink()));
 
 put('[data-hero-photo]', pic('man-among-bales', { sizes: '(max-width: 900px) 100vw, 66vw', eager: true }));
 
-// Category mosaic with real counts. The heading is one of the blocks.
-put('[data-cats]', `<h2 class="tile tile--head"><a href="shop.html"><span>Shop by category</span><small>All ${live.length} bales</small></a></h2>` +
-  CATEGORIES.map((c) => {
-    const n = live.filter((p) => p.category === c.slug).length;
-    return `<a class="tile tile--${c.slug}" href="${categoryUrl(c.slug)}" style="--c-bg:${c.theme.bg};--c-ink:${c.theme.ink}">
-      ${pic(c.cover, { sizes: '(max-width: 760px) 50vw, 34vw' })}
-      <span class="tile__txt"><strong>${esc(c.name)}</strong><small>${n} bale${n === 1 ? '' : 's'}</small></span>
-      ${MEDIA[c.cover].stock ? STYLE : ''}
-    </a>`;
-  }).join(''));
+mountCategoryBoard(qs('[data-cats]'));
 
 // Featured: one large bale and four beside it, all with a price and their own photo.
 const FEATURED = ['premium-leather-jackets-bale', 'super-premium-dresses-bale', 'unisex-designer-sneakers-bale', 'creme-ladies-jeans-bale', 'kids-canvas-shoes-bale'];
@@ -78,12 +67,6 @@ put('[data-lines]', [
 put('[data-ware]', pic('container-full-of-bales', { sizes: '100vw' }));
 mountGallery(qs('[data-store]'), STORE_SHOTS);
 
-put('[data-why-photo]', pic('man-hawaii-shirt', { sizes: '(max-width: 900px) 100vw, 50vw' }));
-put('[data-stats]', `
-  <p><strong>${BUSINESS.tiktokStats.followers}</strong> TikTok followers</p>
-  <p><strong>${BUSINESS.tiktokStats.likes}</strong> TikTok likes</p>
-  <p><strong>${BUSINESS.social.facebook.followers}</strong> Facebook followers</p>
-  <small>Read from our public pages, December 2026</small>`);
+mountWhy(qs('[data-why]'));
 
-put('[data-reviews]', REVIEWS.map((r) => `<figure class="quote"><blockquote>${esc(r.text)}</blockquote><figcaption><strong>${esc(r.name)}</strong>, ${formatDate(r.date)}</figcaption></figure>`).join(''));
 put('[data-wa-photo]', pic('market-denim', { sizes: '(max-width: 900px) 100vw, 50vw' }) + STYLE);

@@ -12,7 +12,7 @@ Researched on 23 December 2026. **Updated on 24 December:** the Facebook page wa
 | WhatsApp | 0716 362 516 | TikTok caption: "call text or whatsapp 0716362516" | Verified |
 | Location | Gikomba Market, Platinum 7 Building, 3rd Floor, Room T4, Nairobi | TikTok bio | Verified (matches the listing's "Gikomba, Nairobi") |
 | Email | 254mitumbabales@gmail.com | Business listing only | **Listed, not yet seen on the business's own profiles**. The site labels it "as published on our business listing". |
-| TikTok | https://www.tiktok.com/@254mitumbabales: 320.3K followers, 5.3M likes (read 23 Dec 2026) | Profile page | Verified |
+| TikTok | https://www.tiktok.com/@254mitumbabales: 320.3K followers, 5.3M likes (read 24 Dec 2026) | Profile page | Verified |
 | Instagram | https://www.instagram.com/bennar_254_mitumba_bales | Linked from the TikTok bio | Linked from the verified TikTok. Content not reviewed (needs a login). |
 | Facebook | Not found | Web search | Unconfirmed: no page found |
 | Google business listing | Not found by web search | Web search | The listing quoted in the brief could not be re-found; its phone matches TikTok. |

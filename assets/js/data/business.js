@@ -30,8 +30,8 @@ export const BUSINESS = {
     facebook: { handle: '254 Mitumba BALES.', url: 'https://web.facebook.com/254mitumbabales', followers: '78K' },
     instagram: { handle: '@bennar_254_mitumba_bales', url: 'https://www.instagram.com/bennar_254_mitumba_bales' },
   },
-  // Snapshot of the public TikTok profile, read on 23 Dec 2026.
-  tiktokStats: { followers: '320.3K', likes: '5.3M', asOf: '23 Dec 2026' },
+  // Snapshot of the public TikTok profile, read again on 24 Dec 2026.
+  tiktokStats: { followers: '320.3K', likes: '5.3M', asOf: '24 December 2026' },
   // What the business itself advertises about delivery. Individual product posts say
   // "free delivery"; no delivery areas, times or fees beyond that have been published.
   deliveryNote:
