@@ -1,10 +1,12 @@
 // Store and container photos from the business's own Facebook page.
-export const STORE_SHOTS = [
-  { name: 'container-offloading-gikomba', caption: 'Offloading a container in Gikomba' },
-  { name: 'bales-mountain', caption: 'Canadian bales in stock' },
-  { name: 'container-unloading-team', caption: 'Bales coming off the truck' },
-  { name: 'bales-container-doors', caption: 'Just in' },
-  { name: 'bales-wall-colour', caption: 'Bales stacked in the store' },
+// Homepage journey, in order. The photographs come from different deliveries, so no caption says it is the same bale.
+export const JOURNEY = [
+  { name: 'container-full-of-bales', title: 'The container opens', text: 'Strapped bales, packed right up to the doors.', fx: .5 },
+  { name: 'container-offloading-gikomba', title: 'Offloading in Gikomba', text: 'The bales come down to a busy street, one after another.', fx: .52 },
+  { name: 'container-unloading-team', title: 'Unloaded by hand', text: 'One worker climbs the load while another reaches up from below.', fx: .3 },
+  { name: 'bales-wall-colour', title: 'Stacked in our store', text: 'Row on row, still wrapped and strapped.', fx: .3 },
+  { name: 'jeans-sorting-staff', title: 'Sorted by hand', text: 'Jeans laid out in rows and gone through pair by pair.', fx: .48 },
+  { name: 'hoodies-rack-colour', title: 'Up on the rail', text: 'Hung up and ready for the next buyer.', fx: .3 },
 ];
 export const RAIL_SHOTS = [
   { name: 'jeans-sorting-staff', caption: 'Sorting jeans' },

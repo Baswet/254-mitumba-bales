@@ -5,11 +5,11 @@ import { wireVideos } from '../components/video-modal.js';
 import { mountCategoryBoard } from '../components/category-board.js';
 import { mountFeatured, FEATURED } from '../components/featured.js';
 import { mountWhy } from '../components/why.js';
-import { mountGallery } from '../components/lightbox.js';
+import { mountJourney } from '../components/journey.js';
 import { I } from '../components/icons.js';
 import { PRODUCTS } from '../data/catalogue.js';
 import { VIDEOS, videoCategory } from '../data/videos.js';
-import { STORE_SHOTS } from '../data/gallery.js';
+import { JOURNEY } from '../data/gallery.js';
 import { esc, isNew, qs, qsa, compact } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 
@@ -63,8 +63,7 @@ put('[data-lines]', [
   ['kids-canvas-orange', 'Kids canvas', 'canvas'],
 ].map(([n, label, q]) => `<a href="shop.html?q=${q}">${label}${pic(n, { sizes: '160px', alt: '' })}</a>`).join(' '));
 
-put('[data-ware]', pic('container-full-of-bales', { sizes: '100vw' }));
-mountGallery(qs('[data-store]'), STORE_SHOTS);
+mountJourney(qs('[data-trip]'), JOURNEY);
 
 mountWhy(qs('[data-why]'));
 

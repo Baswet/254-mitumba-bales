@@ -82,15 +82,33 @@
     </div>
   </section>
 
-  <!-- WAREHOUSE -->
-  <section class="ware" aria-labelledby="store-title">
-    <div class="ware__photo" data-ware></div>
-    <div class="wrap ware__copy">
-      <h2 class="h-xl" id="store-title">Container to stall</h2>
-      <p>From containers offloaded in Gikomba to bales stacked in our store. This is where your next collection starts.</p>
+  <!-- THE JOURNEY OF A BALE: six of our own photographs in order (components/journey.js) -->
+  <section class="trip" aria-labelledby="store-title" data-trip>
+    <div class="wrap trip__head">
+      <div>
+        <p class="trip__eyebrow">THE JOURNEY OF A BALE</p>
+        <h2 class="h-xl" id="store-title">Offloading, sorting and stacking in Gikomba</h2>
+      </div>
+      <div class="trip__intro">
+        <p class="trip__sub">From container to stall.</p>
+        <p>Bales come off the container, up to our store and onto the rail. Every photograph here is from our own posts.</p>
+      </div>
+    </div>
+    <div role="group" aria-roledescription="carousel" aria-label="The journey in six photographs">
+      <ol class="trip__track" data-trip-track></ol>
+      <div class="wrap">
+        <div class="trip__line" aria-hidden="true"><span>Container</span><i></i><span>Stall</span></div>
+        <div class="trip__foot">
+          <div class="trip__say" data-trip-say aria-live="polite"></div>
+          <div class="trip__nav" data-trip-nav></div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap btns trip__btns">
+      <a class="btn btn--dark btn--lg" href="inside-254.html">Watch bale videos</a>
+      <a class="btn btn--line-ink btn--lg" href="new-arrivals.html">See new arrivals</a>
     </div>
   </section>
-  <div class="film" data-store></div>
 
   <!-- WHY CHOOSE US: photo strip, panel with the model, customer reviews (components/why.js) -->
   <section class="why" id="why-choose-us" aria-labelledby="why-title" data-why></section>
