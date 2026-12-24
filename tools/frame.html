@@ -6,4 +6,8 @@
 const p = new URLSearchParams(location.search), f = document.getElementById('f');
 f.style.width = p.get('w') + 'px'; f.style.height = '900px'; f.src = '../' + p.get('src');
 f.onload = () => { let n = 0; const t = setInterval(() => { const d = f.contentDocument.documentElement; f.style.height = d.scrollHeight + 'px'; if (++n > 12) clearInterval(t); }, 300); };
+
+// load lazy photos too, so full-page captures are complete
+const fr = document.querySelector('iframe');
+fr && fr.addEventListener('load', () => fr.contentDocument.querySelectorAll('img').forEach((i) => { i.decoding = 'sync'; i.loading = 'eager'; }));
 </script></body></html>

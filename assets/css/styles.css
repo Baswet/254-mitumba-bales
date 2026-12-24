@@ -219,6 +219,16 @@ small { font-size: 14px; }
 .hero__title { position: absolute; left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); bottom: clamp(18px, 2.4vw, 34px); color: #fff; font-size: clamp(96px, min(17.4vw, 33svh), 290px); font-weight: 900; line-height: .78; letter-spacing: -.015em; }
 .hero__title span:last-child { display: block; white-space: nowrap; }
 
+/* the headline takes the height left under the intro, so it never covers the buttons */
+@media (min-width: 901px) {
+  .hero { --left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); container-type: size; grid-template-columns: max(34%, calc(var(--left) + 370px)) 1fr; }
+  .hero__panel { padding: clamp(24px, 6cqh, 60px) 16px 0 var(--left); }
+  .hero__lead { max-width: 370px; margin-bottom: 22px; font-size: clamp(18px, 3cqh, 23px); }
+  .hero .btns { flex-wrap: nowrap; }
+  .hero .btn { padding-inline: 18px; font-size: 16px; white-space: nowrap; }
+  .hero__title { font-size: clamp(90px, min(17.4vw, (100cqh - 300px) / 1.62), 290px); }
+}
+
 /* home: category mosaic */
 .mosaic { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(190px, 18.4vw, 330px); grid-template-areas: 'la la hd hd sh sh' 'la la me ja sh sh' 'ki ki me ja ho ba'; }
 .tile { position: relative; overflow: hidden; color: #fff; text-decoration: none; }
@@ -520,7 +530,7 @@ body:has(.bline) .wa-float { display: none; }
 .vtab:hover, .vtab[aria-pressed="true"] { border-color: var(--red); }
 .v-all { padding-bottom: var(--gap-y); }
 .v-all [data-vcount] { margin: 20px 0 14px; }
-.vgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 2px; }
+.vgrid { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 2px; }
 .vgrid .vcard:nth-child(14n + 1), .vgrid .vcard:nth-child(14n + 9) { grid-area: span 2 / span 2; display: flex; flex-direction: column; }
 .vgrid .vcard:nth-child(14n + 9) { grid-column: 4 / span 2; }
 .vgrid .vcard:nth-child(14n + 1) .vcard__btn, .vgrid .vcard:nth-child(14n + 9) .vcard__btn { flex: 1; aspect-ratio: auto; min-height: 300px; }

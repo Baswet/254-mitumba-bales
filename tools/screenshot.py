@@ -69,7 +69,7 @@ def shoot(shot):
     Image.open(path).crop((0, 0, width, 16000)).save(path)
     crop(path, False)
     im = Image.open(path).convert("RGB")
-    im.save(path[:-4] + ".jpg", quality=68, optimize=True)
+    im.save(path[:-4] + ".jpg", quality=55, optimize=True)
     os.remove(path)
     return f"{name} {im.size}"
 
