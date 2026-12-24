@@ -4,8 +4,8 @@ Run on 24 December 2026 in headless Edge against the local site.
 
 | Group | Pages and widths | Checks passed |
 |---|---|---|
-| Layout | Shop, New Arrivals, category and two bale pages at 375, 390, 430, 768, 1024, 1280, 1440 | 280 of 280 |
-| Layout | Home, Most watched, Inside 254, About, Contact, basket at 375, 390, 430, 768, 1280, 1440 | 288 of 288 |
+| Layout | Shop, New Arrivals, category and two bale pages at 375, 390, 430, 768, 1000, 1024, 1100, 1280, 1440 | 450 of 450 |
+| Layout | Home, Most watched, Inside 254, About, Contact, basket at the same nine widths | 540 of 540 |
 | Header and menu | 1440, 820, 390 | 36 of 36 |
 | Contact page functions | 1440, 390 | 40 of 40 |
 | Shop search, filters, sorting, basket | 1440 | 62 of 62 |
@@ -18,6 +18,10 @@ Run on 24 December 2026 in headless Edge against the local site.
 Layout checks cover sideways scrolling, missing picture files, unnamed buttons, small touch targets on shopping pages, one main heading, repeated IDs and cut-off text.
 
 `after/` holds full-page screenshots of ten pages at 1440, 1280, 768, 430, 390 and 375. All 60 loaded without sideways scrolling or console errors.
+
+## Fault found after publishing
+
+The first round passed a fault it should have caught. From 901 to 1100 pixels wide, bale lists were squeezed into a thin column and the Filter button was hidden. The rules involved were older than this release. New Arrivals also scrolled 4 pixels sideways on phones. Both are fixed. The layout check now measures bale card width, confirms the filters can be opened, and allows no sideways scroll at all. The layout figures above are from that stricter check.
 
 ## Notes
 
