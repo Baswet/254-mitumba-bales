@@ -5,6 +5,7 @@ import { CATEGORIES, categoryBySlug } from '../data/categories.js';
 import { productCard } from './product-card.js';
 import { I } from './icons.js';
 import { esc, ksh, isNew, qs, qsa, announce, AVAILABILITY } from '../lib/util.js';
+import { hasPhotos } from './bale-art.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 // Lowest and highest advertised price (they differ only when a post gives a range).
@@ -12,13 +13,14 @@ const low = (p) => p.price ?? p.priceRange?.[0];
 const high = (p) => p.price ?? p.priceRange?.[1];
 
 const SORTS = {
+  featured: { label: 'Own photos first', fn: (a, b) => hasPhotos(b) - hasPhotos(a) || b.postedAt.localeCompare(a.postedAt) },
   newest: { label: 'Newest first', fn: (a, b) => b.postedAt.localeCompare(a.postedAt) },
   'price-asc': { label: 'Price: low to high', fn: (a, b) => (low(a) ?? Infinity) - (low(b) ?? Infinity) },
   'price-desc': { label: 'Price: high to low', fn: (a, b) => (high(b) ?? -Infinity) - (high(a) ?? -Infinity) },
   watched: { label: 'Most watched on TikTok', fn: (a, b) => (b.video?.views || 0) - (a.video?.views || 0) },
 };
 
-const PAGE = 12; // bales shown at a time; "Show more" adds the next group
+const PAGE = 16; // bales shown at a time; "Show more" adds the next group
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '');
 
@@ -35,6 +37,7 @@ export function matchesQuery(p, q) {
  * @param {string} [o.lockCategory] hide the category filter and keep this category
  * @param {string} [o.defaultSort]
  * @param {string} [o.emptyText]
+ * @param {string} [o.title] heading over the grid
  */
 export function mountCatalogue(root, o) {
   const base = o.products.filter((p) => p.published !== false && (!o.lockCategory || p.category === o.lockCategory));
@@ -49,7 +52,14 @@ export function mountCatalogue(root, o) {
   const group = (title, body, open = true) =>
     `<details class="fgroup" ${open ? 'open' : ''}><summary>${title}${I.chevron}</summary><div class="fgroup__body">${body}</div></details>`;
   const check = (name, value, label, count) =>
-    `<label class="fcheck"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="fcheck__box" aria-hidden="true">${I.check}</span><span>${esc(label)}</span>${count != null ? `<small>${count}</small>` : ''}</label>`;
+    `<label class="fcheck"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="fcheck__box" aria-hidden="true">${I.check}</span><span>${esc(label)}</span>${count != null ? `<small data-n="${name}|${esc(value)}">${count}</small>` : ''}</label>`;
+  // Shortcuts above the grid. Each one ticks the same box as the filter column.
+  const quick = [
+    base.some((p) => p.video) && ['video', '1', 'Has a video'],
+    base.some(isNew) && !base.every(isNew) && ['new', '1', 'New arrivals'],
+    priced.length && priced.length < base.length && ['priced', '1', 'Published price'],
+    ...grades.slice(0, 2).map((g) => ['grade', g, g]),
+  ].filter(Boolean);
 
   root.innerHTML = `
 <div class="catalog ${base.length ? '' : 'catalog--empty'}">
@@ -73,7 +83,7 @@ export function mountCatalogue(root, o) {
           <button type="button" class="pill" data-price="30000-40000">30K–40K</button>
           <button type="button" class="pill" data-price="40000-">40K+</button>
         </div>
-        ${check('priced', '1', 'Only bales with a published price')}`) : ''}
+        ${check('priced', '1', 'Only bales with a published price', priced.length)}`) : ''}
       ${hasWeight ? group('Weight (kg)', `<div class="frange"><input name="wmin" type="number" placeholder="Min"><span>–</span><input name="wmax" type="number" placeholder="Max"></div>`) : ''}
       ${origins.length ? group('Origin', origins.map((x) => check('origin', x, x, base.filter((p) => p.origin === x).length)).join('')) : ''}
       ${group('Availability', avails.map((a) => check('avail', a, AVAILABILITY[a].label, base.filter((p) => p.availability === a).length)).join(''))}
@@ -84,15 +94,20 @@ export function mountCatalogue(root, o) {
   </div>
   <div class="catalog__main">
     <div class="catalog__bar">
-      <p class="catalog__count" aria-live="polite"><strong data-count>0</strong> <span data-count-word>bales</span></p>
-      <div class="catalog__chips" data-chips></div>
-      <button type="button" class="btn btn--ghost btn--sm only-mobile" data-filters-open aria-controls="filters-panel">${I.filter} Filters <span class="count count--inline" data-filter-n hidden></span></button>
-      <label class="sort"><span>Sort</span>
+      <h2 class="catalog__title">${esc(o.title || 'Bales')}</h2>
+      <p class="catalog__count" aria-live="polite">(<span data-count>0</span> <span data-count-word>bales</span>)</p>
+      <label class="sort"><span>Sort by</span>
         <select name="sort" form="filters" aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select>
       </label>
     </div>
+    <div class="quick" role="group" aria-label="Quick filters">${quick.map(([n, v, l]) => `<button type="button" class="quick__b" data-quick="${n}" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
+    <div class="catalog__chips" data-chips hidden></div>
     <div class="grid grid--catalog" data-grid></div>
     <div class="more" data-more hidden></div>
+  </div>
+  <div class="fab" data-fab>
+    <label class="fab__sort">Sort by ${I.sort}<select data-sort-m aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select></label>
+    <button type="button" data-filters-open aria-controls="filters-panel">Filter ${I.filter}<span class="count count--inline" data-filter-n hidden></span></button>
   </div>
 </div>`;
 
@@ -100,11 +115,14 @@ export function mountCatalogue(root, o) {
   const grid = qs('[data-grid]', root);
   const sortSel = qs('select[name="sort"]', root);
   const panel = qs('#filters-panel', root);
+  const sortM = qs('[data-sort-m]', root);
 
   // Initial state from URL (category, sort, new, video).
   sortSel.value = params.get('sort') && SORTS[params.get('sort')] ? params.get('sort') : o.defaultSort || 'newest';
   params.getAll('category').forEach((c) => { const el = qs(`input[name="category"][value="${CSS.escape(c)}"]`, form); el && (el.checked = true); });
-  ['video', 'new'].forEach((k) => { if (params.get(k)) { const el = qs(`input[name="${k}"]`, form); el && (el.checked = true); } });
+  ['grade', 'origin', 'avail'].forEach((k) => params.getAll(k).forEach((v) => { const el = qs(`input[name="${k}"][value="${CSS.escape(v)}"]`, form); el && (el.checked = true); }));
+  ['video', 'new', 'priced'].forEach((k) => { if (params.get(k)) { const el = qs(`input[name="${k}"]`, form); el && (el.checked = true); } });
+  ['min', 'max'].forEach((k) => { if (/^\d+$/.test(params.get(k) || '') && form[k]) form[k].value = params.get(k); });
 
   function state() {
     const fd = new FormData(form);
@@ -134,18 +152,41 @@ export function mountCatalogue(root, o) {
   function apply() {
     const s = state();
     const priceActive = s.min != null || s.max != null;
-    let list = base.filter((p) =>
-      (!o.lockCategory || p.category === o.lockCategory) &&
-      matchesQuery(p, s.q) &&
-      (!s.category.length || s.category.includes(p.category)) &&
-      (!s.grade.length || s.grade.includes(p.grade || '__none')) &&
-      (!priceActive || (low(p) != null && (s.min == null || high(p) >= s.min) && (s.max == null || low(p) <= s.max))) &&
-      (!s.priced || low(p) != null) &&
-      (!s.origin.length || s.origin.includes(p.origin)) &&
-      (!s.avail.length || s.avail.includes(p.availability)) &&
-      (!s.video || p.video) &&
-      (!s.isnew || isNew(p))
-    );
+    // One test per filter group, so the count beside an option can ignore its own group.
+    const tests = {
+      q: (p) => matchesQuery(p, s.q),
+      category: (p) => !s.category.length || s.category.includes(p.category),
+      grade: (p) => !s.grade.length || s.grade.includes(p.grade || '__none'),
+      price: (p) => !priceActive || (low(p) != null && (s.min == null || high(p) >= s.min) && (s.max == null || low(p) <= s.max)),
+      priced: (p) => !s.priced || low(p) != null,
+      origin: (p) => !s.origin.length || s.origin.includes(p.origin),
+      avail: (p) => !s.avail.length || s.avail.includes(p.availability),
+      video: (p) => !s.video || !!p.video,
+      new: (p) => !s.isnew || isNew(p),
+    };
+    const has = {
+      category: (p, v) => p.category === v,
+      grade: (p, v) => (p.grade || '__none') === v,
+      origin: (p, v) => p.origin === v,
+      avail: (p, v) => p.availability === v,
+      priced: (p) => low(p) != null,
+      video: (p) => !!p.video,
+      new: (p) => isNew(p),
+    };
+    const passes = (p, skip) => Object.keys(tests).every((k) => k === skip || tests[k](p));
+    qsa('[data-n]', form).forEach((el) => {
+      const i = el.dataset.n.indexOf('|');
+      const k = el.dataset.n.slice(0, i), v = el.dataset.n.slice(i + 1);
+      const n = base.filter((p) => passes(p, k) && has[k](p, v)).length;
+      el.textContent = n;
+      el.closest('.fcheck').classList.toggle('is-none', !n);
+    });
+    qsa('[data-quick]', root).forEach((b) => {
+      const el = qs(`input[name="${b.dataset.quick}"][value="${CSS.escape(b.dataset.v)}"]`, form);
+      b.setAttribute('aria-pressed', String(!!el && el.checked));
+    });
+    sortM.value = s.sort;
+    let list = base.filter((p) => passes(p));
     list = list.sort(SORTS[s.sort].fn);
 
     qs('[data-count]', root).textContent = list.length;
@@ -163,9 +204,11 @@ export function mountCatalogue(root, o) {
     s.avail.forEach((a) => chips.push(['avail', a, AVAILABILITY[a].label]));
     if (s.video) chips.push(['video', '1', 'Has video']);
     if (s.isnew) chips.push(['new', '1', 'New']);
-    qs('[data-chips]', root).innerHTML = chips
+    const chipBox = qs('[data-chips]', root);
+    chipBox.hidden = !chips.length;
+    chipBox.innerHTML = chips
       .map(([n, v, l]) => `<button type="button" class="chip" data-chip="${n}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ${I.close}</button>`)
-      .join('');
+      .join('') + (chips.length ? '<button type="button" class="chip chip--clear" data-reset>Clear all</button>' : '');
     const fn = qs('[data-filter-n]', root);
     fn.textContent = chips.length;
     fn.hidden = !chips.length;
@@ -184,12 +227,16 @@ export function mountCatalogue(root, o) {
 
     // Reflect the main state in the URL so results can be shared.
     const u = new URL(location.href);
-    ['q', 'category', 'sort', 'video', 'new'].forEach((k) => u.searchParams.delete(k));
+    ['q', 'category', 'sort', 'video', 'new', 'grade', 'origin', 'avail', 'priced', 'min', 'max'].forEach((k) => u.searchParams.delete(k));
     if (s.q) u.searchParams.set('q', s.q);
     if (!o.lockCategory) s.category.forEach((c) => u.searchParams.append('category', c));
     if (s.sort !== (o.defaultSort || 'newest')) u.searchParams.set('sort', s.sort);
     if (s.video) u.searchParams.set('video', '1');
     if (s.isnew) u.searchParams.set('new', '1');
+    ['grade', 'origin', 'avail'].forEach((k) => s[k].forEach((v) => u.searchParams.append(k, v)));
+    if (s.priced) u.searchParams.set('priced', '1');
+    if (s.min != null) u.searchParams.set('min', s.min);
+    if (s.max != null) u.searchParams.set('max', s.max);
     history.replaceState(null, '', u);
     return list.length;
   }
@@ -200,6 +247,7 @@ export function mountCatalogue(root, o) {
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('reset', () => setTimeout(() => { form.q.value = ''; sortSel.value = o.defaultSort || 'newest'; announce(`Filters reset. ${apply()} bales.`); }));
   sortSel.addEventListener('change', apply);
+  sortM.addEventListener('change', () => { sortSel.value = sortM.value; apply(); });
 
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-show-more]')) {
@@ -215,6 +263,11 @@ export function mountCatalogue(root, o) {
       const [a, b] = pill.dataset.price.split('-');
       form.min.value = a; form.max.value = b || '';
       apply();
+    }
+    const quickB = e.target.closest('[data-quick]');
+    if (quickB) {
+      const el = qs(`input[name="${quickB.dataset.quick}"][value="${CSS.escape(quickB.dataset.v)}"]`, form);
+      if (el) { el.checked = !el.checked; apply(); }
     }
     const chip = e.target.closest('[data-chip]');
     if (chip) {
@@ -234,4 +287,11 @@ export function mountCatalogue(root, o) {
   qsa('.search input[name="q"]').forEach((i) => i.closest('form').addEventListener('submit', (e) => { e.preventDefault(); form.q.value = i.value; apply(); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
 
   apply();
+  // Lets a page switch category from outside the filter column (New Arrivals tabs).
+  return {
+    setCategory(slug) {
+      qsa('input[name="category"]', form).forEach((el) => (el.checked = el.value === slug));
+      return apply();
+    },
+  };
 }

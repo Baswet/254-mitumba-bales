@@ -11,16 +11,25 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="assets/js/dist/shop.js"></script>
 </head>
-<body>
+<body class="mk">
 <main id="main">
-  <section class="page-hero page-hero--plain">
+  <section class="sh-head">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop all bales</span></nav>
-      <h1 class="page-hero__title">All bales</h1>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop</span></nav>
+      <div class="sh-head__row">
+        <h1 class="sh-head__title">Wholesale fashion from Gikomba</h1>
+        <nav class="sh-head__links" aria-label="Shortcuts" data-shortcuts></nav>
+      </div>
+      <p class="sh-head__text">Explore quality mitumba bales, discover what’s inside and choose the stock that works for your business.</p>
     </div>
   </section>
-  <nav class="cat-strip wrap" aria-label="Categories" data-cat-strip></nav>
-  <section class="section section--tight" aria-label="Catalogue"><div class="wrap" data-catalogue></div></section>
+  <section class="fys" aria-labelledby="fys-title">
+    <div class="wrap">
+      <div class="fys__head"><div><p class="fys__eye">Shop by category</p><h2 class="fys__title" id="fys-title">Find your bale</h2></div><a class="link-arrow" href="new-arrivals.html">New arrivals</a></div>
+      <div class="fys__grid" data-fys></div>
+    </div>
+  </section>
+  <section class="mk-list" id="bales" aria-label="All bales"><div class="wrap" data-catalogue></div></section>
 </main>
 </body>
 </html>

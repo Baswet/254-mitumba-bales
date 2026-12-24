@@ -11,17 +11,32 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="assets/js/dist/new-arrivals.js"></script>
 </head>
-<body>
+<body class="mk">
 <main id="main">
-  <section class="page-hero " style="--c-bg:var(--gold);--c-ink:var(--ink)">
-    <div class="page-hero__copy">
+  <section class="na-top">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">New arrivals</span></nav>
-      <h1 class="page-hero__title">Just landed</h1>
-      <p class="lead" data-new-lead>Bales posted in the last 30 days, newest first.</p>
+      <h1 class="na-top__title">Just landed: discover the latest bales at 254</h1>
+      <p class="na-top__text">Explore our latest wholesale arrivals, watch what’s coming out of the bales and find fresh stock for your business.</p>
+      <nav class="na-tabs" aria-label="New bales by category" data-tabs></nav>
+      <div class="na-top__bar"><p data-new-count></p><a href="#latest">See all new bales</a></div>
     </div>
-    <div class="page-hero__photos" data-hero-art></div>
   </section>
-  <section class="section section--tight" aria-label="New arrivals"><div class="wrap" data-catalogue></div></section>
+  <section class="bento" aria-labelledby="bento-title"><div class="wrap">
+    <h2 class="bento__title" id="bento-title">Fresh from the bale</h2>
+    <div class="bento__grid" data-bento></div>
+  </div></section>
+  <section class="vst" aria-label="New bale videos" data-stage></section>
+  <section class="strip7" aria-labelledby="strip-title"><div class="wrap">
+    <div class="strip7__head"><h2 id="strip-title">Shop by category</h2><a href="shop.html">All bales</a></div>
+    <div class="strip7__row" data-strip></div>
+  </div></section>
+  <section class="mk-list" id="latest" aria-label="Latest bales"><div class="wrap" data-catalogue></div></section>
+  <section class="moment" aria-label="Bale of the moment" data-moment></section>
+  <section class="mk-more" aria-labelledby="more-title"><div class="wrap">
+    <div class="mk-shelf mk-shelf--green"><div class="mk-shelf__head"><h2 id="more-title">More to discover</h2><a class="mk-pill" href="shop.html">See all <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mk-shelf__row" data-more-bales></div></div>
+  </div></section>
 </main>
 </body>
 </html>

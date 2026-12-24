@@ -1,0 +1,275 @@
+[
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/womens-dresses/",
+  "1440x900",
+  "Filter column beside a 4-across grid, result count and sort in one bar, category photo tiles above the grid",
+  "jumia-marketplace/jumia-dresses-1440.jpg"
+ ],
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/category-fashion-by-jumia/",
+  "1440x900",
+  "Coloured shelves, photo category row, dense product grid with quick-add",
+  "jumia-marketplace/jumia-fashion-1440.jpg"
+ ],
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/",
+  "1440x900",
+  "Promotional banner with cut-out products, coloured shelves with See All",
+  "jumia-marketplace/jumia-home-1440.jpg"
+ ],
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/womens-dresses/ (first product)",
+  "1440x900",
+  "Three columns: photo, buying details, delivery and seller card; details below",
+  "product-detail-pages/jumia-product-1440.jpg"
+ ],
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/womens-dresses/ (first product)",
+  "390x844",
+  "Swipe gallery with next photo peeking, price straight under title, sticky call + add bar",
+  "mobile-layouts/jumia-product-390.jpg"
+ ],
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/womens-dresses/",
+  "390x844",
+  "Sideways shelves, 4-across category tiles, sticky filter and sort",
+  "mobile-layouts/jumia-dresses-390.jpg"
+ ],
+ [
+  "Jumia Kenya",
+  "https://www.jumia.co.ke/",
+  "390x844",
+  "Swipe banner, coloured shelves, round category tiles",
+  "mobile-layouts/jumia-home-390.jpg"
+ ],
+ [
+  "Fleek (vintage wholesale)",
+  "https://www.joinfleek.com/",
+  "1440x900",
+  "Closest business to 254: bulk second-hand stock sold to resellers. Warm plain blocks, bale photography",
+  "fashion-ecommerce/fleek-home-1440.jpg"
+ ],
+ [
+  "Fleek (vintage wholesale)",
+  "https://www.joinfleek.com/",
+  "390x844",
+  "Phone hero and featured cards",
+  "mobile-layouts/fleek-home-390.jpg"
+ ],
+ [
+  "SHEIN",
+  "https://www.shein.com/",
+  "1440x900",
+  "Round category row, deal shelf",
+  "fashion-ecommerce/shein-home-1440.jpg"
+ ],
+ [
+  "Amazon",
+  "https://www.amazon.com/s?k=dresses",
+  "1440x900",
+  "Filter column, results header, same-size cards with one add button each",
+  "fashion-ecommerce/amazon-dresses-1440.jpg"
+ ],
+ [
+  "Gymshark",
+  "https://www.gymshark.com/collections/new-releases/womens",
+  "1440x900",
+  "New drops row, campaign tile inside the grid",
+  "fashion-ecommerce/gymshark-new-1440.jpg"
+ ],
+ [
+  "Rokit Vintage",
+  "https://www.rokit.co.uk/ (page not found view with latest arrivals)",
+  "1440x900",
+  "5-across vintage stock grid",
+  "fashion-ecommerce/rokit-latest-1440.jpg"
+ ],
+ [
+  "Beyond Retro",
+  "https://www.beyondretro.com/",
+  "1440x900",
+  "Vintage retailer tone and photo treatment",
+  "fashion-ecommerce/beyond-retro-1440.jpg"
+ ],
+ [
+  "SiteInspire",
+  "https://www.siteinspire.com/",
+  "1440x900",
+  "Gallery page (previews loaded only partly)",
+  "pinterest-inspiration/gallery-siteinspire.jpg"
+ ],
+ [
+  "Awwwards",
+  "https://www.awwwards.com/websites/e-commerce/",
+  "1440x900",
+  "Gallery page (previews did not load in the capture)",
+  "pinterest-inspiration/gallery-awwwards.jpg"
+ ],
+ [
+  "Mobbin",
+  "https://mobbin.com/explore/web",
+  "1440x900",
+  "Public gallery page; full flows need an account",
+  "pinterest-inspiration/gallery-mobbin.jpg"
+ ],
+ [
+  "Siiimple",
+  "https://siiimple.com/",
+  "1440x900",
+  "Gallery page",
+  "pinterest-inspiration/gallery-siiimple.jpg"
+ ],
+ [
+  "ASOS",
+  "https://www.asos.com/women/new-in/cat/?cid=27108",
+  "1280x632",
+  "Breadcrumb, plain title, one line of text, sort and filter, count",
+  "fashion-ecommerce/asos-new-in-1280.jpg"
+ ],
+ [
+  "ASOS",
+  "https://www.asos.com/ (first New In product, prd/209067828)",
+  "1280x632",
+  "Thumbnail column with a Video entry, arrows over the photo, short buying column",
+  "product-detail-pages/asos-product-1280.jpg"
+ ],
+ [
+  "H&M",
+  "https://www2.hm.com/en_gb/ladies/new-arrivals/view-all.html",
+  "1280x632",
+  "Black band, wide heavy capitals, tab row, count and filter on one line",
+  "fashion-ecommerce/hm-new-in-1280.jpg"
+ ],
+ [
+  "Zalando",
+  "https://www.zalando.co.uk/womens-clothing-dresses/",
+  "1280x632",
+  "Category tree left, filter buttons above grid",
+  "fashion-ecommerce/zalando-dresses-1280.jpg"
+ ],
+ [
+  "Zara",
+  "https://www.zara.com/uk/en/woman-new-in-l1180.html",
+  "1280x632",
+  "Full-bleed photo opening (country choice over it)",
+  "fashion-ecommerce/zara-new-in-1280.jpg"
+ ],
+ [
+  "UNIQLO",
+  "https://www.uniqlo.com/uk/en/feature/new/women",
+  "1280x632",
+  "New Arrivals title, one sentence, tabs, Top Picks",
+  "fashion-ecommerce/uniqlo-new-1280.jpg"
+ ],
+ [
+  "PrettyLittleThing",
+  "https://www.prettylittlething.com/new-in-3.html",
+  "1280x632",
+  "Country choice covers the page; header only",
+  "fashion-ecommerce/prettylittlething-1280.jpg"
+ ],
+ [
+  "Boohoo",
+  "https://www.boohoo.com/womens/new-in",
+  "1280x632",
+  "Country choice covers the page; quick links and filter row visible",
+  "fashion-ecommerce/boohoo-new-in-1280.jpg"
+ ],
+ [
+  "Behance",
+  "https://www.behance.net/search/projects/fashion%20ecommerce%20website",
+  "1280x632",
+  "Project search results",
+  "pinterest-inspiration/gallery-behance.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/782219029057385639/",
+  "pin image",
+  "Huge condensed headline over a photo mosaic with label cards and dark small tiles",
+  "pinterest-inspiration/pin-782219029057385639.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/1128292512946650818/",
+  "pin image",
+  "Large stage, giant number, ticket button, product rail on the right",
+  "pinterest-inspiration/pin-1128292512946650818.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/1093671090781192414/",
+  "pin image",
+  "One cut-out product centred on a flat orange card, text left, price and round choices right",
+  "pinterest-inspiration/pin-1093671090781192414.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/962151907934668653/",
+  "pin image",
+  "Seven tall photos in one unbroken strip with labels under",
+  "pinterest-inspiration/pin-962151907934668653.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/271412315040499203/",
+  "pin image",
+  "Four tall dark category photos with the name bottom left",
+  "pinterest-inspiration/pin-271412315040499203.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/1006062004284324322/",
+  "pin image",
+  "Photo mosaic gallery beside a calm buying column",
+  "pinterest-inspiration/pin-1006062004284324322.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/1149684611164033768/",
+  "pin image",
+  "Black category band, campaign banner, 4-across grid",
+  "pinterest-inspiration/pin-1149684611164033768.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/1021613496755588258/",
+  "pin image",
+  "Phone screens: one tall figure beside stacked products",
+  "pinterest-inspiration/pin-1021613496755588258.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/936889528751512665/",
+  "pin image",
+  "Clothes-rail banner above filter column and grid",
+  "pinterest-inspiration/pin-936889528751512665.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/533676624619437494/",
+  "pin image",
+  "Garments hanging on one rail as navigation",
+  "pinterest-inspiration/pin-533676624619437494.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/949696640189549060/",
+  "pin image",
+  "Campaign photo with two products beside it",
+  "pinterest-inspiration/pin-949696640189549060.jpg"
+ ],
+ [
+  "Pinterest pin",
+  "https://www.pinterest.com/pin/4597542007229083968/",
+  "pin image",
+  "Oversized word behind the model, ribbon strip",
+  "pinterest-inspiration/pin-4597542007229083968.jpg"
+ ]
+]

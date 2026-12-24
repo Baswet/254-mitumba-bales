@@ -65,3 +65,15 @@ export function toast(msg) {
 
 /** "KSh 24,000", "KSh 35,000–38,000" when the post gives a range, or '' when no price is published. */
 export const priceText = (p) => (p.price != null ? ksh(p.price) : p.priceRange ? `${ksh(p.priceRange[0])}–${p.priceRange[1].toLocaleString('en-KE')}` : '');
+
+/** Calls go(1) on a left swipe and go(-1) on a right swipe. Vertical scrolling is left alone. */
+export function onSwipe(el, go) {
+  let x = null, y = 0;
+  el.addEventListener('touchstart', (e) => { x = e.touches.length === 1 ? e.touches[0].clientX : null; y = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x == null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    x = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}

@@ -10,6 +10,7 @@ export const I = {
   arrow: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   back: s('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
   play: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5z" fill="currentColor"/></svg>',
+  sort: s('<path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3"/>'),
   filter: s('<path d="M4 6h16M7 12h10M10 18h4"/>'),
   phone: s('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
   mail: s('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),

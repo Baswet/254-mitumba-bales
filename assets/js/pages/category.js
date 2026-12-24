@@ -29,6 +29,8 @@ function showCategory(cat) {
   mountCatalogue(qs('[data-catalogue]'), {
     products: PRODUCTS,
     lockCategory: cat.slug,
+    defaultSort: 'featured',
+    title: cat.name,
     emptyText: count ? 'No bales match these filters.' : `We have no ${cat.name.toLowerCase()} bales listed on the website yet.`,
   });
 }
@@ -41,5 +43,5 @@ function showUnknown() {
   renderHeroArt(qs('[data-cat-icon]'), ['bales-wall-colour']);
   renderCatStrip(qs('[data-cat-strip]'));
   setMeta('Category not found | 254 Mitumba Bales, Gikomba', 'This category does not exist. See every wholesale mitumba bale from 254 Mitumba Bales in Gikomba, Nairobi.');
-  mountCatalogue(qs('[data-catalogue]'), { products: PRODUCTS, defaultSort: 'newest' });
+  mountCatalogue(qs('[data-catalogue]'), { products: PRODUCTS, defaultSort: 'featured', title: 'All mitumba bales' });
 }

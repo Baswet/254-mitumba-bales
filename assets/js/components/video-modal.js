@@ -40,9 +40,17 @@ function draw() {
       <a class="vmodal__link" href="${postUrl(v)}" target="_blank" rel="noopener">Open on TikTok</a>
       ${many ? `<div class="vmodal__nav"><button type="button" data-vm="-1">${I.back} Previous</button><button type="button" data-vm="1">Next ${I.arrow}</button></div>` : ''}
     </div>
-    <button type="button" class="icon-btn vmodal__close" data-vm="0" aria-label="Close video">${I.close}</button>
+    <button type="button" class="icon-btn vmodal__close" data-vm="0" autofocus aria-label="Close video">${I.close}</button>
   </div>`;
 }
+
+// Emptying the window stops the video at once.
+function clear() {
+  if (dlg.open) return;
+  dlg.innerHTML = '';
+  document.body.classList.remove('no-scroll');
+}
+function shut() { dlg.close(); clear(); }
 
 function ensure() {
   if (dlg) return;
@@ -54,14 +62,14 @@ function ensure() {
     const b = e.target.closest('[data-vm]');
     if (b) {
       const d = Number(b.dataset.vm);
-      if (!d) return dlg.close();
+      if (!d) return shut();
       at = (at + d + list.length) % list.length;
       draw();
       dlg.querySelector(`[data-vm="${d}"]`).focus();
-    } else if (e.target === dlg) dlg.close();
+    } else if (e.target === dlg) shut();
   });
-  // Emptying the window stops the video.
-  dlg.addEventListener('close', () => { dlg.innerHTML = ''; document.body.classList.remove('no-scroll'); });
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); shut(); }); // Escape key
+  dlg.addEventListener('close', clear);
 }
 
 export function openVideo(id, from = VIDEOS) {

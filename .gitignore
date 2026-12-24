@@ -18,3 +18,9 @@ _site/
 
 # Full-size media originals (the site uses the WebP copies in assets/images)
 media-originals/
+
+# Third-party screenshots used for design research (sources are listed in design-research/README.md)
+design-research/**/*.jpg
+design-research/**/*.jpeg
+design-research/**/*.png
+design-research/**/*.webp
