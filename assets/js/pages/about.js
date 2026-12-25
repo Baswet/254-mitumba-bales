@@ -136,4 +136,4 @@ qs('[data-social]').innerHTML = [['tiktok', 'TikTok'], ['facebook', 'Facebook'],
   .map(([k, t]) => `<a href="${BUSINESS.social[k].url}" target="_blank" rel="noopener">${I[k]}${t}</a>`).join('');
 
 /* ---------- 7. closing ---------- */
-qs('[data-man]').innerHTML = `<a href="${productUrl({ id: 'hawaii-shirts-bale' })}" aria-label="See the Hawaii Shirts Bale">${cutout('man-standing', { alt: 'Man in a printed Hawaii shirt from one of our posts' })}</a>`;
+qs('[data-man]').innerHTML = `<a href="${productUrl({ id: 'hawaii-shirts-bale' })}" aria-label="See the Hawaii Shirts Bale">${cutout('man-dinner-jacket', { alt: 'Smiling man in a black dinner jacket and bow tie, from one of our posts' })}</a>`;

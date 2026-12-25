@@ -24,44 +24,43 @@
       <div class="ch__ways" data-ways></div>
       <div class="ch__man" data-man></div>
       <p class="ch__title ch__title--over" aria-hidden="true">Contact us</p>
-      <div class="ch__faq">
-        <h2>Before you<br>message us</h2>
-        <div data-faq></div>
-      </div>
     </div>
   </section>
 
-  <!-- 2. CONTACT OPTIONS: voice on one half, a typed message on the other -->
-  <section class="co" id="message" aria-labelledby="form-title">
-    <div class="co__say">
-      <p class="co__big">Ask<span>first.</span></p>
-      <a class="co__down" href="#find" aria-label="Skip to the store location" data-down></a>
-      <div class="co__call">
-        <h2>Prefer to<br>talk?</h2>
-        <p>Tell us what your customers buy. We will help you choose the bale that suits them.</p>
-        <a class="co__btn" href="tel:+254716362516">Call the store</a>
-      </div>
+  <!-- 2. BEFORE YOU MESSAGE US: the questions are the design. The open one turns ember and shows a photo -->
+  <section class="qa" aria-labelledby="qa-title">
+    <h2 id="qa-title">Before you message us</h2>
+    <div data-faq></div>
+  </section>
+
+  <!-- 3. PREFER TO TALK: the number to call, then an order docket printed in one ink -->
+  <section class="co" id="message" aria-labelledby="talk-title">
+    <div class="co__in">
+      <h2 class="co__ask" id="talk-title">Prefer to talk?</h2>
+      <p class="co__help">Tell us what your customers buy. We will help you choose the bale that suits them.</p>
+      <a class="co__num" href="tel:+254716362516" aria-label="Call the store on 0716 362 516">0716 362 516</a>
+      <a class="co__call" href="tel:+254716362516">Call the store</a>
       <div class="co__shoe" data-shoe></div>
-    </div>
-    <div class="co__form">
-      <h2 id="form-title">Message us</h2>
-      <p>Fill this in and WhatsApp opens with your message typed, ready for you to send.</p>
-      <form novalidate data-contact-form>
-        <div class="cf"><label for="m-name">Name</label><input id="m-name" name="name" autocomplete="name" required><p class="field__err" id="e-m-name"></p></div>
-        <div class="cf"><label for="m-phone">Phone</label><input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required><p class="field__err" id="e-m-phone"></p></div>
-        <div class="cf"><label for="m-topic">Subject</label><select id="m-topic" name="topic"><option>Stock and prices</option><option>Placing an order</option><option>Delivery</option><option>Visiting the store</option><option>Something else</option></select></div>
-        <div class="cf"><label for="m-bale">Bale or code (optional)</label><input id="m-bale" name="bale" placeholder="e.g. 254-KJ-01" maxlength="80"></div>
-        <div class="cf cf--full"><label for="m-msg">Message</label><textarea id="m-msg" name="message" required maxlength="800"></textarea><p class="field__err" id="e-m-message"></p></div>
-        <div class="cf--full co__send">
-          <button class="co__wa" type="submit" value="wa"><span data-wa-icon></span>Open in WhatsApp</button>
-          <button class="co__mail" type="submit" value="mail">Send by email instead</button>
-        </div>
-        <div class="cf--full" data-form-status></div>
-      </form>
+      <div class="dk">
+        <h2 class="dk__title" id="form-title">Message us</h2>
+        <div class="dk__top"><p><b>To</b>254 Mitumba Bales<br>Platinum 7 Building, Room T4, Gikomba</p><p>Fill this in and WhatsApp opens with your message typed, ready for you to send.</p></div>
+        <form novalidate data-contact-form aria-labelledby="form-title">
+          <div class="cf"><label for="m-name">Name</label><input id="m-name" name="name" autocomplete="name" required><p class="field__err" id="e-m-name"></p></div>
+          <div class="cf"><label for="m-phone">Phone</label><input id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XX XXX XXX" required><p class="field__err" id="e-m-phone"></p></div>
+          <fieldset class="cf cf--full dk__ticks"><legend>Subject</legend><div data-topics></div></fieldset>
+          <div class="cf cf--full"><label for="m-bale">Bale or code (optional)</label><input id="m-bale" name="bale" placeholder="e.g. 254-KJ-01" maxlength="80"></div>
+          <div class="cf cf--full"><label for="m-msg">Message</label><textarea id="m-msg" name="message" rows="4" required maxlength="800"></textarea><p class="field__err" id="e-m-message"></p></div>
+          <div class="cf--full dk__send">
+            <button class="dk__wa" type="submit" value="wa"><span data-wa-icon></span>Open in WhatsApp</button>
+            <button class="dk__mail" type="submit" value="mail">Send by email instead</button>
+          </div>
+          <div class="cf--full" data-form-status></div>
+        </form>
+      </div>
     </div>
   </section>
 
-  <!-- 3. FIND OUR STORE: address, store photograph and map in one row -->
+  <!-- 4. FIND OUR STORE: address, store photograph and map in one row -->
   <section class="cs" id="find" aria-labelledby="map-title">
     <h2 id="map-title">Find our store</h2>
     <div class="cs__row">
@@ -81,7 +80,7 @@
     </div>
   </section>
 
-  <!-- 4. VISIT US: a bale made of our own photographs. A strap drops as it comes into view; each layer opens up -->
+  <!-- 5. VISIT US: a bale made of our own photographs. A strap drops as it comes into view; each layer opens up -->
   <section class="dv" aria-labelledby="visit-title">
     <div class="dv__in">
       <div class="dv__copy">
@@ -93,7 +92,7 @@
     </div>
   </section>
 
-  <!-- 5. SOCIAL: the player overlaps the section above, the film strip runs into the footer below -->
+  <!-- 6. SOCIAL: the player overlaps the section above, the film strip runs into the footer below -->
   <section class="fb" aria-labelledby="social-title">
     <div class="fb__in">
       <h2 id="social-title">Follow<br>the bales</h2>

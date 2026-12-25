@@ -21,17 +21,24 @@ qs('[data-ways]').innerHTML = [
   .map(([k, v, s, href, ext]) => `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${k}</b><strong>${v}</strong><small>${s}</small></a>`)
   .join('');
 qs('[data-man]').innerHTML = cutout('man-standing', { alt: 'Man in a printed Hawaii shirt' }).replace('loading="lazy"', 'fetchpriority="high"');
-qs('[data-faq]').innerHTML = [
-  ['How do I order a bale?', 'Add bales to your basket or send us the bale code. We confirm the price and stock on WhatsApp before you pay.'],
-  ['Can I start with one bale?', 'Yes. Start with one bale and build from there. Tell us what you plan to sell.'],
-  ['Do you deliver?', BUSINESS.deliveryNote],
-  ['Can I see a bale before I buy?', 'Yes. Watch the bale video or visit our store in Gikomba.'],
-]
-  .map(([q, a], n) => `<details name="faq"${n ? '' : ' open'}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`)
-  .join('');
 
-/* ---------- 2. message ---------- */
-qs('[data-down]').innerHTML = I.chevron;
+/* ---------- 2. questions: each answer has one photo and one next step ---------- */
+qs('[data-faq]').innerHTML = [
+  ['How do I order a bale?', 'Add bales to your basket or send us the bale code. We confirm the price and stock on WhatsApp before you pay.', 'jeans-stack-tags', 'Browse all bales', 'shop.html'],
+  ['Can I start with one bale?', 'Yes. Start with one bale and build from there. Tell us what you plan to sell.', 'bale-fleece-pajamas', 'Tell us what you sell', '#message', 'Placing an order'],
+  ['Do you deliver?', BUSINESS.deliveryNote, 'truck-bales-street', 'Ask about delivery', '#message', 'Delivery'],
+  ['Can I see a bale before I buy?', 'Yes. Watch the bale video or visit our store in Gikomba.', 'dresses-opened-bale', 'Watch bale videos', 'inside-254.html'],
+]
+  .map(([q, a, photo, go, href, topic], n) => `<details name="faq"${n ? '' : ' open'}><summary><span><i aria-hidden="true"></i>${q}</span></summary><div class="qa__a"><p>${a}</p><a href="${href}"${topic ? ` data-topic="${topic}"` : ''}>${go}</a><div class="qa__pic">${pic(photo, { sizes: '(max-width: 760px) 40vw, 310px' })}</div></div></details>`)
+  .join('');
+// fetch the photos in closed answers as the questions come near, so none opens blank
+new IntersectionObserver((en, io) => { if (en.some((x) => x.isIntersecting)) { qsa('.qa img').forEach((i) => (i.loading = 'eager')); io.disconnect(); } }, { rootMargin: '400px' }).observe(qs('.qa'));
+
+/* ---------- 3. message ---------- */
+qs('[data-topics]').innerHTML = ['Stock and prices', 'Placing an order', 'Delivery', 'Visiting the store', 'Something else']
+  .map((t, i) => `<label><input type="radio" name="topic" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('');
+// a question about delivery arrives with Delivery already ticked
+qsa('[data-topic]').forEach((a) => a.addEventListener('click', () => { qs(`[name="topic"][value="${a.dataset.topic}"]`).checked = true; }));
 qs('[data-shoe]').innerHTML = cutout('sneakers-blue-hand', { alt: 'Blue high-top sneakers' });
 qs('[data-wa-icon]').innerHTML = I.whatsapp;
 const validPhone = (v) => /^(?:\+?254|0)(?:7|1)\d{8}$/.test(v.replace(/[\s-]/g, ''));
@@ -63,7 +70,7 @@ form.addEventListener('submit', (e) => {
   status.innerHTML = `<p class="notice notice--ok" role="status">${I.check}<span>Your message is typed in ${via === 'mail' ? 'your email app' : 'WhatsApp'}. <b>Press send there to reach us.</b> If nothing opened, <a href="${esc(url)}" ${via === 'mail' ? '' : 'target="_blank" rel="noopener"'}>tap here</a>.</span></p>`;
 });
 
-/* ---------- 3. store ---------- */
+/* ---------- 4. store ---------- */
 qs('[data-map-link]').href = L.directionsUrl;
 qs('[data-map]').innerHTML = `<iframe src="${L.mapEmbed}" title="Map showing 254 Mitumba Bales in Gikomba, Nairobi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
 qs('[data-store-photo]').innerHTML = pic('bennar-among-bales', { sizes: '(max-width: 760px) 100vw, 30vw' });
@@ -73,7 +80,7 @@ qs('[data-copy]').addEventListener('click', async (e) => {
   catch { toast(text); }
 });
 
-/* ---------- 4. visit: the bale ---------- */
+/* ---------- 5. visit: the bale ---------- */
 const LAYERS = [
   ['jeans-sorting-table', 'Going through the denim', '50% 42%'],
   ['truck-bales-street', 'A full load arrives', '50% 45%'],
@@ -99,7 +106,7 @@ bale.addEventListener('click', (e) => {
 new IntersectionObserver((en, io) => { if (en.some((x) => x.isIntersecting)) { bale.classList.add('is-cut'); io.disconnect(); } }, { threshold: 0.45 }).observe(bale);
 qs('[data-store-photo]').addEventListener('click', () => view(LAYERS.length));
 
-/* ---------- 5. social: one player. A picture in the strip changes what it plays ---------- */
+/* ---------- 6. social: one player. A picture in the strip changes what it plays ---------- */
 const used = new Set();
 const clips = VIDEOS.filter((v) => !MEDIA[v.cover].stock && !used.has(v.cover) && used.add(v.cover)).sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10);
 const screen = qs('[data-screen]'), film = qs('[data-strip]');
