@@ -1,28 +1,35 @@
-/* Contact page. Sections 1, 4, 5 and 6 follow measured references (research/contact-page/reference-register.md);
+/* Contact page. Section 1 is described in research/wholesale-desk/README.md. Sections 4, 5 and 6 follow measured references (research/contact-page/reference-register.md);
    sections 2 and 3 were redesigned from research/contact-redesign/README.md.
    --u is one pixel of the 1440 px wide reference frame (390 px on phones). */
 .ct { --u: calc(min(100vw, 1720px) / 1440); --wide: 'Archivo', 'Helvetica Neue', Arial, sans-serif; overflow-x: clip; }
 .ct a { text-decoration: none; }
 .ct section { position: relative; }
 
-/* ---------- 1. hero ---------- */
-.ch { background: var(--paper); }
-.ch__in { position: relative; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); min-height: 640px; margin-inline: auto; overflow: hidden; }
-.ch__in > * { position: absolute; }
-.ch .crumbs { left: calc(48 * var(--u)); top: calc(40 * var(--u)); margin: 0; }
-.ch__title { inset: 0; z-index: 1; padding: calc(236 * var(--u)) 0 0 calc(38 * var(--u)); font: 520 calc(203 * var(--u))/1 var(--wide); letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-.ch__man { z-index: 2; left: calc(874 * var(--u)); top: calc(16 * var(--u)); width: calc(432 * var(--u)); }
-.ch__man img { display: block; width: 100%; height: auto; }
-/* the same words again, cut to the shape of the man, in the brand colour */
-.ch__title--over { z-index: 3; color: var(--ember); -webkit-mask: url(../images/cutouts/man-standing.webp) calc(874 * var(--u)) calc(16 * var(--u)) / calc(432 * var(--u)) auto no-repeat; mask: url(../images/cutouts/man-standing.webp) calc(874 * var(--u)) calc(16 * var(--u)) / calc(432 * var(--u)) auto no-repeat; }
-.ch__intro { left: calc(48 * var(--u)); top: calc(476 * var(--u)); width: calc(340 * var(--u)); font-size: max(15px, calc(18 * var(--u))); line-height: 1.5; }
-.ch__ways { z-index: 4; left: calc(470 * var(--u)); top: calc(472 * var(--u)); display: grid; gap: calc(28 * var(--u)); }
-.ch__ways a { display: grid; justify-items: start; }
-.ch__ways b { font: 650 max(16px, calc(22 * var(--u)))/1.2 var(--wide); }
-.ch__ways strong { margin-top: 5px; padding-bottom: 1px; font-size: max(15px, calc(19 * var(--u))); font-weight: 600; border-bottom: 1.5px solid var(--sand); transition: border-color .15s; }
-.ch__ways a:first-child strong { font: 750 max(24px, calc(40 * var(--u)))/1.15 var(--wide); letter-spacing: -.03em; border-bottom: 3px solid var(--ember); }
-.ch__ways a:hover strong { border-color: var(--ember); }
-.ch__ways small { margin-top: 5px; font-size: 14px; color: var(--muted); }
+/* ---------- 1. wholesale desk: a printed bale label under two black straps, on our own bales.
+   --blue is the colour of the paper labels in the photograph (research/wholesale-desk/README.md) ---------- */
+.wd { --blue: #8ccbea; --w: min(100vw, 1720px); min-height: calc(850 * var(--u)); overflow: hidden; display: grid; align-items: center; background: var(--ink); color: var(--ink); }
+/* two photographs of the same store: the seam between them lies under the upright strap */
+.wd img { position: absolute; top: 0; height: 100%; object-fit: cover; }
+.wd__photo { right: 0; width: calc(100% - 798 * var(--u)); object-position: 50% 40%; }
+.wd__under { left: 0; width: calc(798 * var(--u)); object-position: 50% 30%; }
+.wd__band { position: absolute; z-index: 2; top: -5%; bottom: -5%; left: calc(778 * var(--u)); width: calc(40 * var(--u)); rotate: -2deg; background: #14110f; box-shadow: 0 0 14px rgb(0 0 0 / .45); }
+.wd__label { position: relative; z-index: 1; width: calc(850 * var(--u)); margin-left: calc(-20 * var(--u)); padding: calc(34 * var(--u)) calc(90 * var(--u)) calc(34 * var(--u)) calc(68 * var(--u)); rotate: -2deg; background: var(--blue); box-shadow: 0 10px 30px rgb(0 0 0 / .4); }
+.wd__top { display: flex; justify-content: space-between; gap: 20px; font-size: max(14px, calc(18 * var(--u))); font-weight: 600; }
+.wd__top p { font-size: max(15px, calc(22 * var(--u))); font-weight: 750; letter-spacing: -.01em; line-height: 1.15; }
+.wd h1 { margin: calc(26 * var(--u)) 0 0 calc(-5 * var(--u)); font: 850 calc(158 * var(--u))/.85 var(--wide); font-stretch: 62%; letter-spacing: -.035em; text-transform: uppercase; }
+.wd h1 span { display: block; white-space: nowrap; }
+.wd__ask { position: absolute; left: calc(372 * var(--u)); width: calc(370 * var(--u)); translate: 0 calc(-100% - 12 * var(--u)); font-size: max(15px, calc(22 * var(--u))); font-weight: 600; line-height: 1.32; }
+.wd__strap { position: relative; z-index: 3; display: flex; align-items: center; gap: calc(26 * var(--u)); height: calc(150 * var(--u)); margin: calc(28 * var(--u)) calc(-60 * var(--u)) 0 calc(-68 * var(--u)); padding-left: calc(68 * var(--u)); background: #14110f; color: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / .4); transition: background .18s; }
+.wd__strap::after { content: ''; position: absolute; left: 99.5%; top: calc(50% - 20 * var(--u)); width: 100vw; height: calc(40 * var(--u)); background: #14110f; box-shadow: 0 5px 14px rgb(0 0 0 / .45); clip-path: inset(0 0 -30px 0); }
+.wd__strap i { display: grid; place-items: center; align-self: stretch; width: calc(130 * var(--u)); background: var(--wa); }
+.wd__strap svg { width: 62%; height: auto; }
+.wd__strap b { display: block; font-size: max(15px, calc(21 * var(--u))); font-weight: 600; line-height: 1.2; }
+.wd__strap strong { display: block; font: 800 calc(94 * var(--u))/1 var(--wide); font-stretch: 66%; letter-spacing: -.025em; white-space: nowrap; }
+.wd__strap:hover { background: var(--wa); }
+.wd__strap:focus-visible { outline: 4px solid var(--amber); outline-offset: -8px; }
+.wd__else { display: flex; justify-content: space-between; gap: 24px; margin-top: calc(22 * var(--u)); }
+.wd__else a { display: flex; align-items: center; min-height: 44px; font-size: max(16px, calc(25 * var(--u))); font-weight: 650; letter-spacing: -.015em; text-decoration: underline 2px; text-underline-offset: 6px; white-space: nowrap; }
+.wd__else a:hover { text-decoration-thickness: 4px; }
 
 /* ---------- 2. before you message us: a list of questions set as large as the page allows ---------- */
 .qa { padding-top: calc(64 * var(--u)); background: var(--ink); color: var(--ivory); }
@@ -180,10 +187,8 @@
 .ct ~ .site-footer { border-top: 0; }
 
 @media (max-width: 1000px) and (min-width: 761px) {
-  .ch__in { --m: max(calc(480 * var(--u)), 290px); min-height: 0; height: 600px; }
-  .ch__title { padding-top: calc(262 * var(--u)); }
-  .ch__man { width: var(--m); }
-  .ch__title--over { -webkit-mask-size: var(--m) auto; mask-size: var(--m) auto; }
+  .wd { min-height: 580px; }
+  .wd__else { display: grid; gap: 0; margin-top: 10px; }
   .cs__row { grid-template-columns: 1fr 1fr; }
   .cs__map { grid-column: 1 / -1; height: 380px; }
   .cs__photo { min-height: 440px; }
@@ -197,16 +202,21 @@
 /* ---------- phones: the same compositions on a 390 px frame ---------- */
 @media (max-width: 760px) {
   .ct { --u: calc(100vw / 390); }
-  .ch__in { width: auto; height: auto; min-height: 0; padding-top: calc(660 * var(--u)); }
-  .ch .crumbs { left: 16px; top: 16px; }
-  .ch__title { bottom: auto; height: calc(660 * var(--u)); padding: calc(128 * var(--u)) 0 0 calc(12 * var(--u)); font-size: calc(54 * var(--u)); }
-  .ch__man { left: calc(206 * var(--u)); top: calc(22 * var(--u)); width: calc(226 * var(--u)); }
-  .ch__title--over { -webkit-mask-position: calc(206 * var(--u)) calc(22 * var(--u)); mask-position: calc(206 * var(--u)) calc(22 * var(--u)); -webkit-mask-size: calc(226 * var(--u)) auto; mask-size: calc(226 * var(--u)) auto; }
-  .ch__intro { left: 16px; top: calc(192 * var(--u)); font-size: 15px; width: calc(190 * var(--u)); }
-  .ch__ways { left: 16px; top: calc(328 * var(--u)); gap: 20px; width: calc(232 * var(--u)); }
-  .ch__ways a:first-child strong { font-size: calc(27 * var(--u)); white-space: nowrap; }
-  .ch__ways strong { font-size: 15px; background: linear-gradient(var(--paper), var(--paper)); }
-
+  .wd { min-height: 0; padding: calc(112 * var(--u)) 0 calc(56 * var(--u)); }
+  .wd__photo { width: 100%; object-position: 60% 0; }
+  .wd__under { display: none; }
+  .wd__band { left: calc(346 * var(--u)); width: calc(18 * var(--u)); rotate: -1deg; }
+  .wd__label { width: calc(374 * var(--u)); margin-left: calc(-6 * var(--u)); padding: 14px calc(34 * var(--u)) 10px calc(22 * var(--u)); rotate: -1deg; }
+  .wd__top { gap: 10px; }
+  .wd__top, .wd__top p { font-size: clamp(13.5px, calc(15 * var(--u)), 17px); white-space: nowrap; }
+  .wd__strap b { font-size: calc(18 * var(--u)); }
+  .wd h1 { margin-top: 14px; font-size: calc(73 * var(--u)); }
+  .wd__ask { left: calc(160 * var(--u)); width: calc(182 * var(--u)); translate: 0 calc(-100% - 1px); font-size: clamp(14px, calc(15.4 * var(--u)), 17px); line-height: 1.25; }
+  .wd__strap { gap: 14px; height: calc(92 * var(--u)); margin: 22px calc(-20 * var(--u)) 0 calc(-22 * var(--u)); padding-left: calc(6 * var(--u)); }
+  .wd__strap i { width: calc(72 * var(--u)); }
+  .wd__strap strong { font-size: calc(43 * var(--u)); }
+  .wd__else { display: grid; gap: 0; margin-top: 8px; }
+  .wd__else a { min-height: 48px; font-size: 18px; }
 
   .qa { padding-top: 40px; }
   .qa h2, .qa summary span, .qa__a { width: auto; padding-inline: 16px; }
@@ -260,3 +270,8 @@
   .fb__strip button { width: 150px; height: 190px; } .fb__strip button:nth-child(3n + 2) { width: 210px; height: 158px; } .fb__strip button:nth-child(3n) { width: 134px; height: 216px; }
 }
 @media (prefers-reduced-motion: reduce) { .ct * { transition: none !important; animation: none !important; } }
+
+@media (max-width: 350px) {
+  .wd__top { display: grid; gap: 2px; }
+  .wd__ask { position: static; translate: none; width: auto; margin-top: 12px; font-size: 15px; }
+}

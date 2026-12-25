@@ -11,19 +11,28 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/market.css">
   <link rel="stylesheet" href="assets/css/contact.css">
+  <link rel="preload" as="image" href="assets/images/warehouse/bales-boys-tshirts-stack-1440.webp" imagesrcset="assets/images/warehouse/bales-boys-tshirts-stack-800.webp 800w, assets/images/warehouse/bales-boys-tshirts-stack-1440.webp 1440w" imagesizes="(max-width: 760px) 100vw, 47vw">
   <script defer src="assets/js/dist/contact.js"></script>
 </head>
 <body>
 <main id="main" class="ct">
-  <!-- 1. HERO: the title runs across the man and turns light where it crosses him -->
-  <section class="ch" aria-labelledby="ct-title">
-    <div class="ch__in">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
-      <h1 class="ch__title" id="ct-title">Contact us</h1>
-      <p class="ch__intro">Found a bale, planning your first order or on your way to Gikomba? Talk to the team that opens the bales.</p>
-      <div class="ch__ways" data-ways></div>
-      <div class="ch__man" data-man></div>
-      <p class="ch__title ch__title--over" aria-hidden="true">Contact us</p>
+  <!-- 1. GIKOMBA WHOLESALE DESK: a bale label lying on the bales. The strap that holds it down is the WhatsApp link -->
+  <section class="wd" aria-labelledby="ct-title">
+    <img class="wd__photo" src="assets/images/warehouse/bales-boys-tshirts-stack-1440.webp" srcset="assets/images/warehouse/bales-boys-tshirts-stack-800.webp 800w, assets/images/warehouse/bales-boys-tshirts-stack-1440.webp 1440w" sizes="(max-width: 760px) 100vw, 47vw" width="1440" height="1919" alt="Stacked bales of boys’ T-shirts, strapped and labelled" fetchpriority="high">
+    <img class="wd__under" src="assets/images/warehouse/bales-wall-colour-800.webp" width="800" height="1066" alt="">
+    <span class="wd__band" aria-hidden="true"></span>
+    <div class="wd__label">
+      <div class="wd__top">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+        <p>Gikomba wholesale desk</p>
+      </div>
+      <h1 id="ct-title"><span>Your next </span><span>bale starts </span><span>here</span></h1>
+      <p class="wd__ask">Ask about available bales, prices, stock photographs and orders.</p>
+      <a class="wd__strap" href="https://wa.me/254716362516?text=Hello%20254%20Mitumba%20Bales%2C%20I%20would%20like%20to%20ask%20about%20your%20bales." target="_blank" rel="noopener"><i data-wd-icon aria-hidden="true"></i><span><b>Message us on WhatsApp</b><strong>+254 716 362 516</strong></span></a>
+      <div class="wd__else">
+        <a href="tel:+254716362516">Call the same number</a>
+        <a href="mailto:254mitumbabales@gmail.com">254mitumbabales@gmail.com</a>
+      </div>
     </div>
   </section>
 

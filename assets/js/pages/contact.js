@@ -12,15 +12,8 @@ import { qs, qsa, esc, compact, announce, toast } from '../lib/util.js';
 mountLayout('contact');
 const L = BUSINESS.location;
 
-/* ---------- 1. hero ---------- */
-qs('[data-ways]').innerHTML = [
-  ['WhatsApp', BUSINESS.phoneLocal, 'Prices, photos and orders', generalLink(`Hello ${BUSINESS.name}, I would like to ask about your bales.`), true],
-  ['Call or text', BUSINESS.phoneDisplay, 'The same number', `tel:${BUSINESS.phoneTel}`],
-  ['Email', BUSINESS.email, 'For longer enquiries', `mailto:${BUSINESS.email}`],
-]
-  .map(([k, v, s, href, ext]) => `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${k}</b><strong>${v}</strong><small>${s}</small></a>`)
-  .join('');
-qs('[data-man]').innerHTML = cutout('man-standing', { alt: 'Man in a printed Hawaii shirt' }).replace('loading="lazy"', 'fetchpriority="high"');
+/* ---------- 1. wholesale desk: the links are in the page itself, so they work before any script ---------- */
+qs('[data-wd-icon]').innerHTML = I.whatsapp;
 
 /* ---------- 2. questions: each answer has one photo and one next step ---------- */
 qs('[data-faq]').innerHTML = [
