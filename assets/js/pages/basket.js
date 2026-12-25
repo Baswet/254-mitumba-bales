@@ -35,7 +35,7 @@ function render() {
         return `<article class="bline">
           <a class="bline__img" href="${productUrl(p)}" tabindex="-1" aria-hidden="true">${productMedia(p, { variant: 'thumb' })}</a>
           <div class="bline__info">
-            <p class="pcard__meta"><span>${esc(cat.name)} · ${esc(p.code)}</span></p>
+            <p class="pcard__meta"><span>${esc(cat.name)}</span></p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
             <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Ask us for the contents'}</p>
             <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale` : 'Price on request'}</p>

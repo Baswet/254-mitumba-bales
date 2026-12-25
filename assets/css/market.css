@@ -221,6 +221,9 @@
 .specs dl div { padding: 11px 0; border-top: 1px solid var(--line); }
 .specs dt { font-size: 14px; color: var(--muted); }
 .specs dd { font-weight: 650; }
+/* five details fill one row on wide screens; an odd last one spans the row on phones */
+@media (min-width: 901px) { .specs dl:has(div:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .specs dl div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 1241px) {
   .mk .px { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr) 268px; gap: var(--gap-panel); align-items: stretch; }
   .mk .px__main { height: 520px; min-height: 0; }

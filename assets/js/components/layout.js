@@ -41,7 +41,7 @@ function header(active) {
     ${logo()}
     <form class="search" role="search" action="shop.html" method="get">
       <label class="sr-only" for="site-search">Search bales</label>
-      <input id="site-search" name="q" type="search" placeholder="Search bales, e.g. sneakers, jeans, 254-KJ-01" autocomplete="off">
+      <input id="site-search" name="q" type="search" placeholder="Search bales, e.g. sneakers, jeans, jackets" autocomplete="off">
       <button type="submit">${I.search}<span>Search</span></button>
     </form>
     <a class="head-act hide-mobile" href="${generalLink()}" target="_blank" rel="noopener" aria-label="WhatsApp 254 Mitumba Bales on ${BUSINESS.phoneLocal}">${I.whatsapp}<span><small>WhatsApp us</small>${BUSINESS.phoneLocal}</span></a>
@@ -51,7 +51,7 @@ function header(active) {
   </div>
   <form class="search search--mobile wrap only-mobile" role="search" action="shop.html" method="get">
     <label class="sr-only" for="site-search-m">Search bales</label>
-    <input id="site-search-m" name="q" type="search" placeholder="Search bales or codes" autocomplete="off">
+    <input id="site-search-m" name="q" type="search" placeholder="Search bales" autocomplete="off">
     <button type="submit" aria-label="Search">${I.search}</button>
   </form>
 </header>
@@ -153,7 +153,7 @@ function renderMiniBasket() {
       (l) => `<li class="mini-line">
       <a class="mini-line__img" href="${productUrl(l.product)}">${productMedia(l.product, { variant: 'thumb' })}</a>
       <div class="mini-line__info"><a href="${productUrl(l.product)}"><strong>${esc(l.product.name)}</strong></a>
-        <small>${esc(l.product.code)} · ${priceText(l.product) || 'Price on request'}</small>
+        <small>${priceText(l.product) || 'Price on request'}</small>
         <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(l.product.name)}">
           <button type="button" data-qty="${l.id}" data-d="-1" aria-label="One fewer">${I.minus}</button><output>${l.qty}</output><button type="button" data-qty="${l.id}" data-d="1" aria-label="One more">${I.plus}</button>
         </div>

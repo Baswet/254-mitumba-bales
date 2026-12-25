@@ -17,7 +17,7 @@ qs('[data-wd-icon]').innerHTML = I.whatsapp;
 
 /* ---------- 2. questions: each answer has one photo and one next step ---------- */
 qs('[data-faq]').innerHTML = [
-  ['How do I order a bale?', 'Add bales to your basket or send us the bale code. We confirm the price and stock on WhatsApp before you pay.', 'jeans-stack-tags', 'Browse all bales', 'shop.html'],
+  ['How do I order a bale?', 'Add bales to your basket or tell us which bale you want. We confirm the price and stock on WhatsApp before you pay.', 'jeans-stack-tags', 'Browse all bales', 'shop.html'],
   ['Can I start with one bale?', 'Yes. Start with one bale and build from there. Tell us what you plan to sell.', 'bale-fleece-pajamas', 'Tell us what you sell', '#message', 'Placing an order'],
   ['Do you deliver?', BUSINESS.deliveryNote, 'truck-bales-street', 'Ask about delivery', '#message', 'Delivery'],
   ['Can I see a bale before I buy?', 'Yes. Watch the bale video or visit our store in Gikomba.', 'dresses-opened-bale', 'Watch bale videos', 'inside-254.html'],

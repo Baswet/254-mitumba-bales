@@ -17,7 +17,7 @@
 //               media.js) are labelled as representative, photos of our bales as store photos.
 // - video:      the TikTok post the record was taken from. It is embedded with TikTok's own player.
 // - views:      TikTok view count read on 23 Dec 2026. Used for "Most watched", never as sales.
-// - code:       website reference code, assigned for ordering. Replace with the business's own codes.
+// - code:       internal reference only. Never shown to customers, sent in messages or searched.
 
 export const CATALOGUE_AS_OF = '2026-12-23';
 

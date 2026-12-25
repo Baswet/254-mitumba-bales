@@ -41,14 +41,14 @@ const words = (q) => norm(q).split(/\s+/).filter((w) => w && !SKIP.has(w));
 const forms = (w) => { const g = SAME.find((x) => x.includes(w)); return g || [w, w.replace(/(es|s)$/, (m) => (m === 'es' && /(ss|sh|ch|x)es$/.test(w) ? '' : m === 'es' ? 'e' : ''))]; };
 // Short words must start a word, so "men" does not find "women".
 const has1 = (hay, w) => w && new RegExp(`(^|[\\s-])${w.replace(/[-]/g, '\\-')}`).test(hay);
-const head = (p) => norm(`${p.name} ${p.code} ${categoryBySlug(p.category)?.name}`);
+const head = (p) => norm(`${p.name} ${categoryBySlug(p.category)?.name}`);
 const body = (p) => norm([p.grade, p.description, p.sizes, p.origin, ...(p.highlights || [])].join(' '));
 
 export function matchesQuery(p, q) {
   const h = `${head(p)} ${body(p)}`;
   return words(q).every((w) => forms(w).some((f) => has1(h, f)));
 }
-// Name first, then category and code, then the description. An exact word beats a similar one.
+// Name first, then category, then the description. An exact word beats a similar one.
 const score = (p, q) => words(q).reduce((n, w) => n + (has1(norm(p.name), w.replace(/s$/, '')) ? 6 : forms(w).some((f) => has1(norm(p.name), f)) ? 4 : forms(w).some((f) => has1(head(p), f)) ? 2 : 1), 0);
 
 /**
@@ -93,7 +93,7 @@ export function mountCatalogue(root, o) {
     <form class="filters" id="filters" aria-label="Filter bales">
       <div class="filters__search">
         <label for="f-q" class="flabel">Search these bales</label>
-        <div class="finput">${I.search}<input id="f-q" name="q" type="search" placeholder="Name or code" value="${esc(params.get('q') || '')}"></div>
+        <div class="finput">${I.search}<input id="f-q" name="q" type="search" placeholder="Bale name" value="${esc(params.get('q') || '')}"></div>
       </div>
       ${!o.lockCategory && cats.length > 1 ? group('Category', cats.map((c) => check('category', c.slug, c.name, base.filter((p) => p.category === c.slug).length)).join('')) : ''}
       ${!o.lockCategory && whom.length > 1 ? group('For', whom.map(([k, l]) => check('for', k, l, 0)).join('')) : ''}

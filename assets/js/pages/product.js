@@ -32,7 +32,7 @@ function render(p) {
 
   setMeta(
     `${p.name}${p.price ? ` – ${ksh(p.price)}` : ''} | ${cat.name} Mitumba Bale | 254 Mitumba Bales`,
-    `${p.description} Code ${p.code}. Order from 254 Mitumba Bales, Gikomba, Nairobi.`
+    `${p.description} Order from 254 Mitumba Bales, Gikomba, Nairobi.`
   );
 
   const photos = p.images;
@@ -63,7 +63,7 @@ function render(p) {
     </section>
 
     <section class="px__buy" aria-label="Buy this bale">
-      <p class="px__tags">${isNew(p) ? '<span class="px__new">New</span>' : ''}<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a><span>Code ${esc(p.code)}</span></p>
+      <p class="px__tags">${isNew(p) ? '<span class="px__new">New</span>' : ''}<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a></p>
       <h1 class="px__title">${esc(p.name)}</h1>
       <div class="px__price">
         ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
@@ -109,7 +109,7 @@ function render(p) {
   <section class="specs" aria-labelledby="sp-title">
     <h2 id="sp-title">Bale details</h2>
     <dl>
-      ${[['Code', esc(p.code)], ['Category', esc(cat.name)], ['Grade', p.grade ? esc(p.grade) : 'Ask us'], ['Quantity', pcs ? esc(pcs) : 'Ask us'], p.sizes && ['Sizes / ages', esc(p.sizes)], p.origin && ['Origin', esc(p.origin)], p.weightKg && ['Weight', `${p.weightKg} kg`], ['Price', priceText(p) ? `${priceText(p)} per bale` : 'On request'], ['Posted', formatDate(p.postedAt)]].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+      ${[['Category', esc(cat.name)], ['Grade', p.grade ? esc(p.grade) : 'Ask us'], ['Quantity', pcs ? esc(pcs) : 'Ask us'], p.sizes && ['Sizes / ages', esc(p.sizes)], p.origin && ['Origin', esc(p.origin)], p.weightKg && ['Weight', `${p.weightKg} kg`], ['Price', priceText(p) ? `${priceText(p)} per bale` : 'On request'], ['Posted', formatDate(p.postedAt)]].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
     </dl>
   </section>
 
@@ -131,7 +131,7 @@ function render(p) {
   <section class="osteps" aria-labelledby="dl-title">
     <h2 id="dl-title">Ready to order?</h2>
     <ol>
-      <li><b>Send your order</b><span>WhatsApp opens with the bale name, code ${esc(p.code)}${p.price ? `, price` : ''} and quantity already typed.</span></li>
+      <li><b>Send your order</b><span>WhatsApp opens with the bale name${p.price ? `, price` : ''} and quantity already typed.</span></li>
       <li><b>Confirm the details</b><span>We confirm availability and the price with you.</span></li>
       <li><b>Collect or arrange delivery</b><span>Pick up in Gikomba or have it delivered. Prefer to talk? Call <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a>.</span></li>
     </ol>
@@ -235,7 +235,6 @@ function render(p) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    sku: p.code,
     category: `${cat.name} mitumba bales`,
     description: p.description,
     brand: { '@type': 'Brand', name: BUSINESS.name },

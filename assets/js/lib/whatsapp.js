@@ -17,7 +17,6 @@ const pageUrl = (p) => {
 const productLines = (p, qty) =>
   [
     `• ${p.name}`,
-    `  Code: ${p.code}`,
     `  Price: ${priceText(p) ? priceText(p) + ' per bale' : 'please quote'}`,
     piecesLabel(p) ? `  Contents: ${piecesLabel(p)}` : null,
     `  Quantity: ${qty} bale${qty > 1 ? 's' : ''}`,

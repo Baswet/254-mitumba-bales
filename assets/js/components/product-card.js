@@ -21,7 +21,7 @@ export function productCard(p, o = {}) {
   </div>
   <div class="pcard__body">
     <h3 class="pcard__title"><a href="${url}">${esc(p.name)}</a></h3>
-    <p class="pcard__meta"><span>${esc(p.code)}</span> <span>${esc(cat.name)}</span></p>
+    <p class="pcard__meta"><span>${esc(cat.name)}</span></p>
     <p class="pcard__price">${p.price != null ? `<strong class="price">${ksh(p.price)}</strong>${p.previousPrice ? ` <s class="price-was">${ksh(p.previousPrice)}</s>` : ''}` : p.priceRange ? `<strong class="price price--range">${priceText(p)}</strong>` : '<strong class="price price--ask">Price on request</strong>'}</p>
     ${av.label ? `<p class="avail avail--${av.tone}">${esc(av.label)}</p>` : ''}
     <div class="pcard__actions">
