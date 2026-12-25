@@ -2,12 +2,16 @@
 //   node tools/campaigns/server.mjs        then open http://127.0.0.1:5264/
 // It edits assets/js/data/campaigns.js and assets/images/campaigns/, then re-bundles the pages. The bale editor
 // (/bales) writes assets/js/data/edits.js and assets/images/added/.
+// The review desk (/reviews) keeps orders and reviews in private/reviews.sqlite and writes the approved ones to assets/js/data/ratings.js.
 // Nothing goes live from here: the website changes when the project is published.
 import { createServer } from 'node:http';
 import { execFile } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { openStore } from '../reviews/store.mjs';
+import { reviewApi } from '../reviews/api.mjs';
+import { demoRows } from '../reviews/demo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PORT = Number(process.env.PORT) || 5264;
@@ -103,12 +107,38 @@ const body = (req, max) => new Promise((ok, no) => {
   req.on('end', () => ok(Buffer.concat(parts))); req.on('error', no);
 });
 
+// ---- reviews ----
+const RATINGS = join(root, 'assets/js/data/ratings.js');
+const catalogue = async () => (await fresh('assets/js/data/catalogue.js')).PRODUCTS.filter((p) => p.published !== false).map((p) => ({ id: p.id, name: p.name, category: p.category }));
+let bales = [], store = null;
+async function reviews() {
+  bales = await catalogue();
+  if (!store) {
+    store = openStore(process.env.REVIEWS_DB || join(root, 'private/reviews.sqlite'), (id) => bales.some((b) => b.id === id));
+    store.demo.fill(demoRows(bales));
+  }
+  return store;
+}
+/** Approved reviews go into the page data. Rebuilt only when something a visitor can see has changed. */
+async function publishReviews() {
+  const { ratings, reviews: list } = store.desk.published(), old = readFileSync(RATINGS, 'utf8');
+  const text = `${old.split('export const RATINGS')[0]}export const RATINGS = ${JSON.stringify(ratings, null, 1)};\nexport const REVIEWS = ${JSON.stringify(list, null, 1)};\n`;
+  if (text === old || process.env.REVIEWS_NO_PUBLISH) return '';
+  writeFileSync(RATINGS, text);
+  return bundle();
+}
+
 const server = createServer(async (req, res) => {
   const send = (code, data, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(data) : data); };
   try {
     const u = new URL(req.url, `http://127.0.0.1:${PORT}`);
     // Only this computer, and only this page, may change anything.
     if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host || '')) return send(403, { error: 'This tool works on this computer only.' });
+    if (/^\/api\/(reviews|desk)/.test(u.pathname)) {
+      await reviews();
+      await reviewApi(req, res, u, { store, demo: true, bales: () => bales, admin: (q) => q.headers['x-254'] === 'campaigns', ip: (q) => q.socket.remoteAddress, onChange: publishReviews });
+      return;
+    }
     if (req.method !== 'GET' && req.headers['x-254'] !== 'campaigns') return send(403, { error: 'Not allowed.' });
     if (u.pathname === '/api/campaigns' && req.method === 'GET') return send(200, { list: read(), ...(await places()) });
     if (u.pathname === '/api/campaigns' && req.method === 'PUT') {
@@ -153,9 +183,9 @@ const server = createServer(async (req, res) => {
       return send(200, { path: `assets/images/campaigns/${name}` });
     }
     if (req.method !== 'GET') return send(405, { error: 'Not allowed.' });
-    const rel = u.pathname === '/' ? 'tools/campaigns/index.html' : u.pathname === '/bales' ? 'tools/campaigns/bales.html' : decodeURIComponent(u.pathname.slice(1));
+    const rel = u.pathname === '/' ? 'tools/campaigns/index.html' : u.pathname === '/bales' ? 'tools/campaigns/bales.html' : u.pathname === '/reviews' ? 'tools/reviews/desk.html' : decodeURIComponent(u.pathname.slice(1));
     const file = normalize(join(root, rel));
-    if (!file.startsWith(normalize(root) + sep) || !/^(assets|tools[\\/]campaigns)[\\/]|^[\w-]+\.html$/.test(rel) || !existsSync(file) || !statSync(file).isFile()) return send(404, 'Not found', 'text/plain');
+    if (!file.startsWith(normalize(root) + sep) || !/^(assets|tools[\\/](campaigns|reviews))[\\/]|^[\w-]+\.html$/.test(rel) || !existsSync(file) || !statSync(file).isFile()) return send(404, 'Not found', 'text/plain');
     send(200, readFileSync(file), TYPES[extname(file)] || 'application/octet-stream');
   } catch (e) { if (!res.headersSent) send(500, { error: e.message }); }
 });

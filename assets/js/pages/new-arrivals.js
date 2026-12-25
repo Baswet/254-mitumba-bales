@@ -28,7 +28,7 @@ strip.innerHTML = STRIP.filter(([n, v]) => n !== 'category' || PRODUCTS.some((p)
 
 const list = mountCatalogue(qs('[data-catalogue]'), {
   products: PRODUCTS, bar: true, defaultSort: 'newest', title: 'Latest bales', emptyText: 'No bales match these filters.',
-  bands: [{ after: 15, html: categoryStrip('bags') }],
+  bands: [{ after: 18, html: categoryStrip('bags') }],
   // The strip follows the filters: it lights up only when exactly that one choice is on.
   onChange(s) {
     const one = [...s.category.map((v) => `category|${v}`), ...s.type.map((v) => `type|${v}`)];

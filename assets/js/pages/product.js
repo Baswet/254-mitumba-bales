@@ -10,6 +10,9 @@ import { BUSINESS } from '../data/business.js';
 import { DETAILS } from '../data/details.js';
 import { categoryStrip } from '../components/banner.js';
 import { categoryTiles } from '../components/collection.js';
+import { mountFeedback } from '../components/feedback.js';
+import { ratingOf, online } from '../lib/ratings.js';
+import { stars, count, liveRatings } from '../components/rating.js';
 import { playBale } from '../components/bale-player.js';
 import { esc, ksh, priceText, piecesLabel, weightLabel, isEstimate, isNew, compact, formatDate, qs, qsa, categoryUrl, onSwipe, AVAILABILITY } from '../lib/util.js';
 import { productEnquiryLink } from '../lib/whatsapp.js';
@@ -73,6 +76,7 @@ function render(p) {
     <section class="px__buy" aria-label="Buy this bale">
       <p class="px__tags">${isNew(p) ? '<span class="px__new">New</span>' : ''}<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a></p>
       <h1 class="px__title">${esc(p.name)}</h1>
+      <p class="rate rate--big" data-rate-big></p>
       <div class="px__price">
         ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>${isEstimate(p) ? '<em class="px__ind">Indicative wholesale price. We confirm it for the current batch.</em>' : ''}` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
       </div>
@@ -147,6 +151,8 @@ function render(p) {
     </div>
   </section>
 
+  <section class="fb-box" id="feedback" aria-labelledby="fb-title" data-feedback></section>
+
   <section class="osteps" aria-labelledby="dl-title">
     <h2 id="dl-title">Ready to order?</h2>
     <ol>
@@ -172,6 +178,12 @@ function render(p) {
     <button class="btn btn--red" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.bag} Add</button>
     <a class="btn btn--wa" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}" aria-label="Order on WhatsApp">${I.whatsapp} Order</a>
   </div>`;
+
+  // Rating beside the name, from the same approved reviews as the feedback section.
+  const rate = (r = ratingOf(p.id)) => { qs('[data-rate-big]', root).innerHTML = `${stars(r.avg)}<a href="#feedback">${r.n ? `${r.avg.toFixed(1)} (${count(r.n, r.verified === r.n ? 'verified rating' : 'rating')})` : 'No ratings yet'}</a>`; };
+  rate();
+  if (online) liveRatings();
+  mountFeedback(qs('[data-feedback]', root), p, { onChange: rate });
 
   // Gallery behaviour. The video loads only after a visitor presses play.
   const main = qs('[data-main]', root);
@@ -255,7 +267,8 @@ function render(p) {
   qs('[data-seen-sec]', root).hidden = !before.length;
   remember(p.id);
 
-  // Structured data. No availability is claimed because live stock is not known.
+  // Structured data. No availability is claimed because live stock is not known, and a rating only when real ones exist.
+  const real = online ? { n: 0 } : ratingOf(p.id);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -264,6 +277,7 @@ function render(p) {
     description: `${p.description} ${about}`,
     url: location.href,
     brand: { '@type': 'Brand', name: BUSINESS.name },
+    ...(real.n ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: real.avg.toFixed(1), reviewCount: real.n } } : {}),
     ...(p.price != null ? { offers: { '@type': 'Offer', priceCurrency: 'KES', price: p.price, url: location.href, seller: { '@type': 'Organization', name: BUSINESS.name } } } : {}),
   };
   const s = document.createElement('script');

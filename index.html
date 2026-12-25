@@ -30,35 +30,35 @@
   <!-- ADVERTISING: every campaign comes from data/campaigns.js; an empty space closes by itself -->
   <div class="wrap">
     <section class="ads__main" aria-roledescription="carousel" aria-label="Campaigns" data-campaigns></section>
+</div>
+
+  <!-- SHOP BY CATEGORY -->
+  <div class="wrap"><section class="shelf shelf--cats" id="categories" aria-label="Shop by category" data-tiles></section></div>
+
+  <!-- DEALS: real savings, or the lowest-priced bales when no saving is recorded (pages/home.js) -->
+  <div class="wrap" data-deals></div>
+
+  <!-- FEATURED: category buttons and a compact grid (components/showcase.js) -->
+  <div class="wrap"><section class="shelf show" aria-labelledby="show-title" data-showcase>
+    <div class="shelf__head"><h2 id="show-title">Featured bales</h2>
+      <div class="shelf__go"><a class="shelf__all" data-show-all href="shop.html">See all <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div class="show__tabs" role="group" aria-label="Choose a category" data-show-tabs></div>
+    <div class="show__body" data-show-body tabindex="0" role="group" aria-label="Featured bales"></div>
+  </section>
     <section class="cp-row cp-row--2" aria-label="Ladies’ and men’s collections" data-place="double"></section>
   </div>
 
-  <!-- SHOWCASE: category buttons, spotlight and compact grid (components/showcase.js) -->
-  <div class="wrap"><section class="show" aria-labelledby="show-title" data-showcase>
-    <div class="show__head">
-      <div><h2 id="show-title">Find your next bestseller</h2><p>Wholesale collections picked for your next business opportunity.</p></div>
-      <a class="shelf__all" data-show-all href="shop.html">Shop all bales <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="show__tabs" role="group" aria-label="Choose a category" data-show-tabs></div>
-    <div class="show__body" data-show-body></div>
-  </section></div>
-
-  <!-- SHOP BY CATEGORY -->
-  <div class="wrap"><section class="shelf" id="categories" aria-labelledby="cats-title">
-    <div class="shelf__head"><h2 id="cats-title">Shop by category</h2></div>
-    <div data-tiles></div>
-  </section></div>
-
   <!-- COLLECTIONS: filled from the catalogue in pages/home.js -->
   <div class="wrap" data-shop-a></div>
-  <div class="wrap"><p class="browse"><span><b data-total></b> bales in the catalogue, from <span data-from></span>.</span><a class="btn btn--dark btn--lg" href="shop.html">Browse all bales</a></p></div>
+  <div class="wrap"><p class="browse"><span><b data-total></b> bales in the catalogue, from <span data-from></span>.</span><a class="btn btn--dark btn--sm" href="shop.html">Browse all bales</a></p></div>
 
   <!-- WHY CHOOSE US: photo strip, panel with the model, customer reviews (components/why.js) -->
   <section class="why" id="why-choose-us" aria-labelledby="why-title" data-why></section>
 
   <!-- HOW TO ORDER -->
-  <section class="section" id="how-to-order" aria-labelledby="how-title">
-    <div class="wrap how">
+  <section class="section--how" id="how-to-order" aria-labelledby="how-title">
+    <div class="wrap"><div class="how">
       <h2 class="h-sec" id="how-title">Ordering made simple</h2>
       <ol class="how__steps">
         <li><h3>Explore the collection</h3><p>Browse by category and watch the bale videos.</p></li>
@@ -66,7 +66,7 @@
         <li><h3>Confirm your order</h3><p>We confirm the price and stock with you.</p></li>
         <li><h3>Arrange collection or delivery</h3><p>Pick up from our Gikomba store or have it delivered.</p></li>
       </ol>
-    </div>
+    </div></div>
   </section>
 
   <!-- WHATSAPP -->
@@ -75,7 +75,7 @@
     <div class="call__copy">
       <h2 class="h-sec" id="wa-title">Found the right bale?</h2>
       <p>Message us. We confirm the price and stock before you pay.</p>
-      <div class="btns"><a class="btn btn--dark btn--lg" data-wa-general href="https://wa.me/254716362516" target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn btn--line-ink btn--lg" href="tel:+254716362516">Call us</a></div>
+      <div class="btns"><a class="btn btn--dark btn--sm" data-wa-general href="https://wa.me/254716362516" target="_blank" rel="noopener">Message on WhatsApp</a><a class="btn btn--line-ink btn--sm" href="tel:+254716362516">Call us</a></div>
     </div>
     <a class="call__num" href="tel:+254716362516">0716 362 516</a>
   </section>

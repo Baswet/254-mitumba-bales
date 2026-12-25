@@ -11,7 +11,7 @@ qs('[data-tiles]').innerHTML = categoryTiles();
 
 const list = mountCatalogue(qs('[data-catalogue]'), {
   products: PRODUCTS, title: 'All mitumba bales', heading: 'h1',
-  bands: [{ after: 12, html: categoryStrip('shoes') }, { after: 28, html: categoryStrip('outerwear') }],
+  bands: [{ after: 15, html: categoryStrip('shoes') }, { after: 35, html: categoryStrip('outerwear') }],
 });
 
 // Someone who searched or followed a filter link wants the results, not the top of the page.

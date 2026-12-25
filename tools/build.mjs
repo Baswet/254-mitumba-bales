@@ -12,6 +12,11 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, '_site');
 
+// Published ratings may only come from approved customer reviews. A demonstration review stops the build.
+const { RATINGS, REVIEWS } = await import('../assets/js/data/ratings.js');
+if (/demonstration|"demo"|sample customer/i.test(JSON.stringify([RATINGS, REVIEWS]))) throw new Error('assets/js/data/ratings.js holds demonstration reviews. Nothing was built.');
+for (const [id, r] of Object.entries(RATINGS)) if (r.counts.reduce((a, b) => a + b, 0) !== (REVIEWS[id] || []).length) throw new Error(`The rating of ${id} does not match its reviews. Nothing was built.`);
+
 if (!process.argv.includes('--no-bundle')) {
   const pages = readdirSync(join(root, 'assets/js/pages')).filter((f) => f.endsWith('.js')).map((f) => `assets/js/pages/${f}`);
   execSync(`npx --yes esbuild@0.24.0 ${pages.join(' ')} --bundle --format=iife --target=es2019 --minify --outdir=assets/js/dist`, { cwd: root, stdio: 'inherit' });

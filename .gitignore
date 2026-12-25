@@ -33,3 +33,6 @@ research/**/*.jpg
 research/**/*.jpeg
 research/**/*.png
 research/**/*.webp
+
+# Review database: orders, customers and unapproved reviews (tools/reviews). Never published.
+private/

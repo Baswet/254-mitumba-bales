@@ -10,8 +10,10 @@ const SIZE = { hero: [2000, 640, 800, 860], double: [1300, 520, 800, 440], tripl
 /** @param c a campaign  @param format hero | double | triple | strip  @param o {eager} for the first picture of the page */
 export function campaign(c, format, o = {}) {
   const [w, h, mw, mh] = SIZE[format];
+  // The three-up row is short at every size, so it always uses the wide phone picture.
+  const wide = format === 'triple' ? [c.mobileImage, mw, mh] : [c.image, w, h];
   return `<a class="cp cp--${format} cp--${c.ink}" href="${esc(c.href)}" style="--ground:${esc(c.ground)}" data-campaign="${esc(c.id)}">
-    <picture><source media="(max-width: 760px)" srcset="${esc(c.mobileImage)}" width="${mw}" height="${mh}"><img src="${esc(c.image)}" width="${w}" height="${h}" alt="${esc(c.alt)}" ${o.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>
+    <picture><source media="(max-width: 760px)" srcset="${esc(c.mobileImage)}" width="${mw}" height="${mh}"><img src="${esc(wide[0])}" width="${wide[1]}" height="${wide[2]}" alt="${esc(c.alt)}" ${o.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>
     <span class="cp__copy"><strong>${esc(c.title)}</strong>${c.text ? `<span>${esc(c.text)}</span>` : ''}<b class="cp__cta">${esc(c.cta)}${I.arrow}</b></span>
     ${c.editorial ? '<small class="cp__note">Styled photo</small>' : ''}
   </a>`;

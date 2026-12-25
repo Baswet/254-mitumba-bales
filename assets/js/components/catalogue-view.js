@@ -42,7 +42,6 @@ const PIECES = [['0-99', 'Under 100', 0, 99], ['100-199', '100 to 199', 100, 199
 const piecesIn = (p, v) => { const g = PIECES.find((x) => x[0] === v), n = p.piecesRange || (p.pieces == null ? null : [p.pieces, p.piecesTo || p.pieces]); return !!g && !!n && n[0] <= g[3] && n[1] >= g[2]; };
 const weightKey = (p) => (p.weightKg ? String(p.weightKg) : '__none');
 
-const PAGE = 16; // bales shown at a time; the next group is added as the visitor scrolls
 
 const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[’'`]/g, '').replace(/[^\w\s-]/g, ' ');
 // Words shoppers use for the same thing.
@@ -74,6 +73,7 @@ const score = (p, q) => words(q).reduce((n, w) => n + (has1(norm(p.name), w.repl
  * @param {Array} [o.bands] [{after, html}] promotions between the cards, shown while nothing is filtered
  */
 export function mountCatalogue(root, o) {
+  const PAGE = o.bar ? 24 : 20; // full rows of six or five; the next group is added as the visitor scrolls
   const base = o.products.filter((p) => p.published !== false && (!o.lockCategory || p.category === o.lockCategory));
   const grades = [...new Set(base.map((p) => p.grade).filter(Boolean))].sort();
   const origins = [...new Set(base.map((p) => p.origin).filter(Boolean))];

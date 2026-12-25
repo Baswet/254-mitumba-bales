@@ -4,6 +4,7 @@ import { BUSINESS } from '../data/business.js';
 import { CATEGORIES } from '../data/categories.js';
 import { productById } from '../data/catalogue.js';
 import { I } from './icons.js';
+import { liveRatings } from './rating.js';
 import { pic, productMedia } from './bale-art.js';
 import { basket } from '../lib/basket.js';
 import { esc, ksh, priceText, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
@@ -204,6 +205,7 @@ function closeDrawers() {
 export function mountLayout(active) {
   document.body.insertAdjacentHTML('afterbegin', header(active));
   document.body.insertAdjacentHTML('beforeend', footer());
+  liveRatings();
 
   // Keep the header search showing the current query on the shop page.
   const q = new URLSearchParams(location.search).get('q');

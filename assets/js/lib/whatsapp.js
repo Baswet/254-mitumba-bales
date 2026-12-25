@@ -64,3 +64,10 @@ export function basketOrderLink(lines, totals, customer) {
 export function generalLink(message = `Hello ${BUSINESS.name}, I would like to ask about your bales.`) {
   return link(message);
 }
+
+/** A review, typed out for WhatsApp. The review desk reads this layout back, so keep the words before each colon. */
+export const reviewLink = (p, r) =>
+  link([`Hello ${BUSINESS.name}, this is my review of a bale:`, ' ', `Bale: ${p.name}`, `Link: ${pageUrl(p)}`, `Stars: ${r.stars} out of 5`, r.title.trim() && `Title: ${r.title.trim()}`, `Review: ${r.body.trim()}`, `Name to show: ${r.name.trim()}`, r.order?.trim() && `Order number: ${r.order.trim()}`].filter(Boolean).join('\n'));
+
+export const reportLink = (p, r, reason) =>
+  link([`Hello ${BUSINESS.name}, please check a review on your website.`, '', `Bale: ${p.name}`, `Review by: ${r.name}, ${r.date}`, `Problem: ${reason}`].join('\n'));

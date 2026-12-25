@@ -33,7 +33,7 @@ function showCategory(cat) {
     lockCategory: cat.slug,
     title: cat.name,
     // The category's own campaign, after the first two rows (or after the last bale in a small category).
-    bands: [{ after: Math.min(8, count), html: categoryStrip(cat.slug) }],
+    bands: [{ after: Math.min(10, count), html: categoryStrip(cat.slug) }],
     emptyText: count ? 'No bales match these filters.' : `Ask our team about ${cat.name.toLowerCase()} bales.`,
   });
 }
