@@ -1,6 +1,6 @@
 import { mountLayout } from '../components/layout.js';
 import { productCard } from '../components/product-card.js';
-import { productMedia, photoKind, photoTag, LABEL } from '../components/bale-art.js';
+import { productMedia, photoKind, photoTag, photoCredit, LABEL } from '../components/bale-art.js';
 import { createViewer } from '../components/lightbox.js';
 import { setMeta } from '../components/page-bits.js';
 import { I } from '../components/icons.js';
@@ -70,8 +70,8 @@ function render(p) {
       </div>
       ${av.label ? `<p class="px__stock px__stock--${av.tone}">${esc(av.label)}</p>` : ''}
       <dl class="px__facts">
-        <div><dt>Contents</dt><dd>${pcs ? esc(pcs) : 'Shared on enquiry'}</dd></div>
-        <div><dt>Grade</dt><dd>${p.grade ? esc(p.grade) : 'Shared on enquiry'}</dd></div>
+        <div><dt>Contents</dt><dd>${pcs ? esc(pcs) : 'Ask us'}</dd></div>
+        <div><dt>Grade</dt><dd>${p.grade ? esc(p.grade) : 'Ask us'}</dd></div>
         ${p.sizes ? `<div><dt>Sizes / ages</dt><dd>${esc(p.sizes)}</dd></div>` : ''}
         ${p.origin ? `<div><dt>Origin</dt><dd>${esc(p.origin)}</dd></div>` : ''}
         ${p.weightKg ? `<div><dt>Weight</dt><dd>${p.weightKg} kg</dd></div>` : ''}
@@ -93,45 +93,57 @@ function render(p) {
         <label class="sr-only" for="ask">Your question</label>
         <textarea id="ask" maxlength="400" placeholder="e.g. Can you deliver to Nakuru? Do you have more sizes?"></textarea>
       </details>
+    </section>
+
+    <aside class="px__side" aria-label="Delivery, collection and help">
+      <h2>Delivery and collection</h2>
       <ul class="px__assure">
-        <li>${I.truck}<span><b>Delivery</b>${p.advertisedDelivery ? esc(p.advertisedDelivery) + '. ' : ''}Our team arranges the area and timing with you.</span></li>
-        <li>${I.info}<span><b>Personal service</b>Speak to our team about the grade, the pieces and the next steps for your order.</span></li>
+        <li>${I.truck}<span><b>Delivery</b>${p.advertisedDelivery ? 'Free delivery on this bale. Tell us where and when.' : 'Tell us where you are and we will arrange it.'}</span></li>
+        <li>${I.info}<span><b>Personal service</b>Ask us about the grade, the pieces or your order.</span></li>
         <li>${I.pin}<span><b>Collect or visit</b>${esc(BUSINESS.location.building)}, ${esc(BUSINESS.location.market)}.</span></li>
       </ul>
-    </section>
+      <a class="px__call" href="tel:${BUSINESS.phoneTel}">${I.phone}<span><small>Call or WhatsApp</small><b>${BUSINESS.phoneLocal}</b></span></a>
+    </aside>
   </div>
+
+  <section class="specs" aria-labelledby="sp-title">
+    <h2 id="sp-title">Bale details</h2>
+    <dl>
+      ${[['Code', esc(p.code)], ['Category', esc(cat.name)], ['Grade', p.grade ? esc(p.grade) : 'Ask us'], ['Quantity', pcs ? esc(pcs) : 'Ask us'], p.sizes && ['Sizes / ages', esc(p.sizes)], p.origin && ['Origin', esc(p.origin)], p.weightKg && ['Weight', `${p.weightKg} kg`], ['Price', priceText(p) ? `${priceText(p)} per bale` : 'On request'], ['Posted', formatDate(p.postedAt)]].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+    </dl>
+  </section>
 
   <section class="inside ${p.video ? '' : 'inside--novideo'}" aria-labelledby="in-title">
     <div class="inside__copy">
       <h2 class="inside__title" id="in-title">What’s inside this bale?</h2>
-      <p class="inside__lead">${p.video ? 'Watch our video of this bale, then look through the photographs to see the kind of pieces it brings to your stall.' : 'Look through the photographs for the kind of pieces this bale brings to your stall, and ask us for more on WhatsApp.'}</p>
+      <p class="inside__lead">${p.video ? 'Watch the bale video and see the kind of pieces you can sell.' : 'See the kind of pieces you can sell. Ask us for more photos on WhatsApp.'}</p>
       <ul class="ticks">${(p.highlights || []).map((h) => `<li>${I.check}<span>${esc(h)}</span></li>`).join('')}</ul>
-      <p class="inside__src">${esc(p.description)} From our <a href="${p.video ? tiktokUrl(p) : p.sourceUrl}" target="_blank" rel="noopener">${p.video ? 'TikTok' : 'Facebook'} post of ${formatDate(p.postedAt)}</a>.</p>
+      <p class="inside__src">${esc(p.description)} <a href="${p.video ? tiktokUrl(p) : p.sourceUrl}" target="_blank" rel="noopener">See it on ${p.video ? 'TikTok' : 'Facebook'}</a>, ${formatDate(p.postedAt)}.</p>
     </div>
-    ${p.video ? `<div class="inside__video" data-inside><button type="button" data-inside-play>${productMedia(p)}<span class="inside__play">${I.play}</span><span class="inside__cap"><b>Play the bale video</b><small>The TikTok video we posted with this bale.${watched}</small></span></button></div>` : ''}
+    ${p.video ? `<div class="inside__video" data-inside><button type="button" data-inside-play>${productMedia(p)}<span class="inside__play">${I.play}</span><span class="inside__cap"><b>Play the bale video</b><small>From our TikTok.${watched}</small></span></button></div>` : ''}
     <div class="inside__photos">
       <h3>A closer look</h3>
-      <div class="inside__grid">${photos.slice(0, 3).map((n, i) => `<button type="button" data-zoom="${i}" aria-label="Open photo ${i + 1} larger">${productMedia(p, { index: i, variant: 'card' })}${photoTag(n)}</button>`).join('')}</div>
-      <p>Every bale is packed with its own mix of pieces, colours and sizes.</p>
+      <div class="inside__grid">${photos.slice(0, 2).map((n, i) => `<button type="button" data-zoom="${i}" aria-label="Open photo ${i + 1} larger">${productMedia(p, { index: i, variant: 'card' })}${photoTag(n)}</button>`).join('')}</div>
+      <p>Every bale has its own mix of pieces, colours and sizes.${photos.slice(0, 2).map(photoCredit).join('')}</p>
     </div>
   </section>
 
   <section class="osteps" aria-labelledby="dl-title">
     <h2 id="dl-title">Ready to order?</h2>
     <ol>
-      <li><b>Send your enquiry</b><span>WhatsApp opens with the bale name, code ${esc(p.code)}${p.price ? `, price` : ''} and quantity already typed out.</span></li>
-      <li><b>Confirm the details</b><span>Our team confirms availability, the current price and your next steps.</span></li>
-      <li><b>Collect or arrange delivery</b><span>Pick up in Gikomba or agree delivery with us. Prefer to talk? Call <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a>.</span></li>
+      <li><b>Send your order</b><span>WhatsApp opens with the bale name, code ${esc(p.code)}${p.price ? `, price` : ''} and quantity already typed.</span></li>
+      <li><b>Confirm the details</b><span>We confirm availability and the price with you.</span></li>
+      <li><b>Collect or arrange delivery</b><span>Pick up in Gikomba or have it delivered. Prefer to talk? Call <a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a>.</span></li>
     </ol>
   </section>
 
-  <section class="mk-shelf" aria-labelledby="rel-title" data-related-sec>
-    <div class="mk-shelf__head"><h2 id="rel-title">Similar bales</h2><a class="mk-pill" href="${categoryUrl(cat.slug)}">All ${esc(cat.name.toLowerCase())} ${I.arrow}</a></div>
-    <div class="mk-shelf__row" data-related></div>
+  <section class="shelf" aria-labelledby="rel-title" data-related-sec>
+    <div class="shelf__head"><h2 id="rel-title">Similar bales</h2><a class="shelf__all" href="${categoryUrl(cat.slug)}">All ${esc(cat.name.toLowerCase())} ${I.arrow}</a></div>
+    <div class="shelf__rail" data-related></div>
   </section>
-  <section class="mk-shelf" aria-labelledby="seen-title" data-seen-sec hidden>
-    <div class="mk-shelf__head"><h2 id="seen-title">Recently viewed</h2></div>
-    <div class="mk-shelf__row" data-seen></div>
+  <section class="shelf" aria-labelledby="seen-title" data-seen-sec hidden>
+    <div class="shelf__head"><h2 id="seen-title">Recently viewed</h2></div>
+    <div class="shelf__rail" data-seen></div>
   </section>
 
   <div class="mobile-buy" aria-label="Quick order">
@@ -152,10 +164,10 @@ function render(p) {
     const v = views[at];
     qsa('[data-view]', root).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === at)));
     main.classList.toggle('is-video', v.type === 'video');
-    qs('[data-note]', root).textContent = v.type === 'video' ? 'Our own video of this bale, posted on TikTok.' : LABEL[photoKind(v.name)][1];
+    qs('[data-note]', root).innerHTML = v.type === 'video' ? 'Video of this bale.' : LABEL[photoKind(v.name)][1] + photoCredit(v.name);
     if (v.type === 'video') {
       if (play && inside) inside.innerHTML = insidePoster; // never two players at once
-      main.innerHTML = play ? player : `<button type="button" class="px__poster" data-watch>${productMedia(p)}<span class="px__play">${I.play}</span><strong>Watch the bale</strong><small>Our TikTok video of this bale.${watched}</small></button>`;
+      main.innerHTML = play ? player : `<button type="button" class="px__poster" data-watch>${productMedia(p)}<span class="px__play">${I.play}</span><strong>Watch the bale</strong><small>From our TikTok.${watched}</small></button>`;
     } else {
       main.innerHTML = `<button type="button" class="px__zoom" data-zoom="${v.i}" aria-label="Open this photo larger">${productMedia(p, { index: v.i, eager: n === 0 })}</button>${photoTag(v.name)}`;
     }

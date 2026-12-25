@@ -9,11 +9,12 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/market.css">
   <script defer src="assets/js/dist/category.js"></script>
 </head>
 <body class="mk">
 <main id="main">
-  <section class="page-hero " data-cat-hero>
+  <div class="wrap"><section class="page-hero" data-cat-hero>
     <div class="page-hero__copy">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="shop.html">Shop</a><span aria-hidden="true">/</span><span aria-current="page" data-cat-name>Category</span></nav>
       <h1 class="page-hero__title"><span data-cat-title>Category</span></h1>
@@ -21,8 +22,8 @@
     </div>
     <div class="page-hero__photos" data-cat-icon></div>
   </section>
-  <nav class="cat-strip wrap" aria-label="Other categories" data-cat-strip></nav>
-  <section class="section section--tight" aria-label="Bales in this category"><div class="wrap" data-catalogue></div></section>
+  <nav class="shelf shelf--slim" aria-label="Other categories" data-cat-strip></nav></div>
+  <section class="mk-list" aria-label="Bales in this category"><div class="wrap" data-catalogue></div></section>
 </main>
 </body>
 </html>

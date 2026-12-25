@@ -23,10 +23,19 @@ const logo = (extra = '') => `<a class="logo ${extra}" href="index.html" aria-la
   <img class="logo__mark" src="assets/img/logo-254-mark.webp" width="140" height="176" alt=""><img class="logo__word" src="assets/img/logo-254-word.webp" width="606" height="48" alt="">
 </a>`;
 
+const inCategory = new URLSearchParams(location.search).get('c');
+const link = (n, active) => `<a href="${n.href}"${active === n.key && !inCategory ? ' aria-current="page"' : ''}>${n.label}</a>`;
+
 function header(active) {
   return `
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header" id="top">
+<div class="top-strip" id="top">
+  <div class="wrap top-strip__in">
+    <p>${I.pin}<span>${BUSINESS.location.building}, ${BUSINESS.location.market}</span></p>
+    <nav aria-label="About 254">${NAV.slice(3).map((n) => link(n, active)).join('')}</nav>
+  </div>
+</div>
+<header class="site-header">
   <div class="site-header__in wrap">
     <button class="icon-btn menu-btn" type="button" data-open="menu" aria-label="Open menu" aria-controls="menu-drawer" aria-expanded="false">${I.menu}</button>
     ${logo()}
@@ -46,20 +55,20 @@ function header(active) {
     <button type="submit" aria-label="Search">${I.search}</button>
   </form>
 </header>
-<div class="nav-bar">
-  <div class="wrap nav-bar__in">
-    <nav class="main-nav" aria-label="Main">
-      <div class="main-nav__item has-mega">
-        <button type="button" class="main-nav__cats" aria-expanded="false" aria-controls="mega">${I.menu} Categories ${I.chevron}</button>
-        <div class="mega" id="mega">
-          ${CATEGORIES.map(
-            (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}">${pic(c.cover, { sizes: '180px', alt: '' })}<strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></a>`
-          ).join('')}
-        </div>
+<div class="cat-bar">
+  <div class="wrap cat-bar__in">
+    <div class="has-mega">
+      <button type="button" class="cat-bar__all" aria-expanded="false" aria-controls="mega">${I.menu} All categories ${I.chevron}</button>
+      <div class="mega" id="mega">
+        ${CATEGORIES.map(
+          (c) => `<a class="mega__item" href="${categoryUrl(c.slug)}">${pic(c.cover, { sizes: '180px', alt: '' })}<strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></a>`
+        ).join('')}
       </div>
-      ${NAV.map((n) => `<a class="main-nav__link ${active === n.key ? 'is-active' : ''}" href="${n.href}" ${active === n.key ? 'aria-current="page"' : ''}>${n.label}</a>`).join('')}
+    </div>
+    <nav class="cat-bar__nav" aria-label="Main">
+      ${NAV.slice(0, 3).map((n) => link(n, active)).join('')}
+      ${CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}"${inCategory === c.slug ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}
     </nav>
-    <p class="nav-bar__place">${I.pin}${BUSINESS.location.building}, ${BUSINESS.location.market}</p>
   </div>
 </div>
 
@@ -85,38 +94,31 @@ function header(active) {
 </div>`;
 }
 
+const run = ([href, name]) => `<li><a href="${href}">${esc(name)}</a></li>`;
 function footer() {
   const L = BUSINESS.location;
   return `
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
-    <div class="site-footer__brand">
-      <a class="site-footer__logo" href="index.html" aria-label="${BUSINESS.name}, home"><img src="assets/img/logo-254-full.webp" width="740" height="730" loading="lazy" alt=""></a>
+    <div>
+      <nav aria-labelledby="ft-shop"><h2 class="site-footer__h" id="ft-shop">Shop</h2>
+        <ul class="run run--shop">${[...CATEGORIES.map((c) => [categoryUrl(c.slug), c.name]), ['new-arrivals.html', 'New arrivals'], ['best-sellers.html', 'Most watched']].map(run).join('')}</ul>
+      </nav>
+      <nav aria-labelledby="ft-help"><h2 class="site-footer__h" id="ft-help">Help</h2>
+        <ul class="run run--help">${[['index.html#how-to-order', 'How to order'], ['about.html', 'About 254'], ['inside-254.html', 'Bale videos'], ['contact.html', 'Talk to our team'], ['basket.html', 'Your basket']].map(run).join('')}</ul>
+      </nav>
+    </div>
+    <div>
       <p class="site-footer__tag">Wholesale fashion from the heart of Gikomba: clothing, footwear and everyday essentials for resellers, boutiques and market traders.</p>
+      <a class="site-footer__call" href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a>
+      <p class="site-footer__line"><a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p>
+      <p class="site-footer__line">${L.building}<br>${L.market}, ${L.city}</p>
       <div class="social">
         <a href="${BUSINESS.social.tiktok.url}" target="_blank" rel="noopener" aria-label="TikTok ${BUSINESS.social.tiktok.handle}">${I.tiktok}</a>
         <a href="${BUSINESS.social.facebook.url}" target="_blank" rel="noopener" aria-label="Facebook ${BUSINESS.social.facebook.handle}">${I.facebook}</a>
         <a href="${BUSINESS.social.instagram.url}" target="_blank" rel="noopener" aria-label="Instagram ${BUSINESS.social.instagram.handle}">${I.instagram}</a>
         <a href="${generalLink()}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whatsapp}</a>
       </div>
-    </div>
-    <nav aria-label="Categories"><h2 class="site-footer__h">Shop</h2>
-      ${CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}">${esc(c.name)}</a>`).join('')}
-      <a href="new-arrivals.html">New arrivals</a>
-      <a href="best-sellers.html">Most watched</a>
-    </nav>
-    <nav aria-label="Help"><h2 class="site-footer__h">Help</h2>
-      <a href="index.html#how-to-order">How to order</a>
-      <a href="index.html#how-to-order">Collection &amp; delivery</a>
-      <a href="about.html">About 254</a>
-      <a href="inside-254.html">Bale videos</a>
-      <a href="contact.html">Talk to our team</a>
-      <a href="basket.html">Your basket</a>
-    </nav>
-    <div><h2 class="site-footer__h">Visit or call</h2>
-      <p class="site-footer__line">${I.pin}<span>${L.building}<br>${L.market}, ${L.city}</span></p>
-      <p class="site-footer__line">${I.phone}<a href="tel:${BUSINESS.phoneTel}">${BUSINESS.phoneDisplay}</a></p>
-      <p class="site-footer__line">${I.mail}<a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p>
     </div>
   </div>
   <p class="site-footer__big" aria-hidden="true">254 Mitumba Bales</p>
@@ -142,7 +144,7 @@ function renderMiniBasket() {
   if (!box) return;
   const lines = basket.detailed();
   if (!lines.length) {
-    box.innerHTML = `<div class="empty"><div class="empty__art">${I.bag}</div><p><strong>Your basket is empty.</strong></p><p>Find a bale you like, add it here and send us your order enquiry on WhatsApp.</p><a class="btn btn--dark" href="shop.html">Browse bales ${I.arrow}</a></div>`;
+    box.innerHTML = `<div class="empty"><div class="empty__art">${I.bag}</div><p><strong>Your basket is empty.</strong></p><p>Add a bale and send us your order on WhatsApp.</p><a class="btn btn--dark" href="shop.html">Browse bales ${I.arrow}</a></div>`;
     return;
   }
   const t = basket.totals();

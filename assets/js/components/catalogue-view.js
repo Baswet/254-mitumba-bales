@@ -5,7 +5,6 @@ import { CATEGORIES, categoryBySlug } from '../data/categories.js';
 import { productCard } from './product-card.js';
 import { I } from './icons.js';
 import { esc, ksh, isNew, qs, qsa, announce, AVAILABILITY } from '../lib/util.js';
-import { ownFirst } from './bale-art.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 // Lowest and highest advertised price (they differ only when a post gives a range).
@@ -13,22 +12,44 @@ const low = (p) => p.price ?? p.priceRange?.[0];
 const high = (p) => p.price ?? p.priceRange?.[1];
 
 const SORTS = {
-  featured: { label: 'Recommended', fn: (a, b) => ownFirst(a, b) || b.postedAt.localeCompare(a.postedAt) },
-  newest: { label: 'Newest first', fn: (a, b) => b.postedAt.localeCompare(a.postedAt) },
+  newest: { label: 'Newest arrivals', fn: (a, b) => b.postedAt.localeCompare(a.postedAt) },
   'price-asc': { label: 'Price: low to high', fn: (a, b) => (low(a) ?? Infinity) - (low(b) ?? Infinity) },
   'price-desc': { label: 'Price: high to low', fn: (a, b) => (high(b) ?? -Infinity) - (high(a) ?? -Infinity) },
-  watched: { label: 'Most watched on TikTok', fn: (a, b) => (b.video?.views || 0) - (a.video?.views || 0) },
+  name: { label: 'Name: A to Z', fn: (a, b) => a.name.localeCompare(b.name) },
+  relevance: { label: 'Best match', fn: (a, b, q) => score(b, q) - score(a, q) || b.postedAt.localeCompare(a.postedAt) }, // offered only while searching
 };
+
+// Product types read from the bale name, so a new bale sorts itself.
+const TYPES = [
+  ['jackets', 'Jackets', /jacket/i], ['denim', 'Denim & jeans', /jeans|denim/i], ['dresses', 'Dresses', /dress/i],
+  ['tshirts', 'T-shirts', /t-shirt/i], ['shirts', 'Shirts', /(^|[^-])shirts/i], ['tops', 'Tops & bodysuits', /tops|bodysuit/i],
+  ['hoodies', 'Hoodies & winter wear', /hoodie|sweatshirt|winter/i], ['bottoms', 'Trousers, skirts & shorts', /pants|skirt|shorts/i],
+  ['shoes', 'Shoes', /sneaker|shoe/i], ['baby', 'Babylight', /babylight/i], ['bags', 'Bags', /bag/i], ['household', 'Household', /household/i],
+];
+const typesOf = (p) => TYPES.filter(([, , re]) => re.test(p.name)).map(([k]) => k);
+// Who the bale is for.
+const FOR = [['ladies', 'Ladies'], ['men', 'Men & unisex'], ['children', 'Children']];
+const forWhom = (p) => (p.category === 'home-lifestyle' ? '' : p.category === 'ladies' ? 'ladies' : p.category === 'kids' || /kids|child|girls|boys|school/i.test(p.name) ? 'children' : 'men');
 
 const PAGE = 16; // bales shown at a time; "Show more" adds the next group
 
-const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '');
+const norm = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[’'`]/g, '').replace(/[^\w\s-]/g, ' ');
+// Words shoppers use for the same thing.
+const SAME = [['kids', 'kid', 'child', 'children', 'childrens', 'boys', 'girls', 'baby'], ['ladies', 'lady', 'women', 'womens', 'woman'], ['men', 'mens', 'man'], ['shoes', 'shoe', 'sneakers', 'sneaker', 'trainers', 'canvas'], ['jeans', 'jean', 'denim'], ['tshirt', 't-shirt', 'tshirts', 't-shirts', 'tee'], ['hoodie', 'hoodies', 'sweatshirt', 'sweatshirts'], ['bag', 'bags', 'schoolbag', 'schoolbags', 'backpack', 'backpacks'], ['trousers', 'pants', 'trackpants'], ['bedding', 'duvet', 'curtains', 'household']];
+const SKIP = new Set(['bale', 'bales', 'for', 'the', 'and', 'of', 'a']);
+const words = (q) => norm(q).split(/\s+/).filter((w) => w && !SKIP.has(w));
+const forms = (w) => { const g = SAME.find((x) => x.includes(w)); return g || [w, w.replace(/(es|s)$/, (m) => (m === 'es' && /(ss|sh|ch|x)es$/.test(w) ? '' : m === 'es' ? 'e' : ''))]; };
+// Short words must start a word, so "men" does not find "women".
+const has1 = (hay, w) => w && new RegExp(`(^|[\\s-])${w.replace(/[-]/g, '\\-')}`).test(hay);
+const head = (p) => norm(`${p.name} ${p.code} ${categoryBySlug(p.category)?.name}`);
+const body = (p) => norm([p.grade, p.description, p.sizes, p.origin, ...(p.highlights || [])].join(' '));
 
 export function matchesQuery(p, q) {
-  if (!q) return true;
-  const hay = norm([p.name, p.code, p.grade, p.description, p.sizes, p.origin, categoryBySlug(p.category)?.name, ...(p.highlights || [])].join(' '));
-  return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w) || hay.includes(w.replace(/s$/, '')));
+  const h = `${head(p)} ${body(p)}`;
+  return words(q).every((w) => forms(w).some((f) => has1(h, f)));
 }
+// Name first, then category and code, then the description. An exact word beats a similar one.
+const score = (p, q) => words(q).reduce((n, w) => n + (has1(norm(p.name), w.replace(/s$/, '')) ? 6 : forms(w).some((f) => has1(norm(p.name), f)) ? 4 : forms(w).some((f) => has1(head(p), f)) ? 2 : 1), 0);
 
 /**
  * @param {HTMLElement} root
@@ -38,6 +59,7 @@ export function matchesQuery(p, q) {
  * @param {string} [o.defaultSort]
  * @param {string} [o.emptyText]
  * @param {string} [o.title] heading over the grid
+ * @param {boolean} [o.bar] filters in one row above the grid instead of a column (a drawer on phones)
  * @param {Array} [o.bands] [{after, html}] promotions between the cards, shown while nothing is filtered
  */
 export function mountCatalogue(root, o) {
@@ -48,10 +70,12 @@ export function mountCatalogue(root, o) {
   const hasWeight = base.some((p) => p.weightKg);
   const priced = base.filter((p) => low(p) != null).map(low);
   const cats = CATEGORIES.filter((c) => base.some((p) => p.category === c.slug));
+  const types = TYPES.filter(([k]) => base.some((p) => typesOf(p).includes(k)));
+  const whom = FOR.filter(([k]) => base.some((p) => forWhom(p) === k));
   const avails = [...new Set(base.map((p) => p.availability))].filter((a) => AVAILABILITY[a].label);
 
-  const group = (title, body, open = true) =>
-    `<details class="fgroup" ${open ? 'open' : ''}><summary>${title}${I.chevron}</summary><div class="fgroup__body">${body}</div></details>`;
+  const group = (title, body, open = !o.bar) =>
+    `<details class="fgroup"${o.bar ? ' name="fbar"' : ''} ${open ? 'open' : ''}><summary>${title}${I.chevron}</summary><div class="fgroup__body">${body}</div></details>`;
   const check = (name, value, label, count) =>
     `<label class="fcheck"><input type="checkbox" name="${name}" value="${esc(value)}"><span class="fcheck__box" aria-hidden="true">${I.check}</span><span>${esc(label)}</span>${count != null ? `<i hidden data-n="${name}|${esc(value)}"></i>` : ''}</label>`;
   // Shortcuts above the grid. Each one ticks the same box as the filter column.
@@ -63,15 +87,17 @@ export function mountCatalogue(root, o) {
   ].filter(Boolean);
 
   root.innerHTML = `
-<div class="catalog ${base.length ? '' : 'catalog--empty'}">
+<div class="catalog ${o.bar ? 'catalog--bar ' : ''}${base.length ? '' : 'catalog--empty'}">
   <div class="catalog__filters" id="filters-panel">
     <div class="catalog__filters-head only-mobile"><h2 class="h-card">Filter bales</h2><button class="icon-btn" type="button" data-filters-close aria-label="Close filters">${I.close}</button></div>
     <form class="filters" id="filters" aria-label="Filter bales">
       <div class="filters__search">
-        <label for="f-q" class="flabel">Search name, code or category</label>
-        <div class="finput">${I.search}<input id="f-q" name="q" type="search" placeholder="e.g. jeans, 254-SN-02" value="${esc(params.get('q') || '')}"></div>
+        <label for="f-q" class="flabel">Search these bales</label>
+        <div class="finput">${I.search}<input id="f-q" name="q" type="search" placeholder="Name or code" value="${esc(params.get('q') || '')}"></div>
       </div>
       ${!o.lockCategory && cats.length > 1 ? group('Category', cats.map((c) => check('category', c.slug, c.name, base.filter((p) => p.category === c.slug).length)).join('')) : ''}
+      ${!o.lockCategory && whom.length > 1 ? group('For', whom.map(([k, l]) => check('for', k, l, 0)).join('')) : ''}
+      ${types.length > 1 ? group('Product type', types.map(([k, l]) => check('type', k, l, 0)).join(''), !o.bar && !!o.lockCategory) : ''}
       ${grades.length ? group('Grade', grades.map((g) => check('grade', g, g, base.filter((p) => p.grade === g).length)).join('') + check('grade', '__none', 'Ask us about grade', base.filter((p) => !p.grade).length)) : ''}
       ${priced.length ? group('Price (KSh)', `
         <div class="frange">
@@ -91,27 +117,28 @@ export function mountCatalogue(root, o) {
       ${group('More', check('video', '1', 'Has a bale video', base.filter((p) => p.video).length) + check('new', '1', 'New arrivals (last 30 days)', base.filter(isNew).length))}
       <button type="reset" class="btn btn--ghost btn--block">Reset filters</button>
     </form>
-    <div class="catalog__filters-foot only-mobile"><button type="button" class="btn btn--dark btn--block" data-filters-close>Show matching bales</button></div>
+    <div class="catalog__filters-foot only-mobile"><button type="button" class="btn btn--ghost" data-reset>Reset filters</button><button type="button" class="btn btn--dark" data-filters-close>Apply filters</button></div>
   </div>
   <div class="catalog__main">
     <div class="catalog__bar">
-      <h2 class="catalog__title">${esc(o.title || 'Bales')}</h2>
-      <p class="catalog__count sr-only" aria-live="polite"><span data-count>0</span> <span data-count-word>bales</span> found</p>
+      <${o.heading || 'h2'} class="catalog__title">${esc(o.title || 'Bales')}</${o.heading || 'h2'}>
+      <p class="catalog__count" aria-live="polite"><span data-count>0</span> <span data-count-word>bales</span> found</p>
       <label class="sort"><span>Sort by</span>
         <select name="sort" form="filters" aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select>
       </label>
     </div>
+  <div class="fab" data-fab>
+    <label class="fab__sort">Sort by ${I.sort}<select data-sort-m aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select></label>
+    <button type="button" data-filters-open aria-controls="filters-panel">Filter ${I.filter}<span class="count count--inline" data-filter-n hidden></span></button>
+  </div>
     <div class="quick" role="group" aria-label="Quick filters">${quick.map(([n, v, l]) => `<button type="button" class="quick__b" data-quick="${n}" data-v="${esc(v)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
     <div class="catalog__chips" data-chips hidden></div>
     <div class="grid grid--catalog" data-grid></div>
     <div class="more" data-more hidden></div>
   </div>
-  <div class="fab" data-fab>
-    <label class="fab__sort">Sort by ${I.sort}<select data-sort-m aria-label="Sort bales">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('')}</select></label>
-    <button type="button" data-filters-open aria-controls="filters-panel">Filter ${I.filter}<span class="count count--inline" data-filter-n hidden></span></button>
-  </div>
 </div>`;
 
+  const HOME = o.defaultSort || 'newest';
   const form = qs('#filters', root);
   const grid = qs('[data-grid]', root);
   const sortSel = qs('select[name="sort"]', root);
@@ -119,18 +146,30 @@ export function mountCatalogue(root, o) {
   const sortM = qs('[data-sort-m]', root);
 
   // Initial state from URL (category, sort, new, video).
-  sortSel.value = params.get('sort') && SORTS[params.get('sort')] ? params.get('sort') : o.defaultSort || 'newest';
+  sortSel.value = params.get('sort') && SORTS[params.get('sort')] ? params.get('sort') : params.get('q') ? 'relevance' : HOME;
   params.getAll('category').forEach((c) => { const el = qs(`input[name="category"][value="${CSS.escape(c)}"]`, form); el && (el.checked = true); });
-  ['grade', 'origin', 'avail'].forEach((k) => params.getAll(k).forEach((v) => { const el = qs(`input[name="${k}"][value="${CSS.escape(v)}"]`, form); el && (el.checked = true); }));
+  ['grade', 'origin', 'avail', 'type', 'for'].forEach((k) => params.getAll(k).forEach((v) => { const el = qs(`input[name="${k}"][value="${CSS.escape(v)}"]`, form); el && (el.checked = true); }));
   ['video', 'new', 'priced'].forEach((k) => { if (params.get(k)) { const el = qs(`input[name="${k}"]`, form); el && (el.checked = true); } });
   ['min', 'max'].forEach((k) => { if (/^\d+$/.test(params.get(k) || '') && form[k]) form[k].value = params.get(k); });
 
+  // "Best match" belongs to a search: it appears with one and leaves with it.
+  let hadQ = null;
+  function matchSort(q) {
+    if (!!q === hadQ) return;
+    if (hadQ !== null) sortSel.value = q ? 'relevance' : sortSel.value === 'relevance' ? HOME : sortSel.value;
+    hadQ = !!q;
+    [sortSel, sortM].forEach((sel) => { const x = qs('option[value="relevance"]', sel); x.hidden = x.disabled = !q; });
+  }
+
   function state() {
+    matchSort((form.q.value || '').trim());
     const fd = new FormData(form);
     return {
       q: (fd.get('q') || '').trim(),
       category: fd.getAll('category'),
       grade: fd.getAll('grade'),
+      type: fd.getAll('type'),
+      whom: fd.getAll('for'),
       min: fd.get('min') ? Number(fd.get('min')) : null,
       max: fd.get('max') ? Number(fd.get('max')) : null,
       priced: fd.get('priced') === '1',
@@ -160,6 +199,8 @@ export function mountCatalogue(root, o) {
       q: (p) => matchesQuery(p, s.q),
       category: (p) => !s.category.length || s.category.includes(p.category),
       grade: (p) => !s.grade.length || s.grade.includes(p.grade || '__none'),
+      type: (p) => !s.type.length || typesOf(p).some((k) => s.type.includes(k)),
+      for: (p) => !s.whom.length || s.whom.includes(forWhom(p)),
       price: (p) => !priceActive || (low(p) != null && (s.min == null || high(p) >= s.min) && (s.max == null || low(p) <= s.max)),
       priced: (p) => !s.priced || low(p) != null,
       origin: (p) => !s.origin.length || s.origin.includes(p.origin),
@@ -170,6 +211,8 @@ export function mountCatalogue(root, o) {
     const has = {
       category: (p, v) => p.category === v,
       grade: (p, v) => (p.grade || '__none') === v,
+      type: (p, v) => typesOf(p).includes(v),
+      for: (p, v) => forWhom(p) === v,
       origin: (p, v) => p.origin === v,
       avail: (p, v) => p.availability === v,
       priced: (p) => low(p) != null,
@@ -190,7 +233,7 @@ export function mountCatalogue(root, o) {
     });
     sortM.value = s.sort;
     let list = base.filter((p) => passes(p));
-    list = list.sort(SORTS[s.sort].fn);
+    list = list.sort((a, b) => SORTS[s.sort].fn(a, b, s.q));
 
     qs('[data-count]', root).textContent = list.length;
     qs('[data-count-word]', root).textContent = list.length === 1 ? 'bale' : 'bales';
@@ -199,6 +242,8 @@ export function mountCatalogue(root, o) {
     const chips = [];
     if (s.q) chips.push(['q', '', `“${s.q}”`]);
     s.category.forEach((c) => chips.push(['category', c, categoryBySlug(c).name]));
+    s.whom.forEach((k) => chips.push(['for', k, FOR.find((x) => x[0] === k)[1]]));
+    s.type.forEach((k) => chips.push(['type', k, TYPES.find((x) => x[0] === k)[1]]));
     s.grade.forEach((g) => chips.push(['grade', g, g === '__none' ? 'Ask us about grade' : g]));
     if (priceActive) chips.push(['price', '', `${s.min != null ? ksh(s.min) : 'Any'} – ${s.max != null ? ksh(s.max) : 'any'}`]);
     if (s.priced) chips.push(['priced', '1', 'Has price']);
@@ -208,7 +253,6 @@ export function mountCatalogue(root, o) {
     if (s.isnew) chips.push(['new', '1', 'New']);
     const chipBox = qs('[data-chips]', root);
     chipBox.hidden = !chips.length;
-    qs('.catalog__count', root).classList.toggle('sr-only', !chips.length);
     chipBox.innerHTML = chips
       .map(([n, v, l]) => `<button type="button" class="chip" data-chip="${n}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ${I.close}</button>`)
       .join('') + (chips.length ? '<button type="button" class="chip chip--clear" data-reset>Clear all</button>' : '');
@@ -218,12 +262,12 @@ export function mountCatalogue(root, o) {
 
     shown = PAGE;
     current = list;
-    banded = !chips.length && s.sort === (o.defaultSort || 'newest');
+    banded = !chips.length && s.sort === HOME;
     grid.innerHTML = list.length
       ? cards(0)
       : `<div class="empty empty--wide"><div class="empty__art">${I.search}</div>
           <p><strong>${o.emptyText || 'No bales match these filters.'}</strong></p>
-          <p>New stock reaches our Gikomba store regularly. Tell us what you are looking for and our team will help.</p>
+          <p>Tell us what you want to sell and we will help you find it.</p>
           <div class="empty__actions">${base.length ? '<button type="button" class="btn btn--ghost" data-reset>Reset filters</button>' : '<a class="btn btn--ghost" href="shop.html">See all bales</a>'}
           <a class="btn btn--wa" target="_blank" rel="noopener" href="${generalLink(`Hello 254 Mitumba Bales, I am looking for ${s.q || (o.lockCategory ? categoryBySlug(o.lockCategory).name.toLowerCase() : 'a bale')}. What do you have?`)}">${I.whatsapp} Ask on WhatsApp</a></div></div>`;
 
@@ -231,17 +275,20 @@ export function mountCatalogue(root, o) {
 
     // Reflect the main state in the URL so results can be shared.
     const u = new URL(location.href);
-    ['q', 'category', 'sort', 'video', 'new', 'grade', 'origin', 'avail', 'priced', 'min', 'max'].forEach((k) => u.searchParams.delete(k));
+    ['q', 'category', 'sort', 'video', 'new', 'grade', 'origin', 'avail', 'priced', 'min', 'max', 'type', 'for'].forEach((k) => u.searchParams.delete(k));
     if (s.q) u.searchParams.set('q', s.q);
     if (!o.lockCategory) s.category.forEach((c) => u.searchParams.append('category', c));
-    if (s.sort !== (o.defaultSort || 'newest')) u.searchParams.set('sort', s.sort);
+    if (s.sort !== (s.q ? 'relevance' : HOME)) u.searchParams.set('sort', s.sort);
     if (s.video) u.searchParams.set('video', '1');
     if (s.isnew) u.searchParams.set('new', '1');
     ['grade', 'origin', 'avail'].forEach((k) => s[k].forEach((v) => u.searchParams.append(k, v)));
+    s.type.forEach((v) => u.searchParams.append('type', v));
+    s.whom.forEach((v) => u.searchParams.append('for', v));
     if (s.priced) u.searchParams.set('priced', '1');
     if (s.min != null) u.searchParams.set('min', s.min);
     if (s.max != null) u.searchParams.set('max', s.max);
     history.replaceState(null, '', u);
+    o.onChange?.(s);
     return list.length;
   }
 
@@ -249,7 +296,7 @@ export function mountCatalogue(root, o) {
   form.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 120); });
   form.addEventListener('change', apply);
   form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('reset', () => setTimeout(() => { form.q.value = ''; sortSel.value = o.defaultSort || 'newest'; announce(`Filters reset. ${apply()} bales.`); }));
+  form.addEventListener('reset', () => setTimeout(() => { form.q.value = ''; sortSel.value = HOME; announce(`Filters reset. ${apply()} bales.`); }));
   sortSel.addEventListener('change', apply);
   sortM.addEventListener('change', () => { sortSel.value = sortM.value; apply(); });
 
@@ -287,14 +334,17 @@ export function mountCatalogue(root, o) {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { panel.classList.remove('is-open'); document.body.classList.remove('no-scroll'); } });
 
+  if (o.bar) document.addEventListener('click', (e) => qsa('.fgroup[open]', form).forEach((d) => { if (!d.contains(e.target) && !panel.classList.contains('is-open')) d.open = false; }));
+
   // Keep the header search in step when searching from the header while on this page.
   qsa('.search input[name="q"]').forEach((i) => i.closest('form').addEventListener('submit', (e) => { e.preventDefault(); form.q.value = i.value; apply(); grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
 
   apply();
   // Lets a page switch category from outside the filter column (New Arrivals tabs).
   return {
-    setCategory(slug) {
-      qsa('input[name="category"]', form).forEach((el) => (el.checked = el.value === slug));
+    /** One shortcut at a time: a category, or a product type such as denim. */
+    pick(name, value) {
+      qsa('input[name="category"], input[name="type"]', form).forEach((el) => (el.checked = el.name === name && el.value === value));
       return apply();
     },
   };

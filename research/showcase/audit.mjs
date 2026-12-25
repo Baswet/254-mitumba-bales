@@ -1,0 +1,11 @@
+import { PRODUCTS as P } from '../../assets/js/data/catalogue.js';
+import { MEDIA as M } from '../../assets/js/data/media.js';
+import { piecesLabel, priceText } from '../../assets/js/lib/util.js';
+import { writeFileSync } from 'node:fs';
+const rows = P.map((p) => `| ${p.code} | ${p.name} | ${p.category} | ${priceText(p) || 'On request'} | ${piecesLabel(p) || 'Not known'} | ${p.video ? 'Yes' : 'No'} | ${p.images.map((i) => (M[i].stock ? 'example' : 'real')).join(', ')} |`);
+writeFileSync(new URL('./catalogue-audit.md', import.meta.url), `# Catalogue audit\n\n${P.length} bales. "real" = 254's own Facebook photo, "example" = licensed photo labelled Representative.\n\n| Code | Bale | Category | Price | Quantity | Video | Photos |\n|---|---|---|---|---|---|---|\n${rows.join('\n')}\n`);
+const need = P.filter((p) => p.images.every((i) => M[i].stock));
+console.log(P.length, 'priced', P.filter((p) => priceText(p)).length, 'video', P.filter((p) => p.video).length, 'qty', P.filter((p) => piecesLabel(p)).length);
+console.log('need real photos', need.length, need.map((p) => p.name).join('; '));
+console.log('sealed left', P.filter((p) => p.images.some((i) => /^(bales?-|container)/.test(i))).map((p) => p.name));
+console.log('under 2 photos', P.filter((p) => p.images.length < 2).map((p) => p.name));

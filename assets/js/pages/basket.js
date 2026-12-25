@@ -37,7 +37,7 @@ function render() {
           <div class="bline__info">
             <p class="pcard__meta"><span>${esc(cat.name)} · ${esc(p.code)}</span></p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Contents shared on enquiry'}</p>
+            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Ask us for the contents'}</p>
             <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale` : 'Price on request'}</p>
           </div>
           <div class="bline__side">
@@ -55,7 +55,7 @@ function render() {
     <aside class="summary panel" aria-labelledby="sum-title">
       <h2 id="sum-title">Order summary</h2>
       <div class="sumrow"><span>Priced bales</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
-      ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} a price our team will share with you on WhatsApp.</p>` : ''}
+      ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} no price yet. We will send it on WhatsApp.</p>` : ''}
       <p class="note">Collection or delivery is arranged with our team.</p>
       <form class="form" novalidate data-order-form>
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required value="${esc(c.name || '')}"><p class="field__err" id="e-name"></p></div>

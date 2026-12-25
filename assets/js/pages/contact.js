@@ -2,13 +2,12 @@ import { mountLayout } from '../components/layout.js';
 import { pic } from '../components/bale-art.js';
 import { cutout } from '../data/cutouts.js';
 import { createViewer } from '../components/lightbox.js';
-import { openVideo } from '../components/video-modal.js';
 import { VIDEOS } from '../data/videos.js';
 import { MEDIA } from '../data/media.js';
 import { I } from '../components/icons.js';
 import { BUSINESS } from '../data/business.js';
 import { generalLink } from '../lib/whatsapp.js';
-import { qs, qsa, esc, announce, toast } from '../lib/util.js';
+import { qs, qsa, esc, compact, announce, toast } from '../lib/util.js';
 
 mountLayout('contact');
 const L = BUSINESS.location;
@@ -21,19 +20,19 @@ qs('[data-ways]').innerHTML = [
 ]
   .map(([k, v, s, href, ext]) => `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><b>${k}</b><strong>${v}</strong><small>${s}</small></a>`)
   .join('');
-qs('[data-man]').innerHTML = cutout('man-standing', { alt: 'Man in a printed Hawaii shirt from one of our posts' }).replace('loading="lazy"', 'fetchpriority="high"');
+qs('[data-man]').innerHTML = cutout('man-standing', { alt: 'Man in a printed Hawaii shirt' }).replace('loading="lazy"', 'fetchpriority="high"');
 qs('[data-faq]').innerHTML = [
-  ['How do I order a bale?', 'Add bales to your basket or send us the bale code. We confirm the details and the current price on WhatsApp before you pay.'],
-  ['Can I start with one bale?', 'Yes. Many customers begin with a single bale and build from there. Tell us what you plan to sell.'],
+  ['How do I order a bale?', 'Add bales to your basket or send us the bale code. We confirm the price and stock on WhatsApp before you pay.'],
+  ['Can I start with one bale?', 'Yes. Start with one bale and build from there. Tell us what you plan to sell.'],
   ['Do you deliver?', BUSINESS.deliveryNote],
-  ['Can I see a bale before I buy?', 'Most listings carry our own bale video, and you are welcome to visit the store in Gikomba.'],
+  ['Can I see a bale before I buy?', 'Yes. Watch the bale video or visit our store in Gikomba.'],
 ]
   .map(([q, a], n) => `<details name="faq"${n ? '' : ' open'}><summary>${q}<i aria-hidden="true"></i></summary><p>${a}</p></details>`)
   .join('');
 
 /* ---------- 2. message ---------- */
 qs('[data-down]').innerHTML = I.chevron;
-qs('[data-shoe]').innerHTML = cutout('sneakers-blue-hand', { alt: 'Blue high-top sneakers from one of our posts' });
+qs('[data-shoe]').innerHTML = cutout('sneakers-blue-hand', { alt: 'Blue high-top sneakers' });
 qs('[data-wa-icon]').innerHTML = I.whatsapp;
 const validPhone = (v) => /^(?:\+?254|0)(?:7|1)\d{8}$/.test(v.replace(/[\s-]/g, ''));
 const form = qs('[data-contact-form]');
@@ -67,71 +66,77 @@ form.addEventListener('submit', (e) => {
 /* ---------- 3. store ---------- */
 qs('[data-map-link]').href = L.directionsUrl;
 qs('[data-map]').innerHTML = `<iframe src="${L.mapEmbed}" title="Map showing 254 Mitumba Bales in Gikomba, Nairobi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
-qs('[data-store-photo]').innerHTML = pic('bales-wall-colour', { sizes: '(max-width: 760px) 100vw, 30vw' });
+qs('[data-store-photo]').innerHTML = pic('bennar-among-bales', { sizes: '(max-width: 760px) 100vw, 30vw' });
 qs('[data-copy]').addEventListener('click', async (e) => {
   const text = `${BUSINESS.name}, ${L.building}, ${L.market}, ${L.city}`;
   try { await navigator.clipboard.writeText(text); toast('Address copied.'); e.target.textContent = 'Address copied'; }
   catch { toast(text); }
 });
 
-/* ---------- 4. visit ---------- */
-const PILE = [
-  ['bales-stacked-high', 'Bales stacked in the store'],
-  ['container-unloading-team', 'Offloading a container'],
-  ['jeans-sorting-staff', 'Sorting jeans by hand'],
-  ['college-jackets-rail', 'College jackets on the rail'],
-  ['caps-shelf', 'Caps on the shelf'],
+/* ---------- 4. visit: the bale ---------- */
+const LAYERS = [
+  ['jeans-sorting-table', 'Going through the denim', '50% 42%'],
+  ['truck-bales-street', 'A full load arrives', '50% 45%'],
+  ['fleece-rack', 'Fleece on the rail', '50% 40%'],
+  ['dresses-opened-bale', 'Dresses, fresh from the bale', '50% 55%'],
+  ['sneakers-heap-pink', 'Sneakers by the heap', '50% 55%'],
+  ['caps-wall-white', 'Caps on the shelf', '50% 50%'],
 ];
-const photos = [...PILE, ['bales-wall-colour', 'Bales in the store']].map(([name, caption]) => ({ name, caption }));
-const view = createViewer(photos);
-const shot = ([name, cap], n) => `<li><button type="button" data-shot="${n}" aria-label="Open photo: ${cap}">${pic(name, { sizes: '(max-width: 760px) 46vw, 22vw', alt: MEDIA[name].alt })}</button></li>`;
-qs('[data-pile]').innerHTML = shot(PILE[0], 0) + shot(PILE[1], 1)
-  + `<li class="cv__note"><a href="tel:${BUSINESS.phoneTel}"><span>3rd floor</span><span>Room T4</span><u>Call when you reach the market</u></a></li>`
-  + PILE.slice(2).map((p, n) => shot(p, n + 2)).join('');
-qs('[data-pile]').addEventListener('click', (e) => { const b = e.target.closest('[data-shot]'); if (b) view(Number(b.dataset.shot)); });
-qs('[data-store-photo]').addEventListener('click', () => view(photos.length - 1));
-
-/* ---------- 5. social: each picture is cut into strips so the ribbon bends like paper ---------- */
-const STRIPS = 9;
-const ribbon = qs('[data-ribbon]');
-const seenCover = new Set();
-const clips = VIDEOS.filter((v) => !MEDIA[v.cover].stock && !seenCover.has(v.cover) && seenCover.add(v.cover)).sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 7);
-ribbon.innerHTML = clips.map((v, n) => {
-  const m = MEDIA[v.cover];
-  const w = m.sizes.find((s) => s >= 800) || m.sizes[m.sizes.length - 1];
-  return `<button type="button" data-clip="${n}" aria-label="Play video: ${esc(v.title)}" style="--p:${n - (clips.length - 1) / 2};" data-img="${new URL(`assets/images/${m.dir}/${v.cover}-${w}.webp`, document.baseURI).href}">${Array.from({ length: STRIPS }, (_, s) => `<i style="--s:${s - (STRIPS - 1) / 2};--b:${(s / (STRIPS - 1)) * 100}%"></i>`).join('')}</button>`;
-}).join('');
-// pictures load when the ribbon comes near the screen
-new IntersectionObserver((en, io) => {
-  if (!en.some((x) => x.isIntersecting)) return;
-  io.disconnect();
-  qsa('[data-img]', ribbon).forEach((b) => b.style.setProperty('--img', `url("${b.dataset.img}")`));
-}, { rootMargin: '700px' }).observe(ribbon);
-// drag or swipe to turn it; keyboard focus brings a picture to the middle
-const PITCH = 9.55, LIMIT = ((clips.length - 1) / 2) * PITCH;
-let turn = 0, from = null, moved = 0;
-const setTurn = (t) => { turn = Math.max(-LIMIT, Math.min(LIMIT, t)); ribbon.style.setProperty('--turn', turn); };
-ribbon.addEventListener('pointerdown', (e) => { from = { x: e.clientX, turn }; moved = 0; });
-addEventListener('pointermove', (e) => {
-  if (!from) return;
-  const d = e.clientX - from.x;
-  moved = Math.max(moved, Math.abs(d));
-  if (moved > 6) { ribbon.classList.add('is-drag'); setTurn(from.turn + (d / ribbon.clientWidth) * (ribbon.clientWidth < 760 ? 13 : 28)); }
+const view = createViewer([...LAYERS, ['bennar-among-bales', 'In the store']].map(([name, caption]) => ({ name, caption })));
+const bale = qs('[data-bale]');
+bale.innerHTML = `<div class="dv__stack">${LAYERS.map(([n, cap, at], i) => `<button type="button" data-layer="${i}" class="${i === 3 ? 'is-on' : ''}" aria-label="Open photo: ${cap}" style="--at:${at}">${pic(n, { sizes: '(max-width: 760px) 100vw, 56vw', alt: '' })}<span>${cap}</span></button>`).join('')}</div>
+  <i class="dv__strap" aria-hidden="true"></i><i class="dv__strap dv__strap--cut" aria-hidden="true"><b></b><b></b></i>
+  <a class="dv__tag" href="${L.directionsUrl}" target="_blank" rel="noopener"><strong>3rd Floor<br>Room T4</strong><span>Platinum 7 Building<br>${L.market}, ${L.city}</span><u>Get directions</u></a>`;
+const layers = qsa('[data-layer]', bale);
+const openLayer = (b) => layers.forEach((x) => x.classList.toggle('is-on', x === b));
+bale.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-layer]'); if (b && e.pointerType === 'mouse') openLayer(b); });
+bale.addEventListener('focusin', (e) => { const b = e.target.closest('[data-layer]'); if (b?.matches(':focus-visible')) openLayer(b); });
+// first tap opens a layer, a tap on the open layer shows the whole photograph
+bale.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-layer]');
+  if (b) b.classList.contains('is-on') ? view(Number(b.dataset.layer)) : openLayer(b);
 });
-const drop = () => { from = null; ribbon.classList.remove('is-drag'); };
-addEventListener('pointerup', drop);
-addEventListener('pointercancel', drop);
-ribbon.addEventListener('focusin', (e) => { const b = e.target.closest('[data-clip]'); if (b && b.matches(':focus-visible')) { setTurn((clips.length - 1 - 2 * b.dataset.clip) / 2 * PITCH); ribbon.scrollLeft = 0; } });
-ribbon.addEventListener('click', (e) => { if (moved > 6) return; const b = e.target.closest('[data-clip]'); if (b) openVideo(clips[Number(b.dataset.clip)].id, clips); });
+new IntersectionObserver((en, io) => { if (en.some((x) => x.isIntersecting)) { bale.classList.add('is-cut'); io.disconnect(); } }, { threshold: 0.45 }).observe(bale);
+qs('[data-store-photo]').addEventListener('click', () => view(LAYERS.length));
+
+/* ---------- 5. social: one player. A picture in the strip changes what it plays ---------- */
+const used = new Set();
+const clips = VIDEOS.filter((v) => !MEDIA[v.cover].stock && !used.has(v.cover) && used.add(v.cover)).sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10);
+const screen = qs('[data-screen]'), film = qs('[data-strip]');
+let clip = Math.max(0, clips.findIndex((v) => v.cover === 'leather-jackets-tan'));
+const post = (v) => `${BUSINESS.social.tiktok.url}/video/${v.id}`;
+function poster(focus) {
+  const v = clips[clip];
+  screen.className = 'fb__screen';
+  screen.innerHTML = `<button type="button" class="fb__poster" data-play aria-label="Play video: ${esc(v.title)}">${pic(v.cover, { sizes: '(max-width: 760px) 74vw, 380px', alt: '' })}<span class="fb__play">${I.play}</span><span class="fb__cap"><b>${esc(v.title)}</b>${v.views ? `${compact(v.views)} views on TikTok` : 'Play video'}</span></button>`;
+  if (focus) qs('[data-play]', screen).focus({ preventScroll: true });
+}
+// TikTok's own player, loaded only after a press, so sound never starts by itself.
+function play() {
+  const v = clips[clip];
+  screen.className = 'fb__screen is-playing';
+  screen.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0&description=0" title="TikTok video: ${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><div class="fb__bar"><a href="${post(v)}" target="_blank" rel="noopener">Open on TikTok</a><button type="button" data-stop>${I.close} Close</button></div>`;
+  qs('[data-stop]', screen).focus({ preventScroll: true });
+  announce(`Playing ${v.title}`);
+}
+const mark = () => qsa('button', film).forEach((b, i) => (b.hidden = i === clip)); // the one in the player leaves the strip
+film.innerHTML = clips.map((v, i) => `<button type="button" data-clip="${i}" aria-label="Play video: ${esc(v.title)}">${pic(v.cover, { sizes: '(max-width: 760px) 44vw, 300px', alt: '' })}<span>${I.play}${esc(v.title)}</span></button>`).join('');
+poster(); mark();
+screen.addEventListener('click', (e) => { if (e.target.closest('[data-play]')) play(); else if (e.target.closest('[data-stop]')) poster(true); });
+screen.addEventListener('keydown', (e) => { if (e.key === 'Escape' && screen.classList.contains('is-playing')) poster(true); });
+film.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-clip]');
+  if (!b) return;
+  clip = Number(b.dataset.clip); mark(); play();
+  screen.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+});
+// a video left behind stops talking
+new IntersectionObserver(([x]) => { if (!x.isIntersecting) qs('iframe', screen)?.contentWindow.postMessage({ type: 'pause', 'x-tiktok-player': true }, 'https://www.tiktok.com'); }).observe(screen);
+
 const S = BUSINESS.social;
 qs('[data-social]').innerHTML = [
   ['TikTok', I.tiktok, S.tiktok, `${BUSINESS.tiktokStats.followers} followers`],
   ['Facebook', I.facebook, S.facebook, `${S.facebook.followers} followers`],
-  ['Instagram', I.instagram, S.instagram, 'New stock in pictures'],
-].map(([k, icon, o, s]) => `<a href="${o.url}" target="_blank" rel="noopener" aria-label="${k}, ${o.handle}">${icon}<span><b>${k}</b><small>${s}</small></span></a>`).join('');
-qs('[data-social-note]').textContent = `Tap a picture to play our bale video. Followers read from our pages on ${BUSINESS.tiktokStats.asOf}.`;
-
-/* ---------- 6. last word ---------- */
-qs('[data-end-photo]').innerHTML = pic('container-full-of-bales', { sizes: '100vw', alt: '' });
-qs('[data-arrow]').innerHTML = I.arrow;
-qsa('[data-wa]').forEach((a) => (a.href = generalLink(`Hello ${BUSINESS.name}, I would like to talk about a bale.`)));
+  ['Instagram', I.instagram, S.instagram, 'New stock photos'],
+].map(([k, icon, o, s]) => `<a href="${o.url}" target="_blank" rel="noopener" aria-label="${k}, ${o.handle}, ${s}">${icon}<b>${k}</b><span>${s}</span></a>`).join('');
+qs('[data-social-note]').textContent = `Followers on ${BUSINESS.tiktokStats.asOf}.`;

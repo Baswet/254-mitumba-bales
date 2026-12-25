@@ -31,10 +31,12 @@ export const hasPhotos = (p) => Array.isArray(p.images) && p.images.length > 0;
 // representative photos. LABEL is what visitors read beside each one.
 export const photoKind = (n) => (MEDIA[n].stock ? 'rep' : /^(bales?-|container)/.test(n) ? 'store' : 'own');
 export const LABEL = {
-  own: ['', 'From our own posts. The mix of styles and colours varies from bale to bale.'],
-  store: ['Store photo', 'A photo of bales in our store, not this exact one.'],
-  rep: ['Representative', 'Representative product image. Actual bale contents may vary.'],
+  own: ['', 'Styles and colours vary from bale to bale.'],
+  store: ['Store photo', 'Bales in our store, not this exact one.'],
+  rep: ['Representative', 'Example photo. The clothes in your bale will differ.'],
 };
+/** The photographer's credit, for licences that ask for one. */
+export const photoCredit = (n) => { const c = MEDIA[n].credit; return c ? ` Photo: <a href="${c[3]}" target="_blank" rel="noopener">${c[0]}</a>, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]}</a>.` : ''; };
 export const photoTag = (n) => (LABEL[photoKind(n)][0] ? `<span class="tag">${LABEL[photoKind(n)][0]}</span>` : '');
 export const ownFirst = (a, b) => (photoKind(coverName(b)) === 'own') - (photoKind(coverName(a)) === 'own');
 

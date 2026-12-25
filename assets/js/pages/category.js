@@ -1,8 +1,9 @@
 import { mountLayout } from '../components/layout.js';
 import { mountCatalogue } from '../components/catalogue-view.js';
-import { renderCatStrip, renderHeroArt, setMeta } from '../components/page-bits.js';
+import { renderHeroArt, setMeta } from '../components/page-bits.js';
 import { PRODUCTS } from '../data/catalogue.js';
 import { categoryBySlug } from '../data/categories.js';
+import { categoryTiles } from '../components/collection.js';
 import { quickLinks } from '../components/category-board.js';
 import { qs } from '../lib/util.js';
 
@@ -21,7 +22,7 @@ function showCategory(cat) {
   // The category cover plus one of its own bale photos when there is one.
   const photos = [cat.cover, ...PRODUCTS.filter((p) => p.category === cat.slug).flatMap((p) => p.images)].filter((n, i, a) => a.indexOf(n) === i).slice(0, 2);
   renderHeroArt(qs('[data-cat-icon]'), photos);
-  renderCatStrip(qs('[data-cat-strip]'), cat.slug);
+  qs('[data-cat-strip]').innerHTML = categoryTiles(cat.slug);
 
   const count = PRODUCTS.filter((p) => p.category === cat.slug).length;
   setMeta(`${cat.name} Mitumba Bales | 254 Mitumba Bales, Gikomba`, `${cat.blurb} Wholesale ${cat.name.toLowerCase()} mitumba bales from 254 Mitumba Bales in Gikomba, Nairobi.`);
@@ -29,7 +30,6 @@ function showCategory(cat) {
   mountCatalogue(qs('[data-catalogue]'), {
     products: PRODUCTS,
     lockCategory: cat.slug,
-    defaultSort: 'featured',
     title: cat.name,
     emptyText: count ? 'No bales match these filters.' : `Ask our team about ${cat.name.toLowerCase()} bales.`,
   });
@@ -40,8 +40,8 @@ function showUnknown() {
   qs('[data-cat-name]').textContent = 'Category not found';
   qs('[data-cat-title]').textContent = 'We can’t find that category';
   qs('[data-cat-blurb]').textContent = `Choose a category below, or look through every bale.`;
-  renderHeroArt(qs('[data-cat-icon]'), ['bales-wall-colour']);
-  renderCatStrip(qs('[data-cat-strip]'));
+  renderHeroArt(qs('[data-cat-icon]'), ['sneakers-heap-red']);
+  qs('[data-cat-strip]').innerHTML = categoryTiles();
   setMeta('Category not found | 254 Mitumba Bales, Gikomba', 'This category does not exist. See every wholesale mitumba bale from 254 Mitumba Bales in Gikomba, Nairobi.');
-  mountCatalogue(qs('[data-catalogue]'), { products: PRODUCTS, defaultSort: 'featured', title: 'All mitumba bales' });
+  mountCatalogue(qs('[data-catalogue]'), { products: PRODUCTS, title: 'All mitumba bales' });
 }

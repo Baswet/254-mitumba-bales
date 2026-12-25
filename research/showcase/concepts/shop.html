@@ -1,0 +1,17 @@
+<!doctype html><base href="/"><meta charset="utf-8"><link rel="stylesheet" href="assets/css/styles.css"><style>
+body{margin:0;background:#faf5ef;font-family:var(--font)}#r{width:1300px;margin:0 auto;padding:30px 0}h2{font-stretch:62%;font-weight:850;line-height:.9;margin:0;font-size:60px}
+.p{display:flex;gap:8px;margin:14px 0}.p b{padding:10px 18px;border-radius:8px;background:#fff}.p b:first-child{background:#17120f;color:#fff}.k{background:#fff;border-radius:8px;overflow:hidden;font-size:15px}.k img{width:100%;object-fit:cover;display:block}.k div{padding:10px 12px}.k strong{display:block;font-size:21px;margin-top:4px}.g{display:grid;gap:12px}
+</style><div id="r"></div><script type="module">
+import {PRODUCTS as P} from '/assets/js/data/catalogue.js';import {MEDIA as M} from '/assets/js/data/media.js';
+const im=(n,s)=>`<img src="assets/images/${M[n].dir}/${n}-800.webp" style="${s||''}">`,id=i=>P.find(p=>p.id.startsWith(i));
+const card=(p,h,x='')=>`<div class="k" style="${x}">${im(p.images[0],`height:${h}px`)}<div>${p.name}<strong>${p.price?'KSh '+p.price.toLocaleString():'Ask for price'}</strong></div></div>`;
+const S=['unisex-designer','premium-leather','college','creme-ladies-jeans','super-premium-dresses','sneakers-bale','hawaii'].map(i=>id(i)||P[3]);const N=[...P].sort((a,b)=>b.postedAt.localeCompare(a.postedAt));
+const pills=l=>`<div class="p">${l.map(x=>`<b>${x}</b>`).join('')}</div>`,C=['All','Ladies','Men','Jackets','Shoes','Kids','Bags'];
+const V={
+s1:()=>`<h2>Find your next bestseller</h2>${pills(C)}<div class="g" style="grid-template-columns:400px 1fr"><div class="k" style="background:#f7451f">${im(S[1].images[0],'height:430px')}<div><h2 style="font-size:40px">${S[1].name}</h2><strong>KSh ${S[1].price?.toLocaleString()}</strong></div></div><div class="g" style="grid-template-columns:repeat(4,1fr)">${N.slice(0,8).map(p=>card(p,168)).join('')}</div></div>`,
+s2:()=>`<div style="background:#f7451f;border-radius:12px;padding:18px"><h2>Find your next bestseller</h2>${pills(C)}<div class="g" style="grid-template-columns:repeat(6,1fr)">${S.slice(0,6).map(p=>card(p,260)).join('')}</div></div>`,
+s3:()=>`<h2>Find your next bestseller</h2>${pills(C)}<div class="g" style="grid-template-columns:repeat(4,1fr)">${S.map((p,i)=>`<div style="position:relative;${i==0?'grid-area:span 2/span 2':''}">${im(p.images[0],`width:100%;height:${i?250:512}px;object-fit:cover`)}<b style="position:absolute;left:0;bottom:0;background:#fba53e;padding:8px 12px">${p.name}<br>KSh ${p.price?.toLocaleString()}</b></div>`).join('')}</div>`,
+n1:()=>`<h2>New arrivals</h2><p style="margin:8px 0">Fresh wholesale fashion. Discover the latest bales for your next stocking trip.</p>${pills(['All bales',...C.slice(1),'Dresses','Denim'])}<div class="g" style="grid-template-columns:repeat(5,1fr)">${N.slice(0,15).map(p=>card(p,250)).join('')}</div>`,
+n2:()=>`<h2 style="font-size:120px">New arrivals</h2><div class="g" style="grid-template-columns:repeat(3,1fr);margin-top:20px">${N.slice(0,6).map(p=>card(p,460)).join('')}</div>`,
+n3:()=>`<h2>New arrivals</h2>${['outerwear','shoes','kids'].map((c,i)=>`<div style="background:${['#2a1610','#fba53e','#ffeccd'][i]};border-radius:12px;padding:14px;margin-top:14px"><h2 style="font-size:36px;color:${i?'#17120f':'#fff'};margin-bottom:10px">${['Jackets','Shoes','Kids'][i]}</h2><div class="g" style="grid-template-columns:repeat(5,1fr)">${N.filter(p=>p.category==c).slice(0,5).map(p=>card(p,180)).join('')}</div></div>`).join('')}`};
+r.innerHTML=V[location.hash.slice(1)]()</script>

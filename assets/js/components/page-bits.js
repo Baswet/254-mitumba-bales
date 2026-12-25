@@ -1,14 +1,6 @@
-import { CATEGORIES } from '../data/categories.js';
 import { MEDIA } from '../data/media.js';
 import { pic } from './bale-art.js';
-import { esc, categoryUrl, qs } from '../lib/util.js';
-
-/** Row of category links with a small photo. */
-export function renderCatStrip(el, active) {
-  if (!el) return;
-  el.innerHTML = `<a href="shop.html" ${!active ? 'aria-current="page"' : ''}>${pic('bales-wall-colour', { sizes: '64px', alt: '' })}<span>All bales</span></a>` +
-    CATEGORIES.map((c) => `<a href="${categoryUrl(c.slug)}" ${active === c.slug ? 'aria-current="page"' : ''}>${pic(c.cover, { sizes: '64px', alt: '' })}<span>${esc(c.name)}</span></a>`).join('');
-}
+import { qs } from '../lib/util.js';
 
 /** Edge-to-edge photos on the right of a page heading. */
 export function renderHeroArt(el, names) {

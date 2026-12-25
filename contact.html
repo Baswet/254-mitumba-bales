@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/market.css">
   <link rel="stylesheet" href="assets/css/contact.css">
   <script defer src="assets/js/dist/contact.js"></script>
 </head>
@@ -70,7 +71,7 @@
           <h3>Platinum 7 Building</h3>
           <p class="cs__room">3rd Floor, Room T4</p>
           <i aria-hidden="true"></i>
-          <p>Head for Gikomba Market, find Platinum 7 and come up to the third floor. The pin on the map is our own Google Maps listing. Call when you arrive and we will guide you to the door.</p>
+          <p>Head for Gikomba Market, find Platinum 7 and come up to the third floor. Call when you arrive and we will guide you to the door.</p>
           <button type="button" class="cs__copy" data-copy>Copy the address</button>
         </div>
         <a class="cs__go" data-map-link target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gikomba+Market,+Nairobi">Get directions</a>
@@ -80,31 +81,26 @@
     </div>
   </section>
 
-  <!-- 4. VISIT US: photographs dropped on the table -->
-  <section class="cv" aria-labelledby="visit-title">
-    <div class="cv__in">
-      <h2 id="visit-title">Drop by and see<br>the bales yourself.</h2>
-      <p>Walk between the stacks, see the straps and labels up close and talk through your order with the people who sort it. Every photograph here is from our own posts. Call before you travel so the team can expect you.</p>
-      <ul class="cv__pile" data-pile></ul>
+  <!-- 4. VISIT US: a bale made of our own photographs. A strap drops as it comes into view; each layer opens up -->
+  <section class="dv" aria-labelledby="visit-title">
+    <div class="dv__in">
+      <div class="dv__copy">
+        <h2 id="visit-title">Drop by and see the bales yourself.</h2>
+        <p>Walk between the stacks, check the pieces up close and talk through your order with the people who sort it.</p>
+        <a class="dv__call" href="tel:+254716362516"><small>Call when you reach the market</small><strong>0716 362 516</strong></a>
+      </div>
+      <div class="dv__bale" data-bale></div>
     </div>
   </section>
 
-  <!-- 5. SOCIAL: a bent ribbon of our own videos -->
-  <section class="cn" aria-labelledby="social-title">
-    <p class="cn__eye">Follow the bales</p>
-    <h2 id="social-title">Let’s connect</h2>
-    <div class="cn__ribbon" data-ribbon></div>
-    <div class="cn__bar" data-social></div>
-    <p class="cn__note" data-social-note></p>
-  </section>
-
-  <!-- 6. LAST WORD -->
-  <section class="ce" aria-label="Start a WhatsApp chat">
-    <div class="ce__card">
-      <div class="ce__photo" data-end-photo></div>
-      <p class="ce__big">Let’s talk</p>
-      <a class="ce__btn" data-wa target="_blank" rel="noopener" href="https://wa.me/254716362516">Start on WhatsApp<span data-arrow></span></a>
+  <!-- 5. SOCIAL: the player overlaps the section above, the film strip runs into the footer below -->
+  <section class="fb" aria-labelledby="social-title">
+    <div class="fb__in">
+      <h2 id="social-title">Follow<br>the bales</h2>
+      <div class="fb__links"><p>Let’s connect</p><div data-social></div><small data-social-note></small></div>
+      <div class="fb__screen" data-screen></div>
     </div>
+    <div class="fb__strip" data-strip role="group" aria-label="More bale videos"></div>
   </section>
 </main>
 </body>

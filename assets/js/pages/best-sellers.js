@@ -5,7 +5,7 @@ import { PRODUCTS } from '../data/catalogue.js';
 import { qs, compact } from '../lib/util.js';
 
 mountLayout('best');
-renderHeroArt(qs('[data-hero-art]'), ['sneakers-pile', 'bales-stacked-high']);
+renderHeroArt(qs('[data-hero-art]'), ['sneakers-pile', 'hawaii-shirts-rack-2']);
 
 const ranked = PRODUCTS.filter((p) => p.published !== false && p.video?.views).sort((a, b) => b.video.views - a.video.views);
 qs('[data-rank]').innerHTML = ranked

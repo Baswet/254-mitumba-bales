@@ -17,6 +17,13 @@ WIDTHS = (400, 800, 1440)
 
 # name, folder, source id, alt text, crop (left, top, right, bottom as fractions) or None
 CLIENT = [
+ ('bennar-beside-bale','warehouse','792564152885528','Bennar of 254 Mitumba Bales seated beside a clear bale with the clothes showing inside',None),
+ ('bennar-among-bales','warehouse','471264898348790','Bennar of 254 Mitumba Bales sitting among stacked bales',None),
+ ('truck-bales-street','warehouse','1595496299258972','Container truck full of bales on a street in Gikomba',None),
+ ('dresses-opened-bale','products','1508359081306028','Opened bale of printed dresses with the straps still across it',None),
+ ('sneakers-heap-pink','products','1534356398706296','Heap of pink, lilac and blue sneakers',None),
+ ('sneakers-heap-red','products','1534355615373041','Red, yellow and blue running shoes piled together',None),
+ ('caps-wall-white','gallery','1504968051645131','White cap held up in front of shelves of caps',None),
  ('bales-boys-tshirts-stack','warehouse','1487838370024766','Stacked bales of boys\u2019 T-shirts wrapped in clear plastic',None),
  ('container-full-of-bales','warehouse','1477674201041183','Open shipping container packed to the roof with bales',(0,.235,1,.885)),
  ('bales-wall-colour','warehouse','1487838350024768','Wall of colourful mitumba bales',None),
@@ -141,11 +148,16 @@ STOCK = [
  ('shirts-cotton-rail','products','https://unsplash.com/photos/NPPNHZK1U0s','Rail of men\u2019s cotton shirts in blue, white and stripes','@waldemarbrandt67w'),
  ('hoodie-grey-back','products','https://unsplash.com/photos/epSAr5fRNAs','Back of a grey printed hoodie','@josefholz'),
 ]
-STOCK_CROP = {'backpack-wall': (0, 0, 1, .44)}
+STOCK.append(('bodysuit-white-puff','products','https://commons.wikimedia.org/wiki/File:Folk_like_shirt_bodysuit_with_short_puffed_sleeves_in_white.jpg','White bodysuit with short puffed sleeves','Tobias ToMar Maier'))
+# Licences that ask for a visible credit. Everything else in STOCK is under the Unsplash License.
+CREDIT = {'bodysuit-white-puff': ('CC BY-SA 3.0, cropped', 'https://creativecommons.org/licenses/by-sa/3.0/')}
+STOCK_CROP = {'backpack-wall': (0, 0, 1, .44), 'bodysuit-white-puff': (0, .05, 1, .66)}
 
 
 # Background taken away by hand from our own photos above. The .webp files are the originals.
-CUTOUTS = ['sneakers-blue-hand', 'kids-jeans-pink', 'sneakers-maroon-hand', 'kids-sneakers-pink']
+CUTOUTS = {n: n for n in ['sneakers-blue-hand', 'kids-jeans-pink', 'sneakers-maroon-hand', 'kids-sneakers-pink']}
+# cut-outs for the banners (data/banners.js): file -> the photo it was cut from
+CUTOUTS.update({'ad-sneakers-pastel': 'sneakers-pastel', 'ad-sneakers-blue': 'sneakers-blue-black', 'ad-kids-lilac': 'kids-sneakers-lilac', 'ad-kids-purple': 'kids-sneakers-purple', 'ad-jacket-green': 'college-jacket-green', 'ad-jacket-orange': 'denim-jackets-orange', 'ad-kids-jeans': 'kids-jeans-light', 'ad-jeans-blue': 'jeans-blue-hanging', 'ad-bale': 'bale-fleece-pajamas'})
 
 
 def used_in(name):
@@ -176,22 +188,22 @@ def main():
         out = os.path.join(ROOT, 'assets/images', folder)
         os.makedirs(out, exist_ok=True)
         sizes = []
-        for w in (400, 800, im.width) if im.mode == 'RGBA' else WIDTHS:
+        for w in (400, 800, im.width) if im.mode == 'RGBA' or name == 'bennar-beside-bale' else WIDTHS:
             if w > im.width:
                 continue
             p = os.path.join(out, f'{name}-{w}.webp')
             if not os.path.exists(p):
                 im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(p, quality=70 if w > 400 else 72, method=5)
             sizes.append(w)
-        media[name] = {'dir': folder, 'w': im.width, 'h': im.height, 'sizes': sizes, 'alt': alt, **({'stock': owner} if kind == 'stock' else {})}
+        media[name] = {'dir': folder, 'w': im.width, 'h': im.height, 'sizes': sizes, 'alt': alt, **({'stock': owner} if kind == 'stock' else {}), **({'credit': [owner, *CREDIT[name], src]} if name in CREDIT else {})}
         rows.append([f'assets/images/{folder}/{name}-*.webp', 'photo', src, owner,
-                     'B: client-owned, awaiting approval' if kind == 'client' else 'Unsplash License (free commercial use)',
+                     'B: client-owned, awaiting approval' if kind == 'client' else f'{CREDIT[name][0]} (credit shown on the page)' if name in CREDIT else 'Unsplash License (free commercial use)',
                      alt, f'{im.width}x{im.height}', 'portrait' if im.height > im.width else 'landscape' if im.width > im.height else 'square', used_in(name)])
-    for name in CUTOUTS:
-        src = next(r for r in rows if r[0].endswith(f'/{name}-*.webp'))
+    for name, source in CUTOUTS.items():
+        src = next(r for r in rows if r[0].endswith(f'/{source}-*.webp'))
         im = Image.open(os.path.join(ROOT, 'assets/images/cutouts', name + '.webp'))
         rows.append([f'assets/images/cutouts/{name}.webp', 'photo', src[2], src[3] + ', background removed', src[4], src[5],
-                     f'{im.width}x{im.height}', 'portrait' if im.height > im.width else 'landscape', 'data/cutouts.js; pages/new-arrivals.js'])
+                     f'{im.width}x{im.height}', 'portrait' if im.height > im.width else 'landscape', 'data/banners.js' if name.startswith('ad-') else 'data/cutouts.js; pages/new-arrivals.js'])
     with open(os.path.join(ROOT, 'assets/js/data/media.js'), 'w', encoding='utf8', newline='\n') as fh:
         fh.write('// Generated by tools/build_media.py. Do not edit by hand.\nexport const MEDIA = ' + json.dumps(media, ensure_ascii=False, indent=1) + ';\n')
     with open(os.path.join(ROOT, 'docs/media-register.csv'), 'w', encoding='utf-8-sig', newline='') as fh:

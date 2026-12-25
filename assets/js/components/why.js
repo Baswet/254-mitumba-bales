@@ -22,8 +22,8 @@ const chevron = (left) => `<svg viewBox="0 0 12 22" fill="none" stroke="currentC
 const arrows = (what) => `<div class="why__arrows"><button type="button" data-go="-1" aria-label="Previous ${what}">${chevron(true)}</button><button type="button" data-go="1" aria-label="Next ${what}">${chevron(false)}</button></div>`;
 
 const TRUST = [
-  ['You see it first', 'Bale-opening videos and photos from our own posts.', [['inside-254.html', 'Watch bale videos']]],
-  ['Prices in the open', 'Advertised prices are shown on the bale, so you can plan your stock.', [['shop.html', 'Shop all bales']]],
+  ['You see it first', 'Watch bales being opened and see the clothes.', [['inside-254.html', 'Watch bale videos']]],
+  ['Prices in the open', 'Prices are on the bale, so you can plan your stock.', [['shop.html', 'Shop all bales']]],
   ['You talk to us', 'One number for calls and WhatsApp.', [[`tel:${BUSINESS.phoneTel}`, 'Call us'], ['wa', 'WhatsApp us']]],
   ['You can visit', 'Platinum 7 Building, 3rd floor, Room T4, Gikomba.', [[BUSINESS.location.mapUrl, 'Directions to Gikomba'], ['contact.html', 'Contact us']]],
 ];
@@ -41,17 +41,18 @@ export function mountWhy(el) {
   ];
   el.innerHTML = `<div class="why__col">
     <div class="why__top">
-      <ul class="why__strip" data-strip tabindex="0" aria-label="Photos of clothes and shoes from our posts">
-        ${STRIP.map(([n, label, id, pos], i) => `<li class="${i % 3 ? '' : 'is-narrow'}"><a href="${productUrl({ id })}" aria-label="See the bale: ${label}">${pic(n, { sizes: '(max-width: 640px) 62vw, 30vw', alt: '', style: `object-position:${pos}` })}<span>${label}</span></a></li>`).join('')}
+      <ul class="why__strip" data-strip tabindex="0" aria-label="Photos of our clothes and shoes">
+        ${STRIP.map(([n, label, id, pos], i) => `<li class="${i % 3 ? '' : 'is-narrow'}"><a href="${productUrl({ id })}" aria-label="See the bale: ${label}">${pic(n, { sizes: '(max-width: 640px) 40vw, 250px', alt: '', style: `object-position:${pos}` })}<span>${label}</span></a></li>`).join('')}
       </ul>
       ${arrows('photos')}
     </div>
+    <div class="why__mid">
     <div class="why__panel">
       <div class="why__copy">
         <h2 id="why-title">Why Choose Us</h2>
-        <p>“Wholesale fashion should be something you can see, explore and buy with confidence. We show you our bales, share advertised prices and make it easy to reach us directly or visit us in Gikomba.”</p>
+        <p>“Wholesale fashion should be something you can see, explore and buy with confidence. We show you our bales, share our prices and make it easy to reach us directly or visit us in Gikomba.”</p>
       </div>
-      <div class="why__model">${pic('model-floral-dress-cutout', { sizes: '(max-width: 640px) 80vw, 38vw' })}</div>
+      <div class="why__model">${pic('model-floral-dress-cutout', { sizes: '(max-width: 640px) 34vw, 320px' })}</div>
       <small class="why__stock">Representative</small>
     </div>
     <div class="why__reviews" role="group" aria-labelledby="rev-title">
@@ -66,11 +67,12 @@ export function mountWhy(el) {
       ${arrows('review')}
       <a class="why__fb" href="${s.facebook.url}/reviews" target="_blank" rel="noopener">Read all reviews on Facebook</a>
     </div>
+    </div>
     <div class="why__foot">
       <ol class="why__trust">${TRUST.map(([t, d, links]) => `<li><h3>${t}</h3><p>${d}</p><p class="why__links">${links.map(link).join('')}</p></li>`).join('')}</ol>
       <div class="why__stats"><h3>Built with our community</h3>
         ${stats.map(([n, label, url]) => `<a href="${url}" target="_blank" rel="noopener"><strong>${n}</strong><span>${label}</span></a>`).join('')}
-        <p>Read from our public pages on ${BUSINESS.tiktokStats.asOf}. Also on <a href="${s.instagram.url}" target="_blank" rel="noopener">Instagram</a>.</p>
+        <p>Counted on ${BUSINESS.tiktokStats.asOf}. Also on <a href="${s.instagram.url}" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
     </div>
   </div>`;

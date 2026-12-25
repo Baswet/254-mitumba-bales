@@ -18,7 +18,7 @@ qsa('[data-wa]').forEach((a) => (a.href = generalLink()));
 /* ---------- 1. hero: four photographs around the headline ---------- */
 qs('[data-hero]').innerHTML = [
   ['a', 'leather-jackets-tan', 'Leather', find('leather', 'outerwear')],
-  ['b', 'bales-green-strap', 'By the bale', 'shop.html'],
+  ['b', 'dresses-opened-bale', 'By the bale', 'shop.html'],
   ['c', 'hawaii-shirts-rack-2', '', find('hawaii', 'men')],
   ['d', 'sneakers-yellow', '', categoryUrl('shoes')],
 ].map(([k, n, t, href], i) => `<a class="ah__p ah__p--${k}" href="${href}"${t ? '' : ' tabindex="-1" aria-hidden="true"'}>${pic(n, { sizes: '(max-width: 760px) 60vw, 42vw', eager: i < 3, alt: t ? '' : undefined })}${t ? `<span>${t}</span>` : ''}</a>`).join('');
@@ -26,7 +26,7 @@ qs('[data-hero]').innerHTML = [
 /* ---------- 2. introduction ---------- */
 qs('[data-strip]').innerHTML = ['college-jacket-green', 'dresses-print-colour', 'jeans-sorting-staff', 'sneakers-shelves', 'bedding-yellow']
   .map((n) => pic(n, { sizes: '(max-width: 760px) 60vw, 32vw' })).join('');
-qs('[data-pair]').innerHTML = pic('bales-stacked-high', { sizes: '(max-width: 760px) 80vw, 32vw' }) + pic('jeans-stack-tags', { sizes: '(max-width: 760px) 40vw, 16vw' });
+qs('[data-pair]').innerHTML = pic('bennar-among-bales', { sizes: '(max-width: 760px) 80vw, 32vw' }) + pic('jeans-stack-tags', { sizes: '(max-width: 760px) 40vw, 16vw' });
 
 /* ---------- 3. what we supply: photographs cut into petals ---------- */
 const PETALS = [
@@ -48,14 +48,14 @@ qs('[data-petals]').innerHTML = `<div class="ap__head"><h2>What we supply</h2><p
 
 /* ---------- 4. inside our business: a curved wall of photographs ---------- */
 const WALL = [
-  ['container-offloading-gikomba', 'Offloading a container in Gikomba'], ['bales-wall-colour', 'Bales stacked in the store'],
-  ['jeans-sorting-staff', 'Sorting jeans'], ['container-full-of-bales', 'A full container of bales'],
+  ['container-offloading-gikomba', 'Offloading a container in Gikomba'], ['sneakers-heap-pink', 'Sneakers out of the bale'],
+  ['jeans-sorting-staff', 'Sorting jeans'], ['jackets-rail', 'Jackets on the rail'],
   ['college-jackets-rail-2', 'College jackets on the rail'], ['container-unloading-team', 'Bales coming off the truck'],
-  ['bales-green-strap', 'Strapped and ready'], ['sneakers-pile', 'Sneakers out of the bale'],
-  ['bales-container-doors', 'Just in'], ['hawaii-shirts-rack', 'Printed shirts on the rail'],
-  ['bales-mountain', 'Canadian bales in stock'], ['fleece-rack', 'Fleece on the rail'],
-  ['jeans-sorting-table', 'Jeans on the sorting table'], ['bales-stacked-high', 'Bales stacked high'],
-  ['caps-shelf', 'Caps on the shelf'], ['bale-socks', 'A bale of socks'],
+  ['dresses-opened-bale', 'Dresses in an opened bale'], ['caps-wall-white', 'Caps on the shelf'],
+  ['truck-bales-street', 'A full load in Gikomba'], ['hawaii-shirts-rack', 'Printed shirts on the rail'],
+  ['fleece-rack', 'Fleece on the rail'], ['jeans-sorting-table', 'Going through the denim'],
+  ['roller-skates', 'Roller skates'], ['college-jersey-2020', 'College jersey'],
+  ['bedding-pink', 'Bedding'], ['sweatshirts-rack', 'Sweatshirts on the rail'],
 ];
 const reel = qs('[data-reel]');
 const view = createViewer(WALL.map(([name, caption]) => ({ name, caption })));
@@ -119,12 +119,12 @@ qs('[data-trio]').innerHTML = [['leather-jackets-brown', 'Leather', 'premium-lea
 const L = BUSINESS.location;
 qs('[data-find]').innerHTML = `<div class="af__photo">${pic('container-offloading-gikomba', { sizes: '100vw' })}</div>
   <i class="af__tri af__tri--l" aria-hidden="true"></i><i class="af__tri af__tri--r" aria-hidden="true"></i><i class="af__tri af__tri--c" aria-hidden="true"></i><i class="af__base" aria-hidden="true"></i>
-  <div class="af__copy"><h2 id="af-title">Find us in Gikomba</h2><p>Platinum 7 Building, 3rd Floor, Room T4, ${L.market}, ${L.city}. Come up, walk between the bales and choose with your own eyes.</p><a href="${L.mapUrl}" target="_blank" rel="noopener">Get directions</a></div>
+  <div class="af__copy"><h2 id="af-title">Find us in Gikomba</h2><p>Platinum 7 Building, 3rd Floor, Room T4, ${L.market}, ${L.city}. Come up, look through the bales and choose.</p><a href="${L.mapUrl}" target="_blank" rel="noopener">Get directions</a></div>
   <div class="af__d af__d--w"><div><b>3rd floor</b><b>Room T4</b><small>Platinum 7 Building</small></div></div>
   <a class="af__d af__d--o" href="${L.mapUrl}" target="_blank" rel="noopener"><div>${I.pin}<b>Open in</b><b>Google Maps</b></div></a>
-  <i class="af__ghost" aria-hidden="true">${pic('bales-stacked-high', { sizes: '50vw', alt: '' })}</i>
-  <a class="af__d af__d--k" href="tel:${BUSINESS.phoneTel}"><div><b>Call or WhatsApp</b><strong>${BUSINESS.phoneLocal}</strong><small>We will direct you to the store when you reach the market.</small></div></a>
-  <i class="af__d af__d--p" aria-hidden="true">${pic('bales-green-strap', { sizes: '16vw', alt: '' })}</i>
+  <i class="af__ghost" aria-hidden="true">${pic('truck-bales-street', { sizes: '50vw', alt: '' })}</i>
+  <a class="af__d af__d--k" href="tel:${BUSINESS.phoneTel}"><div><b>Call or WhatsApp</b><strong>${BUSINESS.phoneLocal}</strong><small>We will guide you to the store.</small></div></a>
+  <i class="af__d af__d--p" aria-hidden="true">${pic('sneakers-heap-red', { sizes: '16vw', alt: '' })}</i>
   <a class="af__mail" href="mailto:${BUSINESS.email}">${BUSINESS.email}</a>`;
 
 /* ---------- 7. connect: our own videos around the words ---------- */

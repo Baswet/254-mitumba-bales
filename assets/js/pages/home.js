@@ -1,70 +1,57 @@
 import { mountLayout } from '../components/layout.js';
-import { productCard } from '../components/product-card.js';
+import { mountCampaigns, banner } from '../components/banner.js';
+import { collection, wireRails, categoryTiles } from '../components/collection.js';
 import { pic, ownFirst } from '../components/bale-art.js';
-import { wireVideos } from '../components/video-modal.js';
-import { mountCategoryBoard } from '../components/category-board.js';
-import { mountFeatured, FEATURED } from '../components/featured.js';
 import { mountWhy } from '../components/why.js';
-import { mountJourney } from '../components/journey.js';
-import { I } from '../components/icons.js';
+import { mountShowcase, PICKS } from '../components/showcase.js';
 import { PRODUCTS } from '../data/catalogue.js';
-import { VIDEOS, videoCategory } from '../data/videos.js';
-import { JOURNEY } from '../data/gallery.js';
-import { esc, isNew, qs, qsa, compact } from '../lib/util.js';
+import { CAMPAIGNS, PROMOS, WIDE } from '../data/banners.js';
+import { isNew, ksh, qs, qsa } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 
 mountLayout('home');
 
 const live = PRODUCTS.filter((p) => p.published !== false);
 const put = (sel, html) => (qs(sel).innerHTML = html);
-const STYLE = '<span class="tag">Representative</span>';
 
-qsa('[data-wa-general]').forEach((a) => (a.href = generalLink()));
-
-put('[data-hero-photo]', pic('man-among-bales', { sizes: '(max-width: 900px) 100vw, 66vw', eager: true }));
-
-mountCategoryBoard(qs('[data-cats]'));
-
-mountFeatured(qs('[data-featured]'));
-
-put('[data-look-a]', `${pic('denim-trio', { sizes: '(max-width: 900px) 100vw, 58vw' })}${STYLE}<span class="look__label">Shop jeans</span>`);
-put('[data-look-b]', `${pic('palm-shirt', { sizes: '(max-width: 900px) 60vw, 26vw' })}${STYLE}<span class="look__label">Shop Hawaii prints</span>`);
-
-// Inside 254: pointing at a title changes the picture; pressing it plays the video.
-const HOME_VIDEOS = ['7333659313489104134', '7710295550133882120', '7702142168084778248', '7712897102522682632', '7712005185186385159', '7719965666589035784'];
-const homeVideos = HOME_VIDEOS.map((id) => VIDEOS.find((v) => v.id === id)).filter(Boolean);
-const stage = qs('[data-stage]');
-const show = (v) => {
-  if (stage.dataset.id === v.id) return;
-  stage.dataset.id = v.id;
-  stage.innerHTML = `<button type="button" data-video="${v.id}" aria-label="Play video: ${esc(v.title)}">${pic(v.cover, { sizes: '(max-width: 900px) 92vw, 400px', alt: '' })}<span class="play">${I.play}</span></button>`;
-  qsa('[data-row]').forEach((r) => r.classList.toggle('is-on', r.dataset.row === v.id));
+/* ---------- which bale goes in which collection ----------
+   Each bale appears once on the page. The showcase and Most watched (the true ranking) choose first,
+   then the newest, then bales under KSh 30,000, then the other bales with a video. */
+const used = new Set();
+const take = (list, n) => {
+  const out = list.filter((p) => !used.has(p.id)).slice(0, n);
+  out.forEach((p) => used.add(p.id));
+  return out;
 };
-put('[data-videos]', homeVideos.map((v) => `<li data-row="${v.id}"><button type="button" data-video="${v.id}"><span>${esc(v.title)}</span><small>${esc(videoCategory(v.cat).name)}${v.views ? ` · ${compact(v.views)} views` : ''}</small></button></li>`).join(''));
-show(homeVideos[0]);
-['pointerover', 'focusin'].forEach((ev) => qs('[data-videos]').addEventListener(ev, (e) => {
-  const r = e.target.closest('[data-row]');
-  if (r) show(homeVideos.find((v) => v.id === r.dataset.row));
-}));
-wireVideos(qs('.stage'), () => homeVideos);
+const byDate = (a, b) => b.postedAt.localeCompare(a.postedAt);
 
-const newest = live.filter(isNew).sort((a, b) => ownFirst(a, b) || b.postedAt.localeCompare(a.postedAt));
-put('[data-new-rail]', newest.filter((p) => !FEATURED.includes(p.id)).slice(0, 9).map((p) => productCard(p, { date: true })).join(''));
+const watched = live.filter((p) => p.video?.views).filter((p) => !PICKS.includes(p)).sort((a, b) => b.video.views - a.video.views).slice(0, 6);
+[...PICKS, ...watched].forEach((p) => used.add(p.id));
+const fresh = take(live.filter((p) => isNew(p) && (p.price == null || p.price >= 30000)).sort(byDate), 6);
+const deals = take(live.filter((p) => p.price != null && p.price < 30000).sort((a, b) => a.price - b.price), 6);
+const videos = take(live.filter((p) => p.video).sort(byDate), 6);
+const rest = take([...live].sort((a, b) => ownFirst(a, b) || byDate(a, b)), 5);
 
-// Popular lines: each opens a search that has results.
-put('[data-lines]', [
-  ['jeans-tagged-rows', 'Jeans', 'jeans'],
-  ['sneakers-shelves', 'Sneakers', 'sneakers'],
-  ['dresses-print-pile', 'Dresses', 'dresses'],
-  ['bales-boys-tshirts-stack', 'T-shirts', 'shirts'],
-  ['leather-jackets-brown', 'Jackets', 'jackets'],
-  ['hawaii-shirts-rack-2', 'Hawaii prints', 'hawaii'],
-  ['sweatshirts-rack', 'Hoodies', 'hoodies'],
-  ['kids-canvas-orange', 'Kids canvas', 'canvas'],
-].map(([n, label, q]) => `<a href="shop.html?q=${q}">${label}${pic(n, { sizes: '160px', alt: '' })}</a>`).join(' '));
+/* ---------- advertising ---------- */
+mountCampaigns(qs('[data-campaigns]'), CAMPAIGNS);
+put('[data-promos]', PROMOS.map((b) => banner(b, 'promo')).join(''));
+put('[data-tiles]', categoryTiles());
+mountShowcase(qs('[data-showcase]'), live);
 
-mountJourney(qs('[data-trip]'), JOURNEY);
+/* ---------- collections ---------- */
+put('[data-shop-a]',
+  collection({ id: 'new', title: 'New arrivals', sub: 'Our latest bales.', href: 'new-arrivals.html', products: fresh }) +
+  collection({ id: 'deals', title: 'Bales under KSh 30,000', sub: 'A lighter way to start or top up your stock.', href: 'shop.html?max=29999', products: deals, tone: 'ember' }) +
+  banner(WIDE.jackets) +
+  collection({ id: 'videos', title: 'Bales with videos', sub: 'See the clothes before you ask.', href: 'inside-254.html', link: 'Watch bale videos', products: videos, tone: 'cocoa' }) +
+  collection({ id: 'watched', title: 'Most watched on TikTok', sub: 'Our bales with the most TikTok views.', href: 'best-sellers.html', products: watched, tone: 'honey', card: (p, i) => ({ showViews: true, rank: i + 1 }) }) +
+  banner(WIDE.kids) +
+  collection({ id: 'more', title: 'More bales to explore', products: rest, layout: 'grid' }));
+wireRails(document);
+qs('[data-total]').textContent = live.length;
+qs('[data-from]').textContent = ksh(Math.min(...live.filter((p) => p.price != null).map((p) => p.price)));
 
+/* ---------- the business behind the bales ---------- */
 mountWhy(qs('[data-why]'));
-
-put('[data-wa-photo]', pic('market-denim', { sizes: '(max-width: 900px) 100vw, 50vw' }) + STYLE);
+qsa('[data-wa-general]').forEach((a) => (a.href = generalLink()));
+put('[data-wa-photo]', pic('market-denim', { sizes: '(max-width: 900px) 100vw, 50vw' }) + '<span class="tag">Representative</span>');

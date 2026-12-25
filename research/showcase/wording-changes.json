@@ -1,0 +1,407 @@
+[
+ [
+  "assets/js/data/catalogue.js",
+  "'Free delivery (as advertised in the post)'",
+  "'Free delivery'"
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "'Free delivery advertised'",
+  "'Free delivery'"
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  ", 'Advertised on offer'",
+  ""
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Advertised as on offer in November 2026, with free delivery. Ask us if the offer is still on.",
+  "Free delivery. On offer in November 2026: ask us if the offer is still on."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Advertised at KSh 35,000 to 38,000 with free delivery. Ask us which price applies today.",
+  "KSh 35,000 to 38,000 with free delivery. Ask for today’s price."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Advertised with free delivery.",
+  "Free delivery."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  ", advertised with over 300 pieces.",
+  ", over 300 pieces."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Price from a February 2024 post. Ask for today\\u2019s price.",
+  "February 2024 price. Ask for today\\u2019s price."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  " The same video also advertises a Korean bale.",
+  " Also available from Korea."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  " The same video also advertises a Canadian bale.",
+  " Also available from Canada."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Babylight bale shown in our December 2026 video. Ask us for the price and piece count.",
+  "Babylight (baby clothing). Ask us for the price and piece count."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Children’s hoodie bales shown on our Facebook page. Ask",
+  "Children’s hoodies by the bale. Ask"
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Hoodie bales shown on our Facebook page. Ask",
+  "Hoodies and hooded sweatshirts by the bale. Ask"
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Household bales shown on our Facebook page. Ask",
+  "Bed linen and household textiles by the bale. Ask"
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  ", 'Shown on our Facebook page'",
+  ", 'Ask us for the price'"
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Our video shows sample pieces from a customer in Githurai who bought this bale.",
+  "Watch a customer in Githurai open samples from this bale."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Our video shows sample pieces from a customer in Eldoret who bought this bale.",
+  "Watch samples from a customer’s bale in Eldoret."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Our video shows sample pieces from a customer in Kasarani.",
+  "Watch samples from a customer’s bale in Kasarani."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "Watch the raw bale-opening video to see the contents.",
+  "Watch the bale being opened."
+ ],
+ [
+  "assets/js/data/catalogue.js",
+  "'Raw bale-opening video'",
+  "'Bale-opening video'"
+ ],
+ [
+  "assets/js/data/videos.js",
+  ".replace(/^.*?(Our video shows)/, 'This video shows')",
+  ""
+ ],
+ [
+  "assets/js/data/videos.js",
+  "One of our most watched stock videos: new creme-grade kids jeans.",
+  "New creme-grade jeans for kids."
+ ],
+ [
+  "assets/js/data/videos.js",
+  "Pairs from a sneakers bale.",
+  "Sneakers, straight from the bale."
+ ],
+ [
+  "assets/js/data/videos.js",
+  "The range of prices for children’s bales.",
+  "What children’s bales cost."
+ ],
+ [
+  "assets/js/data/videos.js",
+  "Thinking of starting? You can begin with a single bale. Shown with a wall of sneakers.",
+  "New to mitumba? Start with a single bale."
+ ],
+ [
+  "assets/js/data/videos.js",
+  "in mixed sizes, advertised at KSh 31,000 with free delivery.",
+  "in mixed sizes. KSh 31,000 with free delivery."
+ ],
+ [
+  "assets/js/data/business.js",
+  "Collect your bale from our store in Gikomba, or arrange delivery with our team. Several of our TikTok adverts offer free delivery on the bale shown, so ask us what applies to the one you choose.",
+  "Yes. Bales marked “Free delivery” are delivered free. For any other bale, ask us for the delivery cost, or collect it from our store in Gikomba."
+ ],
+ [
+  "assets/js/data/business.js",
+  "Our team will confirm availability, pricing and the next steps for your order.",
+  "We confirm availability, the price and how you get your order."
+ ],
+ [
+  "assets/js/data/banners.js",
+  "Jackets, shirts and dresses from our newest posts.",
+  "New jackets, shirts and dresses."
+ ],
+ [
+  "assets/js/components/why.js",
+  "Bale-opening videos and photos from our own posts.",
+  "Watch bales being opened and see the clothes."
+ ],
+ [
+  "assets/js/components/why.js",
+  "Advertised prices are shown on the bale, so you can plan your stock.",
+  "Prices are on the bale, so you can plan your stock."
+ ],
+ [
+  "assets/js/components/why.js",
+  "share advertised prices",
+  "share our prices"
+ ],
+ [
+  "assets/js/components/why.js",
+  "Read from our public pages on ${BUSINESS.tiktokStats.asOf}.",
+  "Counted on ${BUSINESS.tiktokStats.asOf}."
+ ],
+ [
+  "assets/js/components/why.js",
+  "Photos of clothes and shoes from our posts",
+  "Photos of our clothes and shoes"
+ ],
+ [
+  "assets/js/components/bale-art.js",
+  "From our own posts. The mix of styles and colours varies from bale to bale.",
+  "Styles and colours vary from bale to bale."
+ ],
+ [
+  "assets/js/components/bale-art.js",
+  "A photo of bales in our store, not this exact one.",
+  "Bales in our store, not this exact one."
+ ],
+ [
+  "assets/js/components/bale-art.js",
+  "Representative product image. Actual bale contents may vary.",
+  "Example photo. The clothes in your bale will differ."
+ ],
+ [
+  "assets/js/components/catalogue-view.js",
+  "New stock reaches our Gikomba store regularly. Tell us what you are looking for and our team will help.",
+  "Tell us what you want to sell and we will help you find it."
+ ],
+ [
+  "assets/js/components/layout.js",
+  "Find a bale you like, add it here and send us your order enquiry on WhatsApp.",
+  "Add a bale and send us your order on WhatsApp."
+ ],
+ [
+  "assets/js/pages/home.js",
+  "The latest bales we posted.",
+  "Our latest bales."
+ ],
+ [
+  "assets/js/pages/home.js",
+  "Ranked by views on our own posts.",
+  "Our bales with the most TikTok views."
+ ],
+ [
+  "assets/js/pages/product.js",
+  "'Shared on enquiry'",
+  "'Ask us'"
+ ],
+ [
+  "assets/js/pages/product.js",
+  "${p.advertisedDelivery ? esc(p.advertisedDelivery) + '. ' : ''}Our team arranges the area and timing with you.",
+  "${p.advertisedDelivery ? 'Free delivery on this bale. Tell us where and when.' : 'Tell us where you are and we will arrange it.'}"
+ ],
+ [
+  "assets/js/pages/product.js",
+  "Speak to our team about the grade, the pieces and the next steps for your order.",
+  "Ask us about the grade, the pieces or your order."
+ ],
+ [
+  "assets/js/pages/product.js",
+  " From our <a href=\"${p.video ? tiktokUrl(p) : p.sourceUrl}\" target=\"_blank\" rel=\"noopener\">${p.video ? 'TikTok' : 'Facebook'} post of ${formatDate(p.postedAt)}</a>.",
+  " <a href=\"${p.video ? tiktokUrl(p) : p.sourceUrl}\" target=\"_blank\" rel=\"noopener\">See it on ${p.video ? 'TikTok' : 'Facebook'}</a>, ${formatDate(p.postedAt)}."
+ ],
+ [
+  "assets/js/pages/product.js",
+  "<b>Send your enquiry</b><span>WhatsApp opens with the bale name, code ${esc(p.code)}${p.price ? `, price` : ''} and quantity already typed out.",
+  "<b>Send your order</b><span>WhatsApp opens with the bale name, code ${esc(p.code)}${p.price ? `, price` : ''} and quantity already typed."
+ ],
+ [
+  "assets/js/pages/product.js",
+  "Our team confirms availability, the current price and your next steps.",
+  "We confirm availability and the price with you."
+ ],
+ [
+  "assets/js/pages/product.js",
+  "Pick up in Gikomba or agree delivery with us. Prefer to talk?",
+  "Pick up in Gikomba or have it delivered. Prefer to talk?"
+ ],
+ [
+  "assets/js/pages/product.js",
+  "'Our own video of this bale.'",
+  "'Video of this bale.'"
+ ],
+ [
+  "assets/js/pages/product.js",
+  "Plays here from our TikTok.${watched}",
+  "From our TikTok.${watched}"
+ ],
+ [
+  "assets/js/pages/basket.js",
+  "'Contents shared on enquiry'",
+  "'Ask us for the contents'"
+ ],
+ [
+  "assets/js/pages/basket.js",
+  " a price our team will share with you on WhatsApp.",
+  " no price yet. We will send it on WhatsApp."
+ ],
+ [
+  "assets/js/pages/contact.js",
+  "Add bales to your basket or send us the bale code. We confirm the details and the current price on WhatsApp before you pay.",
+  "Add bales to your basket or send us the bale code. We confirm the price and stock on WhatsApp before you pay."
+ ],
+ [
+  "assets/js/pages/contact.js",
+  "Yes. Many customers begin with a single bale and build from there. Tell us what you plan to sell.",
+  "Yes. Start with one bale and build from there. Tell us what you plan to sell."
+ ],
+ [
+  "assets/js/pages/contact.js",
+  "Most listings carry our own bale video, and you are welcome to visit the store in Gikomba.",
+  "Yes. Watch the bale video or visit our store in Gikomba."
+ ],
+ [
+  "assets/js/pages/contact.js",
+  "Man in a printed Hawaii shirt from one of our posts",
+  "Man in a printed Hawaii shirt"
+ ],
+ [
+  "assets/js/pages/contact.js",
+  "Blue high-top sneakers from one of our posts",
+  "Blue high-top sneakers"
+ ],
+ [
+  "assets/js/pages/about.js",
+  "Come up, walk between the bales and choose with your own eyes.",
+  "Come up, look through the bales and choose."
+ ],
+ [
+  "assets/js/pages/about.js",
+  "We will direct you to the store when you reach the market.",
+  "We will guide you to the store."
+ ],
+ [
+  "contact.html",
+  "The pin on the map is our own Google Maps listing. Call when you arrive and we will guide you to the door.",
+  "Call when you arrive and we will guide you to the door."
+ ],
+ [
+  "best-sellers.html",
+  "The bales our TikTok audience keeps watching. Press play, see what caught their eye and find a line for your own customers.",
+  "Our most-watched bales on TikTok. Press play and pick one for your customers."
+ ],
+ [
+  "best-sellers.html",
+  "The 254 Mitumba Bales bales with the most views on TikTok.",
+  "Our most-watched mitumba bales on TikTok. Watch the video, see the price and order on WhatsApp."
+ ],
+ [
+  "new-arrivals.html",
+  "Mitumba bales posted by 254 Mitumba Bales in the last 30 days, newest first.",
+  "The latest wholesale mitumba bales from Gikomba, newest first. Compare prices, watch the videos and order on WhatsApp."
+ ],
+ [
+  "product.html",
+  "Wholesale mitumba bale details from 254 Mitumba Bales.",
+  "See the price, photos and video of this mitumba bale and order on WhatsApp."
+ ],
+ [
+  "shop.html",
+  "Search and filter every wholesale mitumba bale from 254 Mitumba Bales by category, grade, price, video and new arrivals.",
+  "Shop wholesale mitumba bales in Gikomba: ladies, men, kids, shoes, bags, jackets and household. See prices and videos and order on WhatsApp."
+ ],
+ [
+  "basket.html",
+  "Our team will help confirm availability, pricing and the next steps.",
+  "We confirm the price and stock before you pay."
+ ],
+ [
+  "basket.html",
+  "send your enquiry on WhatsApp",
+  "send your order on WhatsApp"
+ ],
+ [
+  "inside-254.html",
+  "See bales opened, merchandise sorted and new stock arriving in our own videos from TikTok,",
+  "Watch us open bales, sort clothes and bring in new stock. All from our TikTok,"
+ ],
+ [
+  "inside-254.html",
+  "Find something your customers would love, then go straight to the bale.",
+  "See something you like? Go straight to the bale."
+ ],
+ [
+  "inside-254.html",
+  "New videos appear on our TikTok first. Follow us there to see fresh bales as they are opened.",
+  "New videos go on our TikTok first. Follow us to see every opening."
+ ],
+ [
+  "index.html",
+  "Send us your order enquiry and our team will help confirm the product details, availability and current price, so you can order with confidence.",
+  "Message us. We confirm the price and stock before you pay."
+ ],
+ [
+  "index.html",
+  "Our team confirms the product details, availability and current price.",
+  "We confirm the price and stock with you."
+ ],
+ [
+  "index.html",
+  "Add the bales that suit your customers and send us your order enquiry.",
+  "Add bales to your basket and send us the order."
+ ],
+ [
+  "index.html",
+  "Pick up from our Gikomba store or agree delivery with our team.",
+  "Pick up from our Gikomba store or have it delivered."
+ ],
+ [
+  "index.html",
+  "Browse by category, watch the videos and see what each bale brings.",
+  "Browse by category and watch the bale videos."
+ ],
+ [
+  "index.html",
+  "Wholesale fashion picked for your next business opportunity.",
+  "Wholesale collections picked for your next business opportunity."
+ ],
+ [
+  "about.html",
+  "Every photograph here is from our own posts.",
+  ""
+ ],
+ [
+  "about.html",
+  "Our listings show the details we have for each bale, from grade and approximate quantity to price and video, so you can compare one with another before you talk to us.",
+  "Compare grade, quantity, price and video on every bale, then talk to us."
+ ],
+ [
+  "about.html",
+  "Every bale brings its own mix of colours, cuts and sizes. That is the pleasure of it: the strap comes off, the pieces come out and a new collection starts to take shape.",
+  "Every bale has its own mix of colours, cuts and sizes. Cut the strap, sort the pieces and start selling."
+ ],
+ [
+  "about.html",
+  "Discover clothing, footwear and everyday fashion collections sourced for wholesale buyers.",
+  "Clothing, footwear and everyday fashion bales for wholesale buyers."
+ ],
+ [
+  "about.html",
+  "Pick a line you know your customers will love, see what the bale brings and build your stock around it.",
+  "Pick a line your customers love, see what is in the bale and build your stock around it."
+ ]
+]

@@ -19,7 +19,7 @@ export const CATEGORIES = [
     theme: { bg: 'var(--ink)', ink: '#fff' },
   },
   {
-    slug: 'kids', cover: 'kids-jeans-pink', second: 'bales-boys-tshirts-stack', name: 'Kids',
+    slug: 'kids', cover: 'kids-jeans-pink', second: 'kids-sneakers-lilac', name: 'Kids',
     blurb: 'Babylight, children\u2019s jeans, T-shirts, dresses and winter mix.',
     intro: 'Little sizes, big variety. Find soft babylight, playful dresses, bright jeans, T-shirts and warm winter mixes for growing children and the parents who shop for them.',
     lines: [['Babylight', 'babylight'], ['Dresses', 'dresses'], ['Jeans', 'jeans']],
@@ -46,7 +46,7 @@ export const CATEGORIES = [
     theme: { bg: 'var(--ember)', ink: 'var(--ink)' },
   },
   {
-    slug: 'home-lifestyle', cover: 'bales-household', name: 'Home & Lifestyle',
+    slug: 'home-lifestyle', cover: 'bedding-yellow', name: 'Home & Lifestyle',
     blurb: 'Household bales, bed linen and textiles.',
     intro: 'Bring comfort home. Our household bales cover bed linen and everyday textiles in cheerful prints. Tell us what your customers need and we will help you choose.',
     theme: { bg: 'var(--sand)', ink: 'var(--ink)' },

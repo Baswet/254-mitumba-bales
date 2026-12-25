@@ -36,7 +36,7 @@ export const BUSINESS = {
   // What the business itself advertises about delivery. Individual product posts say
   // "free delivery"; no delivery areas, times or fees beyond that have been published.
   deliveryNote:
-    'Collect your bale from our store in Gikomba, or arrange delivery with our team. Several of our TikTok adverts offer free delivery on the bale shown, so ask us what applies to the one you choose.',
+    'Yes. Bales marked “Free delivery” are delivered free. For any other bale, ask us for the delivery cost, or collect it from our store in Gikomba.',
   orderNote:
-    'Our team will confirm availability, pricing and the next steps for your order.',
+    'We confirm availability, the price and how you get your order.',
 };
