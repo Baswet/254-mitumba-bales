@@ -8,6 +8,7 @@ import { pic, productMedia } from './bale-art.js';
 import { basket } from '../lib/basket.js';
 import { esc, ksh, priceText, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
+import { wireVideos } from './video-modal.js';
 
 const NAV = [
   { href: 'index.html', label: 'Home', key: 'home' },
@@ -153,7 +154,7 @@ function renderMiniBasket() {
       (l) => `<li class="mini-line">
       <a class="mini-line__img" href="${productUrl(l.product)}">${productMedia(l.product, { variant: 'thumb' })}</a>
       <div class="mini-line__info"><a href="${productUrl(l.product)}"><strong>${esc(l.product.name)}</strong></a>
-        <small>${priceText(l.product) || 'Price on request'}</small>
+        <small>${priceText(l.product) || 'Price on request'}${l.product.market?.includes('price') ? ', indicative' : ''}</small>
         <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(l.product.name)}">
           <button type="button" data-qty="${l.id}" data-d="-1" aria-label="One fewer">${I.minus}</button><output>${l.qty}</output><button type="button" data-qty="${l.id}" data-d="1" aria-label="One more">${I.plus}</button>
         </div>
@@ -208,6 +209,7 @@ export function mountLayout(active) {
   const q = new URLSearchParams(location.search).get('q');
   if (q) qsa('input[name="q"]').forEach((i) => (i.value = q));
 
+  wireVideos();
   updateCounts();
   renderMiniBasket();
   basket.subscribe(() => {

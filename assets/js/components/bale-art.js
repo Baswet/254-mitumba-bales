@@ -27,18 +27,22 @@ export function storePhoto(p) {
 
 export const hasPhotos = (p) => Array.isArray(p.images) && p.images.length > 0;
 
-// Three kinds of picture, never mixed up: our own merchandise, bales in our store, and licensed
-// representative photos. LABEL is what visitors read beside each one.
-export const photoKind = (n) => (MEDIA[n].stock ? 'rep' : /^(bales?-|container)/.test(n) ? 'store' : 'own');
+// Kinds of picture, never mixed up: our own photos, pictures from our bale videos (this bale or a similar one), bales in
+// our store, licensed representative photos and drawings. LABEL is what visitors read beside each one.
+export const photoKind = (n) => (MEDIA[n].similar ? 'similar' : MEDIA[n].drawn ? 'drawn' : MEDIA[n].still ? 'still' : MEDIA[n].stock ? 'rep' : /^(bales?-|container)/.test(n) ? 'store' : 'own');
 export const LABEL = {
   own: ['', 'Styles and colours vary from bale to bale.'],
-  store: ['Store photo', 'Bales in our store, not this exact one.'],
+  store: ['Store photo', 'Bales in our store. The one you receive may look different.'],
+  still: ['', 'From our bale video. Styles and colours vary from bale to bale.'],
+  similar: ['Similar pieces', 'From another of our videos. The pieces in your bale will differ.'],
+  drawn: ['Drawing', 'A drawing of this kind of clothing. Ask us for photos of the bale.'],
   rep: ['Representative', 'Example photo. The clothes in your bale will differ.'],
 };
 /** The photographer's credit, for licences that ask for one. */
 export const photoCredit = (n) => { const c = MEDIA[n].credit; return c ? ` Photo: <a href="${c[3]}" target="_blank" rel="noopener">${c[0]}</a>, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]}</a>.` : ''; };
 export const photoTag = (n) => (LABEL[photoKind(n)][0] ? `<span class="tag">${LABEL[photoKind(n)][0]}</span>` : '');
-export const ownFirst = (a, b) => (photoKind(coverName(b)) === 'own') - (photoKind(coverName(a)) === 'own');
+export const isOwn = (n) => ['own', 'still'].includes(photoKind(n));
+export const ownFirst = (a, b) => isOwn(coverName(b)) - isOwn(coverName(a));
 
 export const coverName = (p) => (hasPhotos(p) ? p.images[0] : storePhoto(p).name);
 

@@ -12,6 +12,7 @@ import csv, glob, json, os
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+TT = 'https://www.tiktok.com/@254mitumbabales/video/'
 FB = 'https://web.facebook.com/photo/?fbid='
 WIDTHS = (400, 800, 1440)
 
@@ -98,8 +99,38 @@ CLIENT = [
  ('sweatshirts-rail-2','products','1430353239106613','Rail of sweatshirts, mustard one in front',None),
  ('jeans-stack-tags','products','1450313340443936','Stack of jeans with the shop tags still on',None),
  ('denim-rail-hand','products','1432981332177137','Hand going through a rail of denim and corduroy',None),
+ ('bales-hoodies-close','products','1331944765614128','Bales of hooded sweatshirts with their printed 45 kg bale tags',(0,.45,1,1)),
+ ('bales-children-close','products','1331944758947462','Bales of children\u2019s sweatshirts in our store',(0,.02,1,.53)),
+ ('bales-men-shirts-close','products','1331944745614130','Bale of men\u2019s cotton shirts with its printed bale tag',(0,.47,1,1)),
+ ('bales-household-close','products','1331944755614129','Tall stacks of household bales in our store',(0,.17,1,1)),
+ ('bales-roundneck-close','products','1331944782280793','Stacked bales of round-neck T-shirts',(0,.02,1,.56)),
+ ('bale-crop-tops-close','products','1564209489054320','Crop tops bale with its printed bale tag',(.12,.545,.9,.765)),
+ ('bale-flannel-close','products','1564209522387650','Bale of men\u2019s flannel shirts with its printed bale tag',(.02,.555,.84,.775)),
+]
+CLIENT += [
+ # merchandise only: our shoes on a plain background (tools/build_studio.py) and parts of our photos without hands
+ ('kids-canvas-check-studio','products','1432051428936794','Checked kids canvas shoes on a cream background',None),
+ ('kids-canvas-blue-studio','products','1432051432270127','Blue kids canvas shoes with three straps, on a cream background',None),
+ ('kids-canvas-pile','products','1432051428936794','Pile of kids canvas shoes in yellow, green and white',(.64,.5,1,1)),
+ ('kids-sneakers-purple-studio','products','1464402052368398','Purple and cream kids high-top sneakers on a cream background',None),
+ ('kids-sneakers-pink-studio','products','1464402072368396','Pink kids sneakers on a cream background',None),
+ ('kids-sneakers-lilac-studio','products','1464402029035067','Pink and lilac kids high-top sneakers on a cream background',None),
+ ('sneakers-pastel-studio','products','1463719009103369','Pastel running shoes on a cream background',None),
+ ('sneakers-blue-black-studio','products','1463718995770037','Blue and black sneakers on a cream background',None),
+ ('sneakers-yellow-studio','products','1463718992436704','Yellow running shoes on a cream background',None),
+ ('sneakers-blue-high-studio','products','1463718985770038','Blue high-top sneakers on a cream background',None),
+ ('caps-shelf-top','gallery','1504968101645126','Shelves of caps in many colours',(0,0,1,.37)),
+ ('caps-wall-top','gallery','1504968051645131','Long shelves full of caps',(0,.06,1,.49)),
+ ('jeans-tagged-close','products','1240314148110524','Blue jeans with their shop tags on',(0,.5,1,1)),
+ ('bales-men-shirts-stack','products','1331944745614130','Lower rows of our stacked bales of men\u2019s shirts',(0,.56,1,1)),
+ ('jeans-tags-close','products','1450313340443936','Stack of jeans with their labels and tags',(.12,.13,.74,1)),
 ]
 STOCK = [
+ ('ladies-stripes-rail','products','https://www.flickr.com/photos/157635012@N07/49174902563','Striped blouses and shirts on a shop rail','Artem Beliaikin'),
+ ('tshirts-corners','products','https://www.rawpixel.com/image/5975415','Folded T-shirts in seven colours, seen from above','rawpixel'),
+ ('tshirts-stack','products','https://www.rawpixel.com/image/11515763','Stack of folded T-shirts','rawpixel'),
+ ('girls-dresses-sun','products','https://www.rawpixel.com/image/5921684','Pink, white and yellow girls\u2019 dresses on a washing line','rawpixel'),
+ ('backpack-grey','products','https://www.flickr.com/photos/76696276@N00/48283093902','Dark grey roll-top backpack','mkniebes'),
  ('backpack-wall','categories','https://unsplash.com/photos/lBrrNzqb-zQ','Wall of colourful backpacks','@aliyaghoubi1'),
  ('denim-trio','categories','https://unsplash.com/photos/fi54LXMIdHI','Three friends in full denim outfits','Dwayne joe (@spliff_dj_joe)'),
  ('market-denim','categories','https://unsplash.com/photos/XlKAu2sSpic','Two people holding up denim and wool jackets to choose from','@bienarts14'),
@@ -127,37 +158,151 @@ STOCK = [
  ('tshirts-stack-hand','products','https://unsplash.com/photos/998DibZwpIc','Hand holding a stack of folded T-shirts','@towfiqu999999'),
  ('tshirts-print-rail','products','https://unsplash.com/photos/eAUE_FmclYE','Rail of black printed T-shirts','@barncreative'),
  ('tshirts-seven-rail','products','https://unsplash.com/photos/IZDEH8Qd7Cg','Seven coloured tops on a white rail','@bennieray'),
- ('sweatshorts-red','products','https://unsplash.com/photos/aZaRF-NlsaE','Red drawstring sweatshorts being worn','@jornadaprodutora'),
- ('shorts-red-plain','products','https://unsplash.com/photos/hgUYYUY86Ak','Red casual shorts being worn','@enginakyurt'),
- ('beach-shorts-blue','products','https://unsplash.com/photos/BGmVdP6thkU','Bright blue beach shorts and a volleyball','@tamarabellis'),
- ('beach-shorts-stripe','products','https://unsplash.com/photos/7km_eNGl_qA','Man in striped board shorts outdoors','@kristinoboxers'),
  ('trackpants-three','products','https://unsplash.com/photos/pcUwRAJX5es','Three pairs of drawstring trackpants laid flat','@blueeyeaa'),
- ('trackpants-stripe','products','https://unsplash.com/photos/nyW9tx5YB6Q','Pale green trackpants with a black side stripe','@ksbphotography'),
- ('crop-top-blue','products','https://unsplash.com/photos/44K06rfpkiA','Pale blue ribbed crop top being worn','@enginakyurt'),
- ('crop-top-button','products','https://unsplash.com/photos/Rpu1S1mmaxk','White buttoned crop top being worn','@enginakyurt'),
- ('bodysuit-black','products','https://unsplash.com/photos/Mii2BAuPADw','Black long-sleeved bodysuit being worn','@martz90'),
- ('skirt-black','products','https://unsplash.com/photos/O8wizgLm8iE','Black flared skirt being worn','@enginakyurt'),
- ('skirt-pleated','products','https://unsplash.com/photos/4mLKBKMPoHo','Dark pleated skirt in motion','@vickyworld'),
  ('skirts-rail','products','https://unsplash.com/photos/ojZ4wJNUM5w','Long rail of clothes in many colours','@fujiphilm'),
- ('palazzo-print','products','https://unsplash.com/photos/IqOGH96bh1s','Wide printed palazzo pants in orange and green','@enginakyurt'),
- ('palazzo-green','products','https://unsplash.com/photos/moEtNGG8tM4','Woman in wide green palazzo pants','@lauraaoliveira'),
  ('ladies-tops-rail','products','https://unsplash.com/photos/dlxLGIy-2VU','Ladies\u2019 tops hanging from a branch rail','@priscilladupreez'),
  ('shirt-cotton-collars','products','https://unsplash.com/photos/kY8hmUQV9Ek','Three cotton shirts on wooden hangers','@nimblemade'),
  ('shirts-mixed-rail','products','https://unsplash.com/photos/5DLBoEX99Cs','Mixed shirts hanging close together','@nickdepartee'),
  ('shirts-cotton-folded','products','https://unsplash.com/photos/BKYeLLB1OxI','Three folded cotton shirts','@nimblemade'),
  ('shirts-cotton-rail','products','https://unsplash.com/photos/NPPNHZK1U0s','Rail of men\u2019s cotton shirts in blue, white and stripes','@waldemarbrandt67w'),
- ('hoodie-grey-back','products','https://unsplash.com/photos/epSAr5fRNAs','Back of a grey printed hoodie','@josefholz'),
+ ('beach-shorts-yellow','products','https://unsplash.com/photos/4R0bv6aa6DA','Man in printed yellow beach shorts by a painted wall','Kristino Boxers'),
+ ('beach-shorts-floral','products','https://unsplash.com/photos/iG4idS0dTSE','Man in floral print beach shorts by the water','Joshua Duneebon'),
+ ('sweatshorts-flat','products','https://unsplash.com/photos/CIPgEBCE1oI','Two pairs of plain drawstring shorts laid flat','Tian Dayong'),
+ ('sweatshorts-man','products','https://unsplash.com/photos/AhGIGeYoaNc','Man in a grey sweatshirt and brown shorts by the rocks','Jay Mullings'),
+ ('shorts-hangers','products','https://unsplash.com/photos/A8nR5I0dF2E','Row of light shorts clipped to hangers','Pew Nguyen'),
+ ('shorts-denim-flat','products','https://unsplash.com/photos/Hd4nlxLgIbA','Light blue denim shorts laid flat','Engin Akyurt'),
+ ('skirt-tweed','products','https://unsplash.com/photos/8Ptqsbl_saQ','Woman in a checked tweed skirt and black blazer','Vladimir Yelizarov'),
+ ('wide-leg-street','products','https://unsplash.com/photos/tgj1s1MFkjs','Woman in black wide-leg trousers on a palm-lined street','Ufoma Ojo'),
+ ('wide-leg-seated','products','https://unsplash.com/photos/LQygqruOZqk','Woman seated outdoors in flowing black trousers','Olumide Adekunle'),
+ ('crop-top-orange','products','https://unsplash.com/photos/mAk39vUpYQ8','Smiling woman in an orange crop top and jeans','Olufemi Tolowoetan'),
+ ('crop-top-navy','products','https://unsplash.com/photos/f6HbVnGtNnY','Woman in a navy top and a bright African print skirt','Leon Elldot'),
+ ('crop-top-lilac','products','https://unsplash.com/photos/kxhXxfrgRao','Lilac crop top laid flat beside black shorts','Florencia Simonini'),
+ ('bodysuit-dancer','products','https://unsplash.com/photos/5DZqVPODNzI','Dancer in a black long-sleeved bodysuit','Jadon Johnson'),
+ ('top-one-shoulder','products','https://unsplash.com/photos/4D6L0akomk4','Woman in a black one-shoulder top','Dwayne Joe'),
+ ('dungarees-blue-wall','products','https://unsplash.com/photos/iW5IKPjJYRs','Woman in light denim dungarees against a turquoise wall','Mike Von'),
+ ('dungarees-dress','products','https://unsplash.com/photos/Dr7uLPmYYhI','Woman in bright blue denim dungarees','Marlon Alves'),
+ ('trackpants-rail','products','https://unsplash.com/photos/xFFQ5B0Bojg','Rail of blue trackpants with side stripes','Eric Prouzet'),
+ ('child-hoodie','products','https://unsplash.com/photos/n5nG4fcT0ZI','Smiling child in a patterned hoodie','Lyrax Vincent'),
+ ('backpack-held','products','https://unsplash.com/photos/8TSqJoI-NVs','Black backpack held up by its top handle','Luis Quintero'),
+ ('backpack-black','products','https://unsplash.com/photos/a-k2PQJ4_4U','Black backpack with a large front pocket','Wiser by the Mile'),
+ ('man-tshirt-blue','products','https://unsplash.com/photos/bVCWLIDoQCY','Man in a printed black T-shirt and sunglasses','DJ Tears PLK'),
+ ('man-green-hoodie','categories','https://unsplash.com/photos/Hmg8hRqQMKo','Smiling man in a dark green hoodie and orange beanie','Dalton Smith'),
+ ('kids-yellow','categories','https://unsplash.com/photos/54VE0-oytqo','Two children in printed T-shirts on a yellow background','My Networking Apparel'),
+ ('woman-rainbow-dress','categories','https://unsplash.com/photos/ttSRjiYG_WM','Smiling woman with long braids in a bright striped dress','Batel Studio'),
+ ('woman-print-dress','categories','https://unsplash.com/photos/C8Q_zR8PDlA','Woman in a pink and turquoise print dress','Leon Elldot'),
+ ('shopper-jacket-rail','categories','https://unsplash.com/photos/CG77WIwFipw','Shopper choosing jackets from a clothes rail','Shalom Ejiofor'),
+ ('girl-striped-dress','categories','https://unsplash.com/photos/-4-lqQpKeBY','Little girl in a striped summer dress','Sipho Ngondo'),
+ ('woman-yellow-top','categories','https://unsplash.com/photos/sk-5bajMuRo','Woman in a ruffled yellow top against a red wall','Melvin Ankrah'),
 ]
-STOCK.append(('bodysuit-white-puff','products','https://commons.wikimedia.org/wiki/File:Folk_like_shirt_bodysuit_with_short_puffed_sleeves_in_white.jpg','White bodysuit with short puffed sleeves','Tobias ToMar Maier'))
 # Licences that ask for a visible credit. Everything else in STOCK is under the Unsplash License.
-CREDIT = {'bodysuit-white-puff': ('CC BY-SA 3.0, cropped', 'https://creativecommons.org/licenses/by-sa/3.0/')}
-STOCK_CROP = {'backpack-wall': (0, 0, 1, .44), 'bodysuit-white-puff': (0, .05, 1, .66)}
+CREDIT = {}
+# Close crops of our own photos: the part without the story caption. The full photo stays in media-originals/.
+FROM = {n + '-close': n for n in ('bales-hoodies', 'bales-children', 'bales-men-shirts', 'bales-household', 'bales-roundneck', 'bale-crop-tops', 'bale-flannel')}
+FROM.update({'jeans-tagged-close': 'jeans-tagged-rows', 'bales-men-shirts-stack': 'bales-men-shirts', 'caps-shelf-top': 'caps-shelf', 'caps-wall-top': 'caps-wall-white', 'jeans-tags-close': 'jeans-stack-tags', 'kids-canvas-pile': 'kids-canvas-check'})
+STOCK_CROP = {'school-bags-shop': (0, 0, 1, .47), 'backpack-wall': (0, 0, 1, .44), 'sweatshorts-flat': (.28, .15, .75, .95), 'shorts-denim-flat': (.1, 0, .9, 1), 'beach-shorts-floral': (0, .3, 1, 1), 'top-one-shoulder': (0, .05, 1, 1)}
 
 
 # Background taken away by hand from our own photos above. The .webp files are the originals.
 CUTOUTS = {n: n for n in ['sneakers-blue-hand', 'kids-jeans-pink', 'sneakers-maroon-hand', 'kids-sneakers-pink']}
 # cut-outs for the banners (data/banners.js): file -> the photo it was cut from
 CUTOUTS.update({'ad-sneakers-pastel': 'sneakers-pastel', 'ad-sneakers-blue': 'sneakers-blue-black', 'ad-kids-lilac': 'kids-sneakers-lilac', 'ad-kids-purple': 'kids-sneakers-purple', 'ad-jacket-green': 'college-jacket-green', 'ad-jacket-orange': 'denim-jackets-orange', 'ad-kids-jeans': 'kids-jeans-light', 'ad-jeans-blue': 'jeans-blue-hanging', 'ad-bale': 'bale-fleece-pajamas'})
+
+
+# Single pictures taken from our own bale videos (media-originals/stills/), cropped past captions and hands. The website
+# says so beside each one. True = shown on a similar bale, not the one in the video.
+STILLS = [
+ ('v-ladies-jeans-blue', '7714208590004751623', 'Ladies’ jeans in light blue, dark blue, grey and brown, each in its wrapper', False),
+ ('v-ladies-jeans-black', '7714208590004751623', 'Black jeans beside a brown pair, tags on', True),
+ ('v-kids-jeans-rows', '7714203396344990984', 'Rows of children’s jeans and denim shorts with shop tags', False),
+ ('v-kids-tshirts-bale', '7712842456835935495', 'Opened bale of bright children’s T-shirts', False),
+ ('v-kids-tshirts-open', '7712842456835935495', 'Yellow, pink and blue children’s T-shirts packed in the bale', False),
+ ('v-kids-tees-close', '7712842456835935495', 'Children’s T-shirts in green, grey, orange and blue, close up', True),
+ ('v-kids-mix-lobster', '7711785047791029511', 'Child’s mint top with a checked crab', True),
+ ('v-kids-mix-open', '7711785047791029511', 'Mixed children’s clothes on an opened bale', True),
+ ('v-kids-mix-purple', '7711785047791029511', 'Child’s printed top, shorts and vests, close up', True),
+ ('v-babylight-shirt', '7719479493320101172', 'Child’s printed blue shirt on top of more shirts', False),
+ ('v-babylight-shorts', '7719479493320101172', 'Child’s orange checked shorts on a pile', False),
+ ('v-girls-dress-peach', '7719979962513542408', 'Girls’ peach party dress on a hanger', False),
+ ('v-girls-dress-blue', '7719979962513542408', 'Girls’ blue dress with a butterfly skirt', False),
+ ('v-girls-dress-lace', '7719979962513542408', 'Girls’ pink lace dress, close up', False),
+ ('v-kids-fleece-green', '7717395456455691538', 'Child’s green and cream fleece jacket on a pile', False),
+ ('v-kids-fleece-brown', '7717395456455691538', 'Child’s golden fleece jacket with a hood', True),
+ ('v-fleece-close', '7717395456455691538', 'Brown and white fleece with a hood, close up', True),
+ ('v-dress-floral', '7717384869130620168', 'Violet twist-front dress on a stand', False),
+ ('v-puff-olive', '7716620857031871762', 'Olive padded jacket with a hood', False),
+ ('v-puff-fila', '7716620857031871762', 'Blue, red and white sports jacket on a pile of jackets', False),
+ ('v-schoolbags-green', '7719901798286265608', 'Blue and orange backpack in front of a pile of bags', False),
+ ('v-schoolbags-wall', '7722177662231498002', 'Purple, green and spotted school backpacks', False),
+ ('v-superdress-bale2', '7712789922737835282', 'Opened bale of printed ladies’ dresses', False),
+ ('v-superdress-blue', '7710295550133882120', 'Long blue evening dress on a stand', False),
+ ('v-superdress-lilac', '7710295550133882120', 'Lilac ruffled dress on a stand', False),
+ ('v-creme-tees-stack', '7709558532705651976', 'Shelves of folded T-shirts with printed ones on top', False),
+ ('v-sweatshorts-start', '7710164967038684424', 'Sweatshorts in black, brown, purple and green, laid in a row', False),
+ ('v-sweatshorts-low', '7710164967038684424', 'Sweatshorts fabric in grey, green and beige, close up', False),
+ ('v-beach-pile2', '7708815560682835218', 'Floral beach shorts in an opened bale', False),
+ ('v-beach-pile1', '7708815560682835218', 'Patchwork-print beach shorts in the bale', False),
+ ('v-beach-pile3', '7708815560682835218', 'Blue leaf-print beach shorts in the bale', False),
+ ('v-superbaby-lilac', '7701039253958020360', 'Baby clothes in blue stripes and green, close up', False),
+ ('v-superbaby-stack', '7701039253958020360', 'Pink and red baby clothes stacked in the hand-sorted pile', False),
+ ('v-hawaii-white', '7719965666589035784', 'White Hawaii shirt with black flowers on a hanger', False),
+ ('v-cotton-navy', '7717656149834714369', 'Navy and white patterned cotton shirt', False),
+ ('v-cotton-blue', '7717656149834714369', 'Blue short-sleeved cotton shirt', True),
+ ('v-cotton-pink', '7717656149834714369', 'Pink checked cotton shirt', True),
+ ('v-shirt-pink', '7717656149834714369', 'Pink checked button-down shirt, close up', True),
+ ('v-designer-plaid', '7717739042711850258', 'Navy padded jacket laid on more jackets', False),
+ ('v-designer-tee-ck', '7719985311706533127', 'Black printed T-shirt on a hanger', False),
+ ('v-trackpants-blue', '7701433590042660114', 'Black track pants with side stripes', False),
+ ('v-crop-red', '7716898961361030418', 'Red spotted crop top and a leopard-print top on stands', False),
+ ('v-bodysuit-pink', '7711392116819217672', 'Pink long-sleeved bodysuit on more bodysuits', False),
+ ('v-bodysuit-green', '7711392116819217672', 'Green patterned bodysuit on a pile of bodysuits', False),
+ ('v-bodysuit-brown', '7711392116819217672', 'Brown bodysuit with pink and patterned ones underneath', False),
+ ('v-skirts-print', '7711308970987621650', 'Two printed skirts on stands', False),
+ ('v-skirts-stripe', '7711308970987621650', 'Pleated striped skirt and a wave-print skirt on stands', False),
+ ('v-palazzo-open', '7702083373937806600', 'Opened bale of printed palazzo pants', False),
+ ('v-palazzo-close', '7702083373937806600', 'Palazzo pants in striped, spotted and floral prints, close up', False),
+ ('v-palazzo-stripe', '7702083373937806600', 'Striped palazzo pants at the top of an opened bale', False),
+ ('v-ladies-top-red', '7706848216427384071', 'Red ladies’ top on a stand', False),
+ ('v-blouse-print', '7706848216427384071', 'Brown patterned blouse on a stand', True),
+ ('v-blouse-pink', '7706848216427384071', 'Pale pink textured blouse on a stand', True),
+ ('v-boys-shirts', '7712782246708595975', 'Clear bale of boys’ shirts in checks and plain colours', False),
+ ('v-check-shirts', '7712782246708595975', 'Checked shirts showing through a clear bale', True),
+ ('v-thrift-floral', '7722138047827152136', 'White floral dress on a stand', False),
+ ('v-thrift-blue', '7722138047827152136', 'Blue floral dress on a stand', False),
+ ('v-bags-floor', '7722175017416428807', 'School backpacks spread out on a rug', False),
+ ('v-bags-floor2', '7722175017416428807', 'Black backpacks and sports bags laid out together', False),
+ ('v-bag-mini', '7719901798286265608', 'Small printed backpack in front of a pile of bags', True),
+ ('v-newera-stack', '7719588631748300050', 'Long row of caps in many colours', False),
+ ('v-newera-red', '7719588631748300050', 'Orange, green and red caps, close up', False),
+ ('v-mixed-tee-grey', '7717650928341388550', 'Grey T-shirt with a striped chest, laid on more T-shirts', False),
+ ('v-round-box', '7717003744650546439', 'Folded round-neck T-shirts packed in a box', False),
+ ('v-round-flame', '7717003744650546439', 'Flame print on a round-neck T-shirt, close up', False),
+ ('v-backpacks-pile', '7717007406894714119', 'Pile of outdoor backpacks', False),
+ ('v-shorts-white', '7716997797127474440', 'White cargo shorts on a pile of shorts', False),
+ ('v-dungarees-dark', '7716887770798607634', 'Dark blue denim dungarees laid flat', False),
+ ('v-dungarees-blue', '7716887770798607634', 'Blue denim dungarees with a bib pocket', False),
+ ('v-dungarees-leg', '7716887770798607634', 'Legs of blue denim dungarees, close up', False),
+ ('v-caps-pile', '7716658293719977268', 'Heap of mixed caps', False),
+ ('v-caps-close', '7716658293719977268', 'Mixed caps in blue, black and green, close up', False),
+ ('v-socks-rack', '7722177662231498002', 'Packs of socks hanging in a shop', True),
+ ('v-romper-fox', '7699915286014692615', 'Baby’s hooded romper in peach and white', False),
+ ('v-romper-red', '7699915286014692615', 'Baby’s red and white hooded romper', False),
+ ('v-romper-panda', '7699915286014692615', 'Baby’s black and white romper', False),
+]
+# Our own drawings, for a bale with no photo of the clothes. The website labels them "Drawing".
+DRAWN = [('capri-drawing', 'Drawing of three-quarter trousers on a rail'), ('capri-drawing-close', 'Drawing of three-quarter trousers, close up')]
+STOCK += [
+ ('plaid-shirt', 'products', 'https://stocksnap.io/photo/QQVT4TRECF', 'Red and blue checked flannel shirt', 'StockSnap'),
+ ('handbag-floral', 'products', 'https://stocksnap.io/photo/ZUHVDUIUWN', 'Black floral handbag', 'StockSnap'),
+ ('blankets-shelf', 'products', 'https://stocksnap.io/photo/6G6F0R60R3', 'Folded blankets and towels on a shelf', 'StockSnap'),
+ ('socks-knit', 'products', 'https://stocksnap.io/photo/TFRHSVS7NL', 'Pair of striped knitted socks', 'StockSnap'),
+ ('shirts-folded-table', 'products', 'https://stocksnap.io/photo/TS7R6391UQ', 'Folded men’s shirts on a table', 'StockSnap'),
+ ('tshirts-hangers', 'products', 'https://stocksnap.io/photo/DDAA823B04', 'T-shirts on wooden hangers', 'StockSnap'),
+ ('bed-white', 'products', 'https://stocksnap.io/photo/OJLOIYVJ9B', 'Bed made with white sheets and pillows', 'StockSnap'),
+ ('jeans-front', 'products', 'https://stocksnap.io/photo/UNVCFEO2HD', 'Front of blue jeans, close up', 'StockSnap'),
+ ('jeans-row', 'products', 'https://stocksnap.io/photo/QBSVGRFT2Y', 'Row of blue jeans, close up', 'StockSnap'),
+ ('jeans-pocket', 'products', 'https://stocksnap.io/photo/VM5QPG2JT1', 'Stitching on a jeans pocket, close up', 'StockSnap'),
+]
+STOCK_CROP.update({'plaid-shirt': (0.52, 0.1, 1, 0.85), 'handbag-floral': (0, 0.2, 1, 0.9), 'shirts-folded-table': (0, 0.45, 1, 1), 'tshirts-hangers': (0, 0.17, 1, 1)})
 
 
 def used_in(name):
@@ -175,9 +320,12 @@ def used_in(name):
 def main():
     media, rows = {}, []
     items = [(n, d, 'client', FB + s, a, c, '254 Mitumba Bales (own Facebook page)') for n, d, s, a, c in CLIENT] + \
-            [(n, d, 'stock', s, a, STOCK_CROP.get(n), o) for n, d, s, a, o in STOCK]
+            [(n, d, 'stock', s, a, STOCK_CROP.get(n), o) for n, d, s, a, o in STOCK] + \
+            [(n, 'stills', 'stills', TT + v, a, None, '254 Mitumba Bales (own TikTok video)') for n, v, a, _ in STILLS] + \
+            [(n, 'stills', 'stills', 'tools/build_media.py', a, None, 'Drawn for this website') for n, a in DRAWN]
+    similar = {n for n, _, _, s in STILLS if s}
     for name, folder, kind, src, alt, crop, owner in items:
-        f = glob.glob(os.path.join(ROOT, 'media-originals', kind, name + '.*'))
+        f = glob.glob(os.path.join(ROOT, 'media-originals', kind, FROM.get(name, name) + '.*'))
         if not f:
             raise SystemExit(f'missing original: {name}')
         im = Image.open(f[0])
@@ -195,9 +343,9 @@ def main():
             if not os.path.exists(p):
                 im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(p, quality=70 if w > 400 else 72, method=5)
             sizes.append(w)
-        media[name] = {'dir': folder, 'w': im.width, 'h': im.height, 'sizes': sizes, 'alt': alt, **({'stock': owner} if kind == 'stock' else {}), **({'credit': [owner, *CREDIT[name], src]} if name in CREDIT else {})}
+        media[name] = {'dir': folder, 'w': im.width, 'h': im.height, 'sizes': sizes, 'alt': alt, **({'stock': owner} if kind == 'stock' else {}), **({'drawn': True} if 'drawing' in name else {'still': True} if kind == 'stills' else {}), **({'similar': True} if name in similar else {}), **({'credit': [owner, *CREDIT[name], src]} if name in CREDIT else {})}
         rows.append([f'assets/images/{folder}/{name}-*.webp', 'photo', src, owner,
-                     'B: client-owned, awaiting approval' if kind == 'client' else f'{CREDIT[name][0]} (credit shown on the page)' if name in CREDIT else 'Unsplash License (free commercial use)',
+                     'B: client-owned, awaiting approval' if kind == 'client' else 'Own drawing' if 'drawing' in name else 'Client video, use authorised by the client’s developer' if kind == 'stills' else f'{CREDIT[name][0]} (credit shown on the page)' if name in CREDIT else 'CC0 (public domain)' if 'unsplash.com' not in src else 'Unsplash License (free commercial use)',
                      alt, f'{im.width}x{im.height}', 'portrait' if im.height > im.width else 'landscape' if im.width > im.height else 'square', used_in(name)])
     for name, source in CUTOUTS.items():
         src = next(r for r in rows if r[0].endswith(f'/{source}-*.webp'))
@@ -207,7 +355,7 @@ def main():
     # cut-out used on its own, with no matching full photo on the site
     rows.append(['assets/images/cutouts/man-dinner-jacket.webp', 'photo', 'https://web.facebook.com/photo/?fbid=1380851834056754', '254 Mitumba Bales (own Facebook page), background removed', 'B: client-owned, awaiting approval', 'Man in a black dinner jacket and bow tie', '900x1337', 'portrait', 'data/cutouts.js; pages/about.js'])
     with open(os.path.join(ROOT, 'assets/js/data/media.js'), 'w', encoding='utf8', newline='\n') as fh:
-        fh.write('// Generated by tools/build_media.py. Do not edit by hand.\nexport const MEDIA = ' + json.dumps(media, ensure_ascii=False, indent=1) + ';\n')
+        fh.write('// Generated by tools/build_media.py. Do not edit by hand.\nimport { PHOTOS } from "./edits.js";\nexport const MEDIA = ' + json.dumps(media, ensure_ascii=False, indent=1) + ';\nObject.assign(MEDIA, PHOTOS); // photos added in the bale editor\n')
     with open(os.path.join(ROOT, 'docs/media-register.csv'), 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.writer(fh)
         w.writerow(['File', 'Type', 'Source', 'Owner', 'Permission', 'Description', 'Size', 'Orientation', 'Used in'])

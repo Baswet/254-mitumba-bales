@@ -103,7 +103,7 @@ new ResizeObserver(paint).observe(reel);
 const film = VIDEOS.find((v) => v.product === 'premium-dresses-bale');
 qs('[data-film]').innerHTML = `<button type="button" data-film-play aria-label="Play our video: ${esc(film.title)}">${pic('dresses-print-colour', { sizes: '(max-width: 760px) 94vw, 66vw', alt: '' })}<span class="az__play">${I.play}</span></button>
   <h2 id="az-title"><span>Opening</span> the bale</h2>`;
-qs('[data-film-play]').addEventListener('click', () => openVideo(film.id, VIDEOS.filter((v) => v.cat === film.cat)));
+qs('[data-film-play]').addEventListener('click', () => openVideo(film.id));
 
 /* ---------- 5. find us: diamonds over the market ---------- */
 const L = BUSINESS.location;

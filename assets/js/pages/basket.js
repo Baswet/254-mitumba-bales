@@ -3,7 +3,7 @@ import { productMedia } from '../components/bale-art.js';
 import { I } from '../components/icons.js';
 import { basket } from '../lib/basket.js';
 import { categoryBySlug } from '../data/categories.js';
-import { esc, ksh, priceText, piecesLabel, qs, productUrl, announce } from '../lib/util.js';
+import { esc, ksh, priceText, isEstimate, piecesLabel, qs, productUrl, announce } from '../lib/util.js';
 import { basketOrderLink } from '../lib/whatsapp.js';
 
 mountLayout('basket');
@@ -37,8 +37,8 @@ function render() {
           <div class="bline__info">
             <p class="pcard__meta"><span>${esc(cat.name)}</span></p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') || 'Ask us for the contents'}</p>
-            <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale` : 'Price on request'}</p>
+            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') }</p>
+            <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ', indicative' : ''}` : 'Price on request'}</p>
           </div>
           <div class="bline__side">
             <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(p.name)}">

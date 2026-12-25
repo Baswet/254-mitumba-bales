@@ -20,7 +20,7 @@ if (!process.argv.includes('--no-bundle')) {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 for (const f of readdirSync(root)) if (f.endsWith('.html')) cpSync(join(root, f), join(out, f));
-for (const dir of ['assets/css', 'assets/fonts', 'assets/img', 'assets/images', 'assets/js/dist']) {
+for (const dir of ['assets/css', 'assets/fonts', 'assets/img', 'assets/images', 'assets/videos', 'assets/js/dist']) {
   if (existsSync(join(root, dir))) cpSync(join(root, dir), join(out, dir), { recursive: true });
 }
 

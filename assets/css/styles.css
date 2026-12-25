@@ -573,9 +573,6 @@ body:has(.bline) .wa-float { display: none; }
 .vmodal__cat { font-weight: 600; color: var(--amber); }
 .vmodal__title { font-size: 46px; }
 .vmodal__link { text-underline-offset: 4px; }
-.vmodal__nav { display: flex; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line-dark); }
-.vmodal__nav button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
-.vmodal__nav button:hover { color: var(--amber); }
 .vmodal__close { position: absolute; right: 0; top: 0; width: 54px; height: 54px; background: var(--ember); color: var(--ink); }
 .lightbox[open] { display: grid; justify-items: center; align-content: center; gap: 10px; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #000; }
 .lightbox img { max-width: 94vw; max-height: calc(100dvh - 110px); width: auto; height: auto; object-fit: contain; }
@@ -784,10 +781,10 @@ body:has(.bline) .wa-float { display: none; }
 .px__play, .inside__play { position: absolute; z-index: 1; left: 50%; top: 50%; display: grid; place-items: center; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: var(--ember); color: var(--ink); }
 .px__play .i, .inside__play .i { width: 38px; height: 38px; }
 .px__poster:hover .px__play, button:hover > .inside__play { background: #fff; }
-.px__under { grid-column: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
-.px__note { display: flex; gap: 8px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.px__under { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.px__note { flex: 1 1 200px; display: flex; gap: 8px; font-size: 14px; line-height: 1.35; color: var(--muted); }
 .px__note .i { width: 18px; height: 18px; }
-.px__watch { flex: none; min-height: 44px; }
+.px__watch { flex: 0 1 auto; white-space: nowrap; min-height: 44px; }
 .px__watch .i { color: var(--ember); }
 .px__buy { display: grid; gap: 14px; padding: 20px 24px 24px; }
 .px__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 14px; color: var(--muted); }

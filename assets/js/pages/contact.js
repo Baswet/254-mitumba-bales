@@ -1,3 +1,4 @@
+import { playBale } from '../components/bale-player.js';
 import { mountLayout } from '../components/layout.js';
 import { pic } from '../components/bale-art.js';
 import { cutout } from '../data/cutouts.js';
@@ -103,19 +104,21 @@ qs('[data-store-photo]').addEventListener('click', () => view(LAYERS.length));
 const used = new Set();
 const clips = VIDEOS.filter((v) => !MEDIA[v.cover].stock && !used.has(v.cover) && used.add(v.cover)).sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10);
 const screen = qs('[data-screen]'), film = qs('[data-strip]');
+let clipPlayer = null;
 let clip = Math.max(0, clips.findIndex((v) => v.cover === 'leather-jackets-tan'));
-const post = (v) => `${BUSINESS.social.tiktok.url}/video/${v.id}`;
 function poster(focus) {
+  clipPlayer?.stop();
   const v = clips[clip];
   screen.className = 'fb__screen';
-  screen.innerHTML = `<button type="button" class="fb__poster" data-play aria-label="Play video: ${esc(v.title)}">${pic(v.cover, { sizes: '(max-width: 760px) 74vw, 380px', alt: '' })}<span class="fb__play">${I.play}</span><span class="fb__cap"><b>${esc(v.title)}</b>${v.views ? `${compact(v.views)} views on TikTok` : 'Play video'}</span></button>`;
+  screen.innerHTML = `<button type="button" class="fb__poster" data-play aria-label="Play video: ${esc(v.title)}">${pic(v.cover, { sizes: '(max-width: 760px) 74vw, 380px', alt: '' })}<span class="fb__play">${I.play}</span><span class="fb__cap"><b>${esc(v.title)}</b>${v.views ? `${compact(v.views)} views` : 'Play video'}</span></button>`;
   if (focus) qs('[data-play]', screen).focus({ preventScroll: true });
 }
-// TikTok's own player, loaded only after a press, so sound never starts by itself.
+// our own player and file, loaded only after a press
 function play() {
   const v = clips[clip];
   screen.className = 'fb__screen is-playing';
-  screen.innerHTML = `<iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0&description=0" title="TikTok video: ${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe><div class="fb__bar"><a href="${post(v)}" target="_blank" rel="noopener">Open on TikTok</a><button type="button" data-stop>${I.close} Close</button></div>`;
+  screen.innerHTML = `<div class="fb__film" data-film></div><div class="fb__bar"><button type="button" data-stop>${I.close} Close</button></div>`;
+  clipPlayer = playBale(qs('[data-film]', screen), { file: v.file, sound: v.sound, title: v.title, poster: pic(v.cover, { sizes: '380px', alt: '', eager: true }) });
   qs('[data-stop]', screen).focus({ preventScroll: true });
   announce(`Playing ${v.title}`);
 }
@@ -131,7 +134,7 @@ film.addEventListener('click', (e) => {
   screen.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 });
 // a video left behind stops talking
-new IntersectionObserver(([x]) => { if (!x.isIntersecting) qs('iframe', screen)?.contentWindow.postMessage({ type: 'pause', 'x-tiktok-player': true }, 'https://www.tiktok.com'); }).observe(screen);
+new IntersectionObserver(([x]) => { if (!x.isIntersecting) qs('video', screen)?.pause(); }).observe(screen);
 
 const S = BUSINESS.social;
 qs('[data-social]').innerHTML = [

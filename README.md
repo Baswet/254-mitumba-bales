@@ -13,7 +13,7 @@ It is a static site: plain HTML, CSS and JavaScript, with no dependencies.
 
 Live at **https://baswet.github.io/254-mitumba-bales/**.
 
-Every push to `feature/254-mitumba-premium-frontend` publishes automatically through `.github/workflows/pages.yml`. The workflow runs `node tools/build.mjs`, which bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/images`, `assets/fonts`, `assets/js/dist`) into `_site/`, so docs, tools and source files are not part of the website. Progress shows under the repository's **Actions** tab.
+Every push to `feature/254-mitumba-premium-frontend` publishes automatically through `.github/workflows/pages.yml`. The workflow runs `node tools/build.mjs`, which bundles the page scripts and copies only the public files (the HTML pages, `assets/css`, `assets/img`, `assets/images`, `assets/videos`, `assets/fonts`, `assets/js/dist`) into `_site/`, so docs, tools and source files are not part of the website. Progress shows under the repository's **Actions** tab.
 
 ## After changing the code
 
@@ -28,7 +28,7 @@ The pages load bundled scripts from `assets/js/dist/` so they work without a ser
 | Category (Ladies, Men, Kids, Shoes, Bags, Jackets, Home & Lifestyle) | `category.html?c=<slug>` |
 | Product details | `product.html?id=<product-id>` |
 | New arrivals (posted in the last 30 days) | `new-arrivals.html` |
-| Most watched (TikTok views, not sales) | `best-sellers.html` |
+| Most watched (video views, not sales) | `best-sellers.html` |
 | Inside 254 (video library) | `inside-254.html` |
 | Basket and WhatsApp order | `basket.html` |
 | About, delivery and policies | `about.html` |
@@ -64,6 +64,13 @@ design-references/README.md   Pinterest sources (images kept out of git)
 tools/screenshot.py           full-page screenshots via headless Edge
 ```
 
+## Campaigns, bales and prices (on this computer)
+
+Double-click `Campaign manager.cmd`. It opens a page on this computer for the advertising banners, and a second one for the bales: name, price, stock, photos and video. Changes are saved in `assets/js/data/campaigns.js` and `assets/js/data/edits.js`, with a backup each time. Publish them by committing and pushing.
+
+- Indicative prices: `docs/PRICE-RESEARCH.md`
+- Photos and videos: `docs/MEDIA-LIBRARY.md`. Check them with `node tools/audit_media.mjs`.
+
 ## Editing the catalogue (until there is a backend)
 
 Everything public comes from `assets/js/data/catalogue.js`:
@@ -72,7 +79,7 @@ Everything public comes from `assets/js/data/catalogue.js`:
 - **Stock:** set `availability` to `'in-stock'`, `'confirm'` or `'sold-out'`. Sold-out bales cannot be added to the basket, and baskets drop them automatically.
 - **Hide a bale:** add `published: false`.
 - **Photos:** put the original in `media-originals/client/`, add a line to `tools/build_media.py`, run `python tools/build_media.py`, then add the name to the bale's `images`. The “Store photo” label goes away by itself.
-- **Videos:** a bale with a `video` appears on Inside 254 automatically. Add other videos to `videos.js`.
+- **Videos:** files live in `assets/videos/` and are made by `tools/build_videos.py`. A bale with a `video` appears on Inside 254 automatically. Add other videos to `videos.js`.
 - **New arrivals** are worked out from `postedAt` and `CATALOGUE_AS_OF`, never set by hand.
 
 The data layer is kept apart from the UI, so a backend API can replace these files later.

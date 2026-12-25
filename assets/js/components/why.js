@@ -8,12 +8,12 @@ import { generalLink } from '../lib/whatsapp.js';
 
 // Photos from 254's own posts, each opening the bale it belongs to. Every third one is the narrow shape.
 const STRIP = [
-  ['man-hawaii-shirt', 'Hawaii shirts', 'hawaii-shirts-bale', '50% 22%'],
-  ['sneakers-maroon-hand', 'Sneakers', 'sneakers-bale-30-pairs', '50% 45%'],
+  ['hawaii-shirts-rack', 'Hawaii shirts', 'hawaii-shirts-bale', '50% 22%'],
+  ['sneakers-pastel-studio', 'Sneakers', 'sneakers-bale-30-pairs', '50% 45%'],
   ['leather-jackets-tan', 'Leather jackets', 'premium-leather-jackets-bale', '50% 40%'],
   ['jeans-blue-hanging', 'Ladies jeans', 'creme-ladies-jeans-bale', '50% 50%'],
   ['college-jacket-green', 'College jackets', 'college-jackets-bale', '50% 55%'],
-  ['kids-canvas-orange', 'Kids canvas shoes', 'kids-canvas-shoes-bale', '50% 50%'],
+  ['kids-canvas-check-studio', 'Kids canvas shoes', 'kids-canvas-shoes-bale', '50% 50%'],
   ['hawaii-shirts-rack-2', 'Printed shirts', 'hawaii-shirts-bale', '50% 60%'],
   ['dresses-print-colour', 'Printed dresses', 'premium-dresses-bale', '50% 45%'],
   ['hoodies-rack-colour', 'Hoodies', 'hoodies-bale', '50% 60%'],

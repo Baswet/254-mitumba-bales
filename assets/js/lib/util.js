@@ -20,7 +20,13 @@ export const isNew = (p) => {
 };
 
 export const piecesLabel = (p) =>
-  p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : p.piecesOver ? 'Over ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
+  p.piecesRange ? `Approx. ${p.piecesRange.join(' or ')} ${p.piecesUnit}` : p.piecesTo ? `About ${p.pieces} to ${p.piecesTo} ${p.piecesUnit}` : p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : p.piecesOver ? 'Over ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
+
+/** True when a value is a market estimate and not something the business has confirmed (data/market.js). */
+export const isEstimate = (p, field = 'price') => !!p.market?.includes(field);
+
+/** "45 kg (100 lbs on the tag)", or null when no bale tag shows a weight. */
+export const weightLabel = (p) => (p.weightKg ? `${isEstimate(p, 'weightKg') ? 'About ' : ''}${p.weightKg} kg${p.weightTag ? ` (${p.weightTag} on the tag)` : ''}` : null);
 
 // A bale marked 'confirm' shows no stock wording at all.
 export const AVAILABILITY = {
@@ -31,7 +37,6 @@ export const AVAILABILITY = {
 
 export const productUrl = (p) => `product.html?id=${encodeURIComponent(p.id)}`;
 export const categoryUrl = (slug) => `category.html?c=${encodeURIComponent(slug)}`;
-export const tiktokUrl = (p) => (p.video ? `https://www.tiktok.com/@254mitumbabales/video/${p.video.id}` : null);
 
 export const qs = (sel, root = document) => root.querySelector(sel);
 export const qsa = (sel, root = document) => [...root.querySelectorAll(sel)];

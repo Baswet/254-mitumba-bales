@@ -1,13 +1,17 @@
 import { mountLayout } from '../components/layout.js';
 import { productCard } from '../components/product-card.js';
-import { productMedia, photoKind, photoTag, photoCredit, LABEL } from '../components/bale-art.js';
+import { productMedia, coverName, photoKind, photoTag, photoCredit, LABEL } from '../components/bale-art.js';
 import { createViewer } from '../components/lightbox.js';
 import { setMeta } from '../components/page-bits.js';
 import { I } from '../components/icons.js';
 import { PRODUCTS, productById } from '../data/catalogue.js';
 import { categoryBySlug } from '../data/categories.js';
 import { BUSINESS } from '../data/business.js';
-import { esc, ksh, priceText, piecesLabel, isNew, compact, formatDate, qs, qsa, categoryUrl, tiktokUrl, onSwipe, AVAILABILITY } from '../lib/util.js';
+import { DETAILS } from '../data/details.js';
+import { categoryStrip } from '../components/banner.js';
+import { categoryTiles } from '../components/collection.js';
+import { playBale } from '../components/bale-player.js';
+import { esc, ksh, priceText, piecesLabel, weightLabel, isEstimate, isNew, compact, formatDate, qs, qsa, categoryUrl, onSwipe, AVAILABILITY } from '../lib/util.js';
 import { productEnquiryLink } from '../lib/whatsapp.js';
 import { seen, remember } from '../lib/seen.js';
 
@@ -28,17 +32,21 @@ function render(p) {
   const cat = categoryBySlug(p.category);
   const av = AVAILABILITY[p.availability] || AVAILABILITY.confirm;
   const pcs = piecesLabel(p);
+  const weight = weightLabel(p);
+  const [garment, about, suits] = DETAILS[p.id] || [cat.name, p.description, ''];
+  const typical = (f) => (isEstimate(p, f) ? ' <small class="typ">typical</small>' : '');
   const soldOut = p.availability === 'sold-out';
 
   setMeta(
     `${p.name}${p.price ? ` – ${ksh(p.price)}` : ''} | ${cat.name} Mitumba Bale | 254 Mitumba Bales`,
-    `${p.description} Order from 254 Mitumba Bales, Gikomba, Nairobi.`
+    `${p.description} ${garment} by the bale from 254 Mitumba Bales, Gikomba, Nairobi.`
   );
 
-  const photos = p.images;
+  const photos = p.images.length ? p.images : [coverName(p)];
   const views = photos.map((name, i) => ({ type: 'img', name, i }));
   if (p.video) views.push({ type: 'video' });
-  const watched = p.video?.views ? ` ${compact(p.video.views)} views on TikTok.` : '';
+  const watched = p.video?.similar ? 'This video shows a similar bale.' : p.video?.views ? `${compact(p.video.views)} views` : 'See what the clothes look like.';
+  const videoNote = p.video?.similar ? 'This video shows a similar bale. Yours has its own mix of pieces.' : 'Our own bale video. Pieces vary from bale to bale.';
 
   root.innerHTML = `
   <div class="pdp__top">
@@ -66,15 +74,16 @@ function render(p) {
       <p class="px__tags">${isNew(p) ? '<span class="px__new">New</span>' : ''}<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a></p>
       <h1 class="px__title">${esc(p.name)}</h1>
       <div class="px__price">
-        ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
+        ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>${isEstimate(p) ? '<em class="px__ind">Indicative wholesale price. We confirm it for the current batch.</em>' : ''}` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
       </div>
+      <p class="px__short">${esc(p.description)}</p>
       ${av.label ? `<p class="px__stock px__stock--${av.tone}">${esc(av.label)}</p>` : ''}
       <dl class="px__facts">
-        <div><dt>Contents</dt><dd>${pcs ? esc(pcs) : 'Ask us'}</dd></div>
-        <div><dt>Grade</dt><dd>${p.grade ? esc(p.grade) : 'Ask us'}</dd></div>
-        ${p.sizes ? `<div><dt>Sizes / ages</dt><dd>${esc(p.sizes)}</dd></div>` : ''}
+        ${pcs ? `<div><dt>Contents</dt><dd>${esc(pcs)}${typical('pieces')}</dd></div>` : ''}
+        ${p.grade || p.tagGrade ? `<div><dt>Grade</dt><dd>${esc(p.grade || `${p.tagGrade} on the bale tag`)}</dd></div>` : ''}
+        ${p.sizes ? `<div><dt>Sizes / ages</dt><dd>${esc(p.sizes)}${typical('sizes')}</dd></div>` : ''}
         ${p.origin ? `<div><dt>Origin</dt><dd>${esc(p.origin)}</dd></div>` : ''}
-        ${p.weightKg ? `<div><dt>Weight</dt><dd>${p.weightKg} kg</dd></div>` : ''}
+        ${weight ? `<div><dt>Weight</dt><dd>${esc(weight)}${typical('weightKg')}</dd></div>` : ''}
       </dl>
       <div class="px__order">
         <label class="flabel" for="qty">Number of bales</label>
@@ -86,7 +95,8 @@ function render(p) {
           </div>
           <button class="btn btn--red btn--lg" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''}>${I.bag} Add to basket</button>
         </div>
-        <a class="btn btn--wa btn--lg btn--block" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}">${I.whatsapp} Order on WhatsApp</a>
+        <a class="btn btn--wa btn--lg btn--block" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}">${I.whatsapp} Enquire on WhatsApp</a>
+        <div class="px__two"><a class="btn btn--ghost" data-wa-about="stock" target="_blank" rel="noopener" href="${productEnquiryLink(p, 1, '', 'stock')}">Confirm availability</a><a class="btn btn--ghost" data-wa-about="delivery" target="_blank" rel="noopener" href="${productEnquiryLink(p, 1, '', 'delivery')}">Ask about delivery</a></div>
         <p class="px__confirm">Prices and stock are confirmed on WhatsApp before payment.</p>
       </div>
       <details class="px__ask"><summary>Add a question to your WhatsApp message ${I.chevron}</summary>
@@ -106,11 +116,20 @@ function render(p) {
     </aside>
   </div>
 
-  <section class="specs" aria-labelledby="sp-title">
-    <h2 id="sp-title">Bale details</h2>
-    <dl>
-      ${[['Category', esc(cat.name)], ['Grade', p.grade ? esc(p.grade) : 'Ask us'], ['Quantity', pcs ? esc(pcs) : 'Ask us'], p.sizes && ['Sizes / ages', esc(p.sizes)], p.origin && ['Origin', esc(p.origin)], p.weightKg && ['Weight', `${p.weightKg} kg`], ['Price', priceText(p) ? `${priceText(p)} per bale` : 'On request'], ['Posted', formatDate(p.postedAt)]].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
-    </dl>
+  <section class="about-bale" aria-labelledby="ab-title">
+    <div class="about-bale__copy">
+      <h2 id="ab-title">About this bale</h2>
+      <p>${esc(about)}</p>
+      ${suits ? `<h3>Good stock for</h3><p>${esc(suits)}</p>` : ''}
+      <h3>Buying this bale</h3>
+      <p>${p.price != null ? `The price is for the whole bale. ${isEstimate(p) ? 'It is an estimate from current Kenyan wholesale prices. ' : ''}` : p.priceRange ? 'The price depends on the bale you choose. ' : 'Ask us for today’s price. '}We confirm the price and stock on WhatsApp before you pay. ${p.advertisedDelivery ? 'We advertised this bale with free delivery; tell us your town and we will confirm it.' : 'Tell us your town and we will arrange delivery, or collect it in Gikomba.'}</p>
+    </div>
+    <div class="about-bale__specs">
+      <h2 id="sp-title">Bale details</h2>
+      <table aria-labelledby="sp-title"><tbody>
+        ${[['Product', esc(garment)], ['Category', `<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a>`], ['Bale selection', p.grade ? esc(p.grade) : ''], ['Number on the bale tag', p.tagGrade && esc(p.tagGrade)], ['Quantity', pcs ? esc(pcs) + typical('pieces') : ''], ['Weight', weight ? esc(weight) + typical('weightKg') : ''], ['Sizes / ages', p.sizes ? esc(p.sizes) + typical('sizes') : ''], ['Origin', p.origin ? esc(p.origin) : ''], ['Price', priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ' <small class="typ">indicative</small>' : ''}` : ''], ['Posted', p.postedAt && formatDate(p.postedAt)]].filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
   </section>
 
   <section class="inside ${p.video ? '' : 'inside--novideo'}" aria-labelledby="in-title">
@@ -118,9 +137,9 @@ function render(p) {
       <h2 class="inside__title" id="in-title">What’s inside this bale?</h2>
       <p class="inside__lead">${p.video ? 'Watch the bale video and see the kind of pieces you can sell.' : 'See the kind of pieces you can sell. Ask us for more photos on WhatsApp.'}</p>
       <ul class="ticks">${(p.highlights || []).map((h) => `<li>${I.check}<span>${esc(h)}</span></li>`).join('')}</ul>
-      <p class="inside__src">${esc(p.description)} <a href="${p.video ? tiktokUrl(p) : p.sourceUrl}" target="_blank" rel="noopener">See it on ${p.video ? 'TikTok' : 'Facebook'}</a>, ${formatDate(p.postedAt)}.</p>
+      ${p.postedAt ? `<p class="inside__src">Posted ${formatDate(p.postedAt)}.</p>` : ''}
     </div>
-    ${p.video ? `<div class="inside__video" data-inside><button type="button" data-inside-play>${productMedia(p)}<span class="inside__play">${I.play}</span><span class="inside__cap"><b>Play the bale video</b><small>From our TikTok.${watched}</small></span></button></div>` : ''}
+    ${p.video ? `<div class="inside__video" data-inside><button type="button" data-inside-play>${productMedia(p)}<span class="inside__play">${I.play}</span><span class="inside__cap"><b>Play the bale video</b><small>${watched}</small></span></button></div>` : ''}
     <div class="inside__photos">
       <h3>A closer look</h3>
       <div class="inside__grid">${photos.slice(0, 2).map((n, i) => `<button type="button" data-zoom="${i}" aria-label="Open photo ${i + 1} larger">${productMedia(p, { index: i, variant: 'card' })}${photoTag(n)}</button>`).join('')}</div>
@@ -141,20 +160,24 @@ function render(p) {
     <div class="shelf__head"><h2 id="rel-title">Similar bales</h2><a class="shelf__all" href="${categoryUrl(cat.slug)}">All ${esc(cat.name.toLowerCase())} ${I.arrow}</a></div>
     <div class="shelf__rail" data-related></div>
   </section>
+  ${categoryStrip(cat.slug) ? `<div class="cp-solo">${categoryStrip(cat.slug)}</div>` : ''}
   <section class="shelf" aria-labelledby="seen-title" data-seen-sec hidden>
     <div class="shelf__head"><h2 id="seen-title">Recently viewed</h2></div>
     <div class="shelf__rail" data-seen></div>
   </section>
+  <section class="shelf shelf--slim" aria-labelledby="oc-title"><div class="shelf__head"><h2 id="oc-title">Other collections</h2></div>${categoryTiles(cat.slug)}</section>
 
   <div class="mobile-buy" aria-label="Quick order">
-    <span class="price ${p.price == null ? 'price--ask' : ''}">${priceText(p) || 'Ask price'}</span>
+    <span class="price ${p.price == null ? 'price--ask' : ''}">${priceText(p) || 'Ask price'}${isEstimate(p) ? '<small>Indicative</small>' : ''}</span>
     <button class="btn btn--red" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.bag} Add</button>
     <a class="btn btn--wa" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}" aria-label="Order on WhatsApp">${I.whatsapp} Order</a>
   </div>`;
 
-  // Gallery behaviour. The video loads from TikTok only after a visitor presses play.
+  // Gallery behaviour. The video loads only after a visitor presses play.
   const main = qs('[data-main]', root);
-  const player = `<iframe src="https://www.tiktok.com/player/v1/${p.video?.id}?autoplay=1&rel=0&description=0" title="TikTok video: ${esc(p.name)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`;
+  // This bale's own video, in our player: no feed and no other videos.
+  const watch = (box) => (playing = playBale(box, { file: p.video.file, sound: p.video.sound, title: p.name, poster: productMedia(p, { variant: 'main' }) }));
+  let playing = null;
   const inside = qs('[data-inside]', root);
   const insidePoster = inside && inside.innerHTML;
   const zoom = createViewer(photos.map((name) => ({ name })));
@@ -164,10 +187,12 @@ function render(p) {
     const v = views[at];
     qsa('[data-view]', root).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === at)));
     main.classList.toggle('is-video', v.type === 'video');
-    qs('[data-note]', root).innerHTML = v.type === 'video' ? 'Video of this bale.' : LABEL[photoKind(v.name)][1] + photoCredit(v.name);
+    qs('[data-note]', root).innerHTML = v.type === 'video' ? videoNote : LABEL[photoKind(v.name)][1] + photoCredit(v.name);
+    playing?.stop();
     if (v.type === 'video') {
       if (play && inside) inside.innerHTML = insidePoster; // never two players at once
-      main.innerHTML = play ? player : `<button type="button" class="px__poster" data-watch>${productMedia(p)}<span class="px__play">${I.play}</span><strong>Watch the bale</strong><small>From our TikTok.${watched}</small></button>`;
+      if (play) return watch(main);
+      main.innerHTML = `<button type="button" class="px__poster" data-watch>${productMedia(p)}<span class="px__play">${I.play}</span><strong>Watch the bale</strong><small>${watched}</small></button>`;
     } else {
       main.innerHTML = `<button type="button" class="px__zoom" data-zoom="${v.i}" aria-label="Open this photo larger">${productMedia(p, { index: v.i, eager: n === 0 })}</button>${photoTag(v.name)}`;
     }
@@ -188,7 +213,7 @@ function render(p) {
     }
     if (e.target.closest('[data-inside-play]')) {
       show(0);
-      inside.innerHTML = player;
+      watch(inside);
     }
     const z = e.target.closest('[data-zoom]');
     if (z) zoom(Number(z.dataset.zoom));
@@ -210,17 +235,17 @@ function render(p) {
   function updateWa() {
     const q = Math.max(1, Math.min(20, parseInt(qty.value, 10) || 1));
     qsa('[data-wa-order]', root).forEach((a) => (a.href = productEnquiryLink(p, q, ask.value.trim())));
+    qsa('[data-wa-about]', root).forEach((a) => (a.href = productEnquiryLink(p, q, ask.value.trim(), a.dataset.waAbout)));
   }
   qty.addEventListener('change', () => { qty.value = Math.max(1, Math.min(20, parseInt(qty.value, 10) || 1)); updateWa(); });
   qty.addEventListener('input', updateWa);
   ask.addEventListener('input', updateWa);
 
-  // Similar bales: the same category first, then the same grade at the closest price. Nothing unrelated.
-  const others = PRODUCTS.filter((x) => x.id !== p.id && x.published !== false);
+  // Similar bales: this category only. The same kind of garment first, then the same grade, then the closest price.
+  const others = PRODUCTS.filter((x) => x.id !== p.id && x.published !== false && x.category === p.category);
+  const kind = (x) => (DETAILS[x.id]?.[0] || '').toLowerCase().split(' ').pop();
   const far = (x) => Math.abs((x.price ?? x.priceRange?.[0] ?? 1e6) - (p.price ?? p.priceRange?.[0] ?? 1e6));
-  const same = others.filter((x) => x.category === p.category).sort((x, y) => (y.grade === p.grade) - (x.grade === p.grade) || far(x) - far(y));
-  const close = others.filter((x) => x.category !== p.category && p.grade && x.grade === p.grade).sort((x, y) => far(x) - far(y));
-  const related = [...same, ...close].slice(0, 5);
+  const related = others.sort((x, y) => (kind(y) === kind(p)) - (kind(x) === kind(p)) || (y.grade === p.grade) - (x.grade === p.grade) || far(x) - far(y)).slice(0, 8);
   qs('[data-related]', root).innerHTML = related.map((x) => productCard(x)).join('');
   qs('[data-related-sec]', root).hidden = !related.length;
 
@@ -236,7 +261,8 @@ function render(p) {
     '@type': 'Product',
     name: p.name,
     category: `${cat.name} mitumba bales`,
-    description: p.description,
+    description: `${p.description} ${about}`,
+    url: location.href,
     brand: { '@type': 'Brand', name: BUSINESS.name },
     ...(p.price != null ? { offers: { '@type': 'Offer', priceCurrency: 'KES', price: p.price, url: location.href, seller: { '@type': 'Organization', name: BUSINESS.name } } } : {}),
   };

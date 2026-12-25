@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bale editor | 254 Mitumba Bales</title>
+<link rel="stylesheet" href="/assets/css/styles.css"><link rel="stylesheet" href="/assets/css/market.css"><link rel="stylesheet" href="/assets/css/campaigns.css">
+<style>
+body { background: var(--paper); padding: 0 0 90px; }
+.cm { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; max-width: 1500px; margin: 0 auto; padding: 16px; }
+.cm-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 20px; background: var(--ink); color: #fff; }
+.cm-top h1 { margin-right: auto; font-size: 28px; font-weight: 800; font-stretch: 62%; }
+.cm-top p { font-size: 15px; }
+.cm-top input { height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); }
+.pv > div { min-width: 0; }
+.box { padding: 16px; border-radius: 12px; background: #fff; }
+.box h2 { font-size: 24px; font-weight: 800; font-stretch: 62%; }
+#list h3 { margin: 16px 0 4px; font-size: 14px; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 4px; border-top: 1px solid var(--line); }
+.row > button:first-child { flex: 1; min-height: 46px; text-align: left; font-weight: 600; line-height: 1.2; }
+.row small { display: block; font-weight: 500; color: var(--muted); }
+.row.is-on { background: var(--honey); box-shadow: -8px 0 0 var(--honey), 8px 0 0 var(--honey); }
+.row .mv { width: 34px; height: 40px; font-size: 18px; } .mv:disabled { opacity: .25; }
+.live { color: var(--wa) !important; } .off { color: var(--error) !important; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-top: 14px; }
+form label, form .f { display: grid; gap: 4px; font-size: 14.5px; font-weight: 600; } form .w { grid-column: 1 / -1; }
+form input:not([type=color]):not([type=checkbox]), form select { width: 100%; height: 44px; padding: 0 10px; border: 1px solid var(--field); border-radius: 8px; background: #fff; }
+form input[type=file] { padding: 9px 10px; } form input[type=color] { width: 80px; height: 44px; padding: 2px; }
+form small { font-weight: 500; color: var(--muted); }
+.chk { display: flex !important; align-items: center; } .chk input { width: 20px; height: 20px; }
+.pv { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; align-items: start; margin-top: 14px; }
+.pv h3 { margin-bottom: 6px; font-size: 14.5px; } .pv iframe { display: block; max-width: none; width: 100%; border: 0; border-radius: 12px; background: var(--paper); }
+#say { position: fixed; z-index: 9; left: 50%; bottom: 20px; max-width: min(720px, 92vw); padding: 14px 18px; border-radius: 10px; background: var(--ink); color: #fff; translate: -50% 0; white-space: pre-line; } #say:empty { display: none; } #say.bad { background: var(--error); }
+@media (max-width: 1100px) { .cm, .pv { grid-template-columns: minmax(0, 1fr); } }
+textarea { width: 100%; min-height: 84px; padding: 10px; border: 1px solid var(--field); border-radius: 8px; background: #fff; }
+.ph { display: flex; flex-wrap: wrap; gap: 10px; } .ph figure { position: relative; width: 116px; font-size: 12.5px; line-height: 1.25; } .ph img { display: block; width: 116px; height: 116px; border-radius: 8px; object-fit: cover; }
+.ph figure button { min-width: 36px; min-height: 36px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.lib { max-height: 320px; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 8px; } .lib button { width: 92px; } .lib img { width: 92px; height: 92px; } .st { padding: 10px 12px; border-radius: 8px; background: var(--honey); font-size: 14.5px; }
+#find { width: 100%; height: 44px; margin-top: 10px; padding: 0 10px; border: 1px solid var(--field); border-radius: 8px; } #list { max-height: 74vh; overflow: auto; padding: 0 8px; }
+</style>
+</head>
+<body class="mk">
+<header class="cm-top"><h1>Bale editor</h1><a class="btn btn--amber" href="/">Campaigns</a><p>Changes are saved on this computer. They reach customers when the website is published.</p><button class="btn btn--red" id="save" type="button">Save this bale</button></header>
+<main class="cm"><section class="box" aria-label="Bales"><h2>Bales</h2><input id="find" type="search" placeholder="Find a bale" aria-label="Find a bale"><div id="list"></div></section>
+<section class="box" id="edit" aria-label="Edit bale"></section></main>
+<div id="say" role="status"></div>
+<script type="module" src="/tools/campaigns/bales.js"></script>
+</body>
+</html>

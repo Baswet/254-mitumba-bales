@@ -1,13 +1,12 @@
-// Video cards and the player window. Nothing loads from TikTok until a visitor presses play.
+// Video cards and the player window. The window holds one video: the one that was pressed. No queue, no suggestions.
 // `orientation: 'landscape'` on a video switches the player to a wide frame; the default is portrait.
 import { VIDEOS, videoCategory } from '../data/videos.js';
 import { productById } from '../data/catalogue.js';
 import { pic } from './bale-art.js';
+import { playBale } from './bale-player.js';
 import { I } from './icons.js';
 import { esc, ksh, priceText, compact, formatDate, productUrl } from '../lib/util.js';
 import { generalLink, productEnquiryLink } from '../lib/whatsapp.js';
-
-const postUrl = (v) => `https://www.tiktok.com/@254mitumbabales/video/${v.id}`;
 
 export function videoCard(v, o = {}) {
   return `<article class="vcard ${o.big ? 'vcard--big' : ''}">
@@ -22,14 +21,12 @@ export function videoCard(v, o = {}) {
 </article>`;
 }
 
-let dlg, list = VIDEOS, at = 0;
+let dlg, player;
 
-function draw() {
-  const v = list[at];
+function draw(v) {
   const p = v.product ? productById(v.product) : null;
-  const many = list.length > 1;
   dlg.innerHTML = `<div class="vmodal__in ${v.orientation === 'landscape' ? 'is-landscape' : ''}">
-    <div class="vmodal__frame"><iframe src="https://www.tiktok.com/player/v1/${v.id}?autoplay=1&rel=0&description=0" title="${esc(v.title)}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>
+    <div class="vmodal__frame" data-vm-frame></div>
     <div class="vmodal__info">
       <p class="vmodal__cat">${esc(videoCategory(v.cat).name)}</p>
       <h2 class="vmodal__title" id="vm-title">${esc(v.title)}</h2>
@@ -37,16 +34,16 @@ function draw() {
       <p class="note">Posted ${formatDate(v.date)}${v.views ? ` · ${compact(v.views)} views` : ''}</p>
       ${p ? `<a class="btn btn--light" href="${productUrl(p)}">See this bale${priceText(p) ? ` · ${priceText(p)}` : ''}</a>` : ''}
       <a class="btn btn--wa" target="_blank" rel="noopener" href="${p ? productEnquiryLink(p) : generalLink(`Hello 254 Mitumba Bales, I watched your video “${v.title}” and would like to know more.`)}">${I.whatsapp} Ask on WhatsApp</a>
-      <a class="vmodal__link" href="${postUrl(v)}" target="_blank" rel="noopener">Open on TikTok</a>
-      ${many ? `<div class="vmodal__nav"><button type="button" data-vm="-1">${I.back} Previous</button><button type="button" data-vm="1">Next ${I.arrow}</button></div>` : ''}
     </div>
     <button type="button" class="icon-btn vmodal__close" data-vm="0" autofocus aria-label="Close video">${I.close}</button>
   </div>`;
+  player = playBale(dlg.querySelector('[data-vm-frame]'), { file: v.file, sound: v.sound, title: v.title, poster: pic(v.cover, { sizes: '460px', alt: '', eager: true }) });
 }
 
 // Emptying the window stops the video at once.
 function clear() {
   if (dlg.open) return;
+  player?.stop();
   dlg.innerHTML = '';
   document.body.classList.remove('no-scroll');
 }
@@ -59,32 +56,26 @@ function ensure() {
   dlg.setAttribute('aria-labelledby', 'vm-title');
   document.body.append(dlg);
   dlg.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-vm]');
-    if (b) {
-      const d = Number(b.dataset.vm);
-      if (!d) return shut();
-      at = (at + d + list.length) % list.length;
-      draw();
-      dlg.querySelector(`[data-vm="${d}"]`).focus();
-    } else if (e.target === dlg) shut();
+    if (e.target.closest('[data-vm]') || e.target === dlg) shut();
   });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); shut(); }); // Escape key
   dlg.addEventListener('close', clear);
 }
 
-export function openVideo(id, from = VIDEOS) {
+/** Opens one video by its id. */
+export function openVideo(id) {
+  const v = VIDEOS.find((x) => x.id === id);
+  if (!v) return;
   ensure();
-  list = from.some((v) => v.id === id) ? from : VIDEOS;
-  at = Math.max(0, list.findIndex((v) => v.id === id));
-  draw();
+  draw(v);
   document.body.classList.add('no-scroll');
   dlg.showModal();
 }
 
-/** Makes every [data-video] button inside `root` open the player. */
-export function wireVideos(root, getList = () => VIDEOS) {
-  root.addEventListener('click', (e) => {
+/** Makes every [data-video] button on the page open its own video. Called once, by mountLayout. */
+export function wireVideos() {
+  document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-video]');
-    if (b) openVideo(b.dataset.video, getList());
+    if (b) openVideo(b.dataset.video);
   });
 }

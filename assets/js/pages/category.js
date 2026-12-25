@@ -3,6 +3,7 @@ import { mountCatalogue } from '../components/catalogue-view.js';
 import { renderHeroArt, setMeta } from '../components/page-bits.js';
 import { PRODUCTS } from '../data/catalogue.js';
 import { categoryBySlug } from '../data/categories.js';
+import { categoryStrip } from '../components/banner.js';
 import { categoryTiles } from '../components/collection.js';
 import { quickLinks } from '../components/category-board.js';
 import { qs } from '../lib/util.js';
@@ -31,6 +32,8 @@ function showCategory(cat) {
     products: PRODUCTS,
     lockCategory: cat.slug,
     title: cat.name,
+    // The category's own campaign, after the first two rows (or after the last bale in a small category).
+    bands: [{ after: Math.min(8, count), html: categoryStrip(cat.slug) }],
     emptyText: count ? 'No bales match these filters.' : `Ask our team about ${cat.name.toLowerCase()} bales.`,
   });
 }

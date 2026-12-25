@@ -5,21 +5,21 @@
 
 export const CATEGORIES = [
   {
-    slug: 'ladies', cover: 'orange-jacket', second: 'jeans-tagged-rows', name: 'Ladies',
-    blurb: 'Dresses, jeans, tops, skirts and palazzo pants.',
+    slug: 'ladies', cover: 'dresses-print-pile', second: 'jeans-tagged-rows', name: 'Ladies',
+    blurb: 'Dresses, jeans, tops, skirts, dungarees and palazzo pants.',
     intro: 'Colour, comfort and everyday style for the woman who loves to dress well. Browse dresses, creme-grade jeans, tops, skirts and flowing palazzo pants for your boutique or stall.',
     lines: [['Dresses', 'dresses'], ['Jeans', 'jeans'], ['Tops', 'tops'], ['Skirts', 'skirts']],
     theme: { bg: 'var(--peach)', ink: 'var(--ink)' },
   },
   {
-    slug: 'men', cover: 'man-hawaii-shirt', second: 'hawaii-shirts-rack', name: 'Men & Unisex',
+    slug: 'men', cover: 'hoodies-rack-colour', second: 'hawaii-shirts-rack', name: 'Men & Unisex',
     blurb: 'Shirts, T-shirts, hoodies, shorts and trackpants.',
     intro: 'Easy pieces that sell all year. From bold Hawaii prints and cotton shirts to T-shirts, hoodies, shorts and trackpants, build a rail with something for every customer.',
     lines: [['Shirts', 'shirts'], ['Hoodies', 'hoodies'], ['Trackpants', 'trackpants']],
     theme: { bg: 'var(--ink)', ink: '#fff' },
   },
   {
-    slug: 'kids', cover: 'kids-jeans-pink', second: 'kids-sneakers-lilac', name: 'Kids',
+    slug: 'kids', cover: 'kids-fleece-rail', second: 'kids-sneakers-lilac-studio', name: 'Kids',
     blurb: 'Babylight, children\u2019s jeans, T-shirts, dresses and winter mix.',
     intro: 'Little sizes, big variety. Find soft babylight, playful dresses, bright jeans, T-shirts and warm winter mixes for growing children and the parents who shop for them.',
     lines: [['Babylight', 'babylight'], ['Dresses', 'dresses'], ['Jeans', 'jeans']],
@@ -33,9 +33,10 @@ export const CATEGORIES = [
     theme: { bg: 'var(--cocoa-2)', ink: '#fff' },
   },
   {
-    slug: 'bags', cover: 'backpack-wall', name: 'Bags',
-    blurb: 'School bags for every term.',
-    intro: 'Carry-anywhere favourites for school, college and the daily commute. Explore our school bag bales and ask our team about the styles inside.',
+    slug: 'bags', cover: 'backpack-wall', name: 'Bags & Caps',
+    blurb: 'Schoolbags, backpacks and caps.',
+    intro: 'Carry-anywhere favourites for school, college and travel, plus caps for every head. Compare our schoolbag, backpack and cap bales.',
+    lines: [['Schoolbags', 'schoolbags'], ['Backpacks', 'backpacks'], ['Caps', 'caps']],
     theme: { bg: 'var(--ivory)', ink: 'var(--ink)' },
   },
   {
@@ -47,8 +48,8 @@ export const CATEGORIES = [
   },
   {
     slug: 'home-lifestyle', cover: 'bedding-yellow', name: 'Home & Lifestyle',
-    blurb: 'Household bales, bed linen and textiles.',
-    intro: 'Bring comfort home. Our household bales cover bed linen and everyday textiles in cheerful prints. Tell us what your customers need and we will help you choose.',
+    blurb: 'Household bales, bed linen and nightwear.',
+    intro: 'Bring comfort home. Our household bales cover bed linen and everyday textiles in cheerful prints, with fleece pajamas for cold nights. Tell us what your customers need and we will help you choose.',
     theme: { bg: 'var(--sand)', ink: 'var(--ink)' },
   },
 ];

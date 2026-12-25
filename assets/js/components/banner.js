@@ -1,41 +1,50 @@
-// The advertising system: one banner drawn in three formats, plus the main campaign slider.
-// The campaigns themselves are in data/banners.js.
-import { MEDIA } from '../data/media.js';
-import { pic } from './bale-art.js';
+// The advertising system. One campaign is drawn in four formats: hero, double, triple and strip.
+// What shows, where and when is decided in data/campaigns.js and lib/campaigns.js.
 import { I } from './icons.js';
 import { esc, qs, qsa } from '../lib/util.js';
+import { campaignsFor } from '../lib/campaigns.js';
 
-const cut = ([name, h, right, bottom, wide]) => `<img${wide ? ' class="ad__wide"' : ''} src="assets/images/cutouts/${name}.webp" alt="" decoding="async" style="height:${h}%;right:${right}%;bottom:${bottom}%">`;
-const SIZES = { hero: '(max-width: 900px) 94vw, 960px', promo: '(max-width: 900px) 48vw, 340px', wide: '(max-width: 900px) 94vw, 1320px' };
+// Size of each picture, so the page never moves while one loads. [desktop w, h, mobile w, h]
+const SIZE = { hero: [2000, 640, 800, 860], double: [1300, 520, 800, 440], triple: [900, 640, 800, 340], strip: [2000, 300, 800, 330] };
 
-/** @param b a banner from data/banners.js  @param format hero | promo | wide */
-export function banner(b, format = 'wide', o = {}) {
-  // With two buttons the banner is a plain box: each button is its own link.
-  if (b.second) return `<div class="ad ad--${format} ad--${b.tone} ad--photo ad--two">
-    <span class="ad__art">${pic(b.photo, { sizes: '(max-width: 900px) 94vw, 620px', eager: o.eager, style: `object-position:${b.pos || '50% 50%'}` })}</span>
-    <div class="ad__copy"><strong>${esc(b.title)}</strong><span>${esc(b.text)}</span>
-      <p class="ad__btns"><a class="ad__cta" href="${b.href}">${esc(b.cta)}${I.arrow}</a><a class="ad__cta ad__cta--2" href="${b.second.href}">${I.play}${esc(b.second.cta)}</a></p></div>
-  </div>`;
-  return `<a class="ad ad--${format} ad--${b.tone}${b.photo ? ' ad--photo' : ''}" href="${b.href}">
-    <span class="ad__art" aria-hidden="true">${b.photo ? pic(b.photo, { sizes: SIZES[format], alt: '', eager: o.eager, style: `object-position:${b.pos || '50% 50%'}` }) : b.art.map(cut).join('')}</span>
-    <span class="ad__copy"><strong>${esc(b.title)}</strong>${b.text ? `<span>${esc(b.text)}</span>` : ''}<b class="ad__cta">${b.play ? I.play : ''}${esc(b.cta)}${b.play ? '' : I.arrow}</b></span>
-    ${b.photo && MEDIA[b.photo].stock ? '<span class="tag">Representative</span>' : ''}
+/** @param c a campaign  @param format hero | double | triple | strip  @param o {eager} for the first picture of the page */
+export function campaign(c, format, o = {}) {
+  const [w, h, mw, mh] = SIZE[format];
+  return `<a class="cp cp--${format} cp--${c.ink}" href="${esc(c.href)}" style="--ground:${esc(c.ground)}" data-campaign="${esc(c.id)}">
+    <picture><source media="(max-width: 760px)" srcset="${esc(c.mobileImage)}" width="${mw}" height="${mh}"><img src="${esc(c.image)}" width="${w}" height="${h}" alt="${esc(c.alt)}" ${o.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>
+    <span class="cp__copy"><strong>${esc(c.title)}</strong>${c.text ? `<span>${esc(c.text)}</span>` : ''}<b class="cp__cta">${esc(c.cta)}${I.arrow}</b></span>
+    ${c.editorial ? '<small class="cp__note">Styled photo</small>' : ''}
   </a>`;
 }
 
+/** Fills one advertising space, or removes it when nothing is running there. */
+export function mountPlacement(root, placement, format = placement) {
+  if (!root) return;
+  const list = campaignsFor(placement);
+  root.hidden = !list.length;
+  root.dataset.n = list.length;
+  root.innerHTML = list.map((c) => campaign(c, format)).join('');
+}
+
+/** The strip for a category page or bale page, or '' when none is running. */
+export const categoryStrip = (slug) => campaignsFor(`strip:${slug}`).slice(0, 1).map((c) => campaign(c, 'strip')).join('');
+
 /** Main campaign slider. Swipe, arrows, dots and a pause button; it turns by itself until the visitor takes over. */
-export function mountCampaigns(root, list) {
+export function mountCampaigns(root, list = campaignsFor('hero')) {
   const n = list.length;
-  root.innerHTML = `<div class="ads__track" data-track>${list.map((b, i) => `<div class="ads__slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">${banner(b, 'hero', { eager: i === 0 })}</div>`).join('')}</div>
+  root.hidden = !n;
+  if (!n) return;
+  root.innerHTML = `<div class="ads__track" data-track>${list.map((b, i) => `<div class="ads__slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">${campaign(b, 'hero', { eager: i === 0 })}</div>`).join('')}</div>
   <div class="ads__nav">
     <button type="button" class="ads__pause" data-pause aria-label="Pause the campaigns"></button>
     ${list.map((b, i) => `<button type="button" class="ads__dot" data-to="${i}" aria-label="Campaign ${i + 1}: ${esc(b.title)}"><i></i></button>`).join('')}
   </div>
   <button type="button" class="ads__arrow ads__arrow--p" data-by="-1" aria-label="Previous campaign">${I.back}</button>
   <button type="button" class="ads__arrow ads__arrow--n" data-by="1" aria-label="Next campaign">${I.arrow}</button>`;
+  if (n === 1) qsa('.ads__nav, .ads__arrow', root).forEach((e) => e.remove());
   const track = qs('[data-track]', root), slides = qsa('.ads__slide', root), dots = qsa('[data-to]', root), pause = qs('[data-pause]', root);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let at = 0, playing = !calm, timer = 0;
+  let at = 0, playing = !calm && n > 1, timer = 0;
 
   const paint = (i) => {
     at = i;
@@ -51,6 +60,7 @@ export function mountCampaigns(root, list) {
     playing = on;
     clearInterval(timer);
     if (on) timer = setInterval(() => { if (!document.hidden && !root.matches(':hover, :focus-within')) go(at + 1); }, 6500);
+    if (!pause) return;
     pause.innerHTML = on ? '<svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>' : I.play;
     pause.setAttribute('aria-label', on ? 'Pause the campaigns' : 'Play the campaigns');
   };

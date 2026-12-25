@@ -1,37 +1,39 @@
 // Builds WhatsApp links that always name the exact bale(s) being discussed.
 import { BUSINESS } from '../data/business.js';
-import { ksh, piecesLabel, priceText } from './util.js';
+import { isEstimate, ksh, piecesLabel, priceText } from './util.js';
 
 const link = (text) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 
-// Only share a link when the site is actually online (not opened from a file on this computer).
-const pageUrl = (p) => {
-  if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) return '';
-  try {
-    return new URL(`product.html?id=${encodeURIComponent(p.id)}`, location.href).href;
-  } catch {
-    return '';
-  }
+// The public address, used when the site is being viewed on this computer, so every message carries a working link.
+const LIVE = 'https://baswet.github.io/254-mitumba-bales/';
+export const pageUrl = (p) => {
+  const here = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) ? location.href : LIVE;
+  return new URL(`product.html?id=${encodeURIComponent(p.id)}`, here).href;
 };
 
 const productLines = (p, qty) =>
   [
     `• ${p.name}`,
-    `  Price: ${priceText(p) ? priceText(p) + ' per bale' : 'please quote'}`,
+    `  Price: ${priceText(p) ? priceText(p) + ' per bale' + (isEstimate(p) ? ' (indicative price on your website, please confirm)' : '') : 'please quote'}`,
     piecesLabel(p) ? `  Contents: ${piecesLabel(p)}` : null,
     `  Quantity: ${qty} bale${qty > 1 ? 's' : ''}`,
   ]
     .filter(Boolean)
     .join('\n');
 
-export function productEnquiryLink(p, qty = 1, enquiry = '') {
+const OPENING = { order: 'I would like to order or ask about this bale:', stock: 'please confirm if this bale is available today:', delivery: 'I would like to ask about delivery for this bale:' };
+const QUESTION = { order: 'Is it available, and what is the delivery arrangement?', stock: 'Is it in stock, and is the price the same?', delivery: 'How do you deliver, how long does it take and what does it cost? My town is: ' };
+
+/** @param about order | stock | delivery: what the customer pressed */
+export function productEnquiryLink(p, qty = 1, enquiry = '', about = 'order') {
   const text = [
-    `Hello ${BUSINESS.name}, I would like to order or ask about this bale:`,
+    `Hello ${BUSINESS.name}, ${OPENING[about]}`,
     '',
     productLines(p, qty),
-    pageUrl(p) ? `  Link: ${pageUrl(p)}` : null,
+    `  Link: ${pageUrl(p)}`,
     '',
-    enquiry ? `My question: ${enquiry}` : 'Is it available, and what is the delivery arrangement?',
+    about !== 'order' || !enquiry ? QUESTION[about] : null,
+    enquiry ? `My question: ${enquiry}` : null,
   ]
     .filter((l) => l !== null)
     .join('\n');
@@ -42,9 +44,9 @@ export function basketOrderLink(lines, totals, customer) {
   const text = [
     `Hello ${BUSINESS.name}, I would like to order these bales:`,
     '',
-    ...lines.map((l) => productLines(l.product, l.qty)),
+    ...lines.map((l) => `${productLines(l.product, l.qty)}\n  Link: ${pageUrl(l.product)}`),
     '',
-    totals.total ? `Total for priced bales: ${ksh(totals.total)}` : null,
+    totals.total ? `Total${totals.unpriced ? ' for priced bales' : ''}: ${ksh(totals.total)}${lines.some((l) => isEstimate(l.product)) ? ' (includes indicative prices, please confirm)' : ''}` : null,
     totals.unpriced ? `${totals.unpriced} bale type(s) need a price quote.` : null,
     '',
     `Name: ${customer.name}`,

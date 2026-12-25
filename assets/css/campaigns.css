@@ -1,0 +1,88 @@
+/* =====================================================================
+   CAMPAIGNS: the advertising system (components/banner.js draws it, data/campaigns.js fills it).
+   One flat ground per campaign, one short line of heavy condensed type, one button, real stock photos.
+   Words sit on the flat part of the picture, so they never fight with a photo.
+     hero 2000x640 / 800x860    double 1300x520 / 800x440
+     triple 900x640 / 800x340   strip 2000x300 / 800x330   (desktop / phone pictures are drawn separately)
+   ===================================================================== */
+.cp { position: relative; display: block; overflow: hidden; border-radius: var(--r-panel); background: var(--ground); color: var(--ink); text-decoration: none; }
+.cp--light { color: #fff; }
+.cp picture { display: block; }
+.cp img { display: block; width: 100%; height: auto; }
+.cp__copy { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; width: 41%; padding: 0 0 0 3.4%; }
+.cp__copy strong { font-weight: 850; font-stretch: 62%; line-height: .9; text-transform: uppercase; text-wrap: balance; }
+.cp__copy > span { max-width: 32ch; line-height: 1.35; text-wrap: pretty; }
+.cp__cta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--r-card); background: var(--ink); color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; transition: background-color .15s, color .15s; }
+.cp__cta .i { width: 18px; height: 18px; transition: translate .2s; }
+.cp--light .cp__cta { background: var(--amber); color: var(--ink); }
+.cp:hover .cp__cta { background: #fff; color: var(--ink); }
+.cp:hover .cp__cta .i { translate: 4px 0; }
+.cp:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.cp__note { position: absolute; right: 10px; top: 10px; padding: 4px 6px; border-radius: 4px; background: rgb(255 255 255 / .9); color: var(--ink); font-size: 11.5px; font-weight: 600; line-height: 1; }
+
+/* main slider */
+.ads__main { position: relative; overflow: hidden; margin-top: 16px; border-radius: var(--r-panel); }
+.ads__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.ads__track::-webkit-scrollbar { display: none; }
+.ads__slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.cp--hero { border-radius: 0; }
+.cp--hero:focus-visible { outline-offset: -6px; }
+.cp--hero.cp--light:focus-visible { outline-color: var(--amber); }
+.cp--hero .cp__copy { gap: 14px; padding-bottom: 14px; }
+.cp--hero strong { font-size: clamp(46px, 6.1vw, 94px); }
+.cp--hero .cp__copy > span { font-size: clamp(16px, 1.45vw, 20px); }
+.cp--hero .cp__cta { min-height: 50px; padding: 0 22px; font-size: 16.5px; }
+
+/* two-up and three-up; they close ranks by themselves when a campaign ends */
+.cp-row { display: grid; gap: var(--gap-panel); margin-top: var(--gap-panel); }
+.cp-row[hidden] { display: none; }
+.cp-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cp-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cp-row[data-n="1"] { grid-template-columns: 1fr; }
+.cp-row[data-n="1"] .cp { max-height: 300px; }
+.cp-row[data-n="1"] img { height: 300px; object-fit: cover; object-position: 100% 50%; }
+.cp-row--3[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cp--double strong { font-size: clamp(30px, 3.4vw, 52px); }
+.cp--double .cp__copy { width: 45%; padding-left: 4.5%; }
+.cp--double .cp__copy > span { font-size: 15.5px; }
+.cp--triple .cp__copy { inset: 0 0 auto; width: auto; padding: 5% 6% 0; gap: 4px; }
+.cp--triple strong { font-size: clamp(28px, 2.7vw, 42px); }
+.cp--triple .cp__copy > span { font-size: 15px; }
+.cp--triple .cp__cta { position: absolute; left: 6%; top: calc(100% + 6px); min-height: 0; padding: 0; background: none !important; color: inherit !important; text-decoration: underline; text-underline-offset: 4px; }
+
+/* one-line strip inside a category or between bales */
+.cp--strip { min-height: 150px; }
+.cp--strip picture, .cp--strip img { height: 100%; min-height: 150px; }
+.cp--strip picture { position: absolute; inset: 0; }
+.cp--strip img { position: absolute; inset: 0; object-fit: cover; object-position: 100% 50%; }
+.cp--strip .cp__copy { position: relative; width: 47%; min-height: 150px; padding: 14px 0 14px 24px; gap: 6px; }
+.cp--strip strong { font-size: clamp(28px, 2.7vw, 42px); }
+.cp--strip .cp__copy > span { font-size: 15px; }
+.cp--strip .cp__cta { min-height: 40px; margin-top: 4px; }
+.grid > .cp { grid-column: 1 / -1; }
+.cp-solo { margin-top: var(--gap-panel); }
+
+@media (max-width: 760px) {
+  .ads__main { margin-top: 10px; }
+  .cp__copy { gap: 5px; }
+  .cp--hero .cp__copy { inset: 61.8% 0 0; width: auto; justify-content: flex-start; gap: 5px; padding: 10px 16px 0; }
+  .cp--hero strong { font-size: clamp(27px, 8.5vw, 46px); text-wrap: nowrap; }
+  .cp--hero .cp__copy > span { max-width: none; font-size: 15px; }
+  .cp--hero .cp__cta { min-height: 42px; margin-top: 4px; padding: 0 16px; font-size: 15px; }
+  .cp-row--2, .cp-row--3, .cp-row--3[data-n="2"] { grid-template-columns: minmax(0, 1fr); }
+  .cp-row[data-n="1"] .cp { max-height: none; }
+  .cp-row[data-n="1"] img { height: auto; }
+  .cp--double .cp__copy { width: 49%; padding-left: 16px; }
+  .cp--double strong { font-size: clamp(27px, 8vw, 38px); }
+  .cp--double .cp__copy > span { font-size: 14px; line-height: 1.3; }
+  .cp--double .cp__cta { min-height: 42px; margin-top: 4px; padding: 0 14px; }
+  .cp--triple .cp__copy { inset: 0 auto 0 0; width: 52%; padding: 0 0 0 16px; justify-content: center; }
+  .cp--triple strong { font-size: clamp(25px, 7.4vw, 34px); }
+  .cp--triple .cp__copy > span { font-size: 14px; line-height: 1.3; }
+  .cp--triple .cp__cta { position: static; margin-top: 2px; font-size: 14.5px; }
+  .cp--strip .cp__copy { width: 54%; padding-left: 14px; }
+  .cp--strip strong { font-size: 26px; }
+  .cp--strip .cp__copy > span { font-size: 14px; line-height: 1.3; }
+  .cp__note { right: 8px; top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .cp *, .cp__cta .i { transition: none !important; } }

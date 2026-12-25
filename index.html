@@ -12,9 +12,12 @@
   <meta property="og:image" content="https://baswet.github.io/254-mitumba-bales/assets/images/warehouse/bennar-beside-bale-960.webp">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/images/warehouse/bennar-beside-bale-800.webp" imagesrcset="assets/images/warehouse/bennar-beside-bale-400.webp 400w, assets/images/warehouse/bennar-beside-bale-800.webp 800w, assets/images/warehouse/bennar-beside-bale-960.webp 960w" imagesizes="(max-width: 900px) 94vw, 620px" type="image/webp">
+  <!-- first campaign picture; the campaign manager keeps these two lines in step -->
+  <link rel="preload" as="image" href="assets/images/campaigns/wholesale-drop-desktop.webp" media="(min-width: 761px)" type="image/webp" data-hero>
+  <link rel="preload" as="image" href="assets/images/campaigns/wholesale-drop-mobile.webp" media="(max-width: 760px)" type="image/webp" data-hero-mobile>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/market.css">
+  <link rel="stylesheet" href="assets/css/campaigns.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ClothingStore","name":"254 Mitumba Bales","alternateName":"Bennar 254 Mitumba Bales","telephone":"+254716362516","email":"254mitumbabales@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Platinum 7 Building, 3rd Floor, Room T4, Gikomba Market","addressLocality":"Nairobi","addressCountry":"KE"},"sameAs":["https://www.tiktok.com/@254mitumbabales","https://web.facebook.com/254mitumbabales","https://www.instagram.com/bennar_254_mitumba_bales"]}
   </script>
@@ -24,10 +27,10 @@
 <main id="main">
   <h1 class="sr-only">254 Mitumba Bales: wholesale mitumba bales in Gikomba, Nairobi</h1>
 
-  <!-- ADVERTISING: one main campaign and two promotions (edit them in data/banners.js) -->
-  <div class="wrap ads">
+  <!-- ADVERTISING: every campaign comes from data/campaigns.js; an empty space closes by itself -->
+  <div class="wrap">
     <section class="ads__main" aria-roledescription="carousel" aria-label="Campaigns" data-campaigns></section>
-    <div class="ads__side" data-promos></div>
+    <section class="cp-row cp-row--2" aria-label="Ladies’ and men’s collections" data-place="double"></section>
   </div>
 
   <!-- SHOWCASE: category buttons, spotlight and compact grid (components/showcase.js) -->
