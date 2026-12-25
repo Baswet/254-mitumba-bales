@@ -23,12 +23,7 @@ qs('[data-hero]').innerHTML = [
   ['d', 'sneakers-yellow', '', categoryUrl('shoes')],
 ].map(([k, n, t, href], i) => `<a class="ah__p ah__p--${k}" href="${href}"${t ? '' : ' tabindex="-1" aria-hidden="true"'}>${pic(n, { sizes: '(max-width: 760px) 60vw, 42vw', eager: i < 3, alt: t ? '' : undefined })}${t ? `<span>${t}</span>` : ''}</a>`).join('');
 
-/* ---------- 2. introduction ---------- */
-qs('[data-strip]').innerHTML = ['college-jacket-green', 'dresses-print-colour', 'jeans-sorting-staff', 'sneakers-shelves', 'bedding-yellow']
-  .map((n) => pic(n, { sizes: '(max-width: 760px) 60vw, 32vw' })).join('');
-qs('[data-pair]').innerHTML = pic('bennar-among-bales', { sizes: '(max-width: 760px) 80vw, 32vw' }) + pic('jeans-stack-tags', { sizes: '(max-width: 760px) 40vw, 16vw' });
-
-/* ---------- 3. what we supply: photographs cut into petals ---------- */
+/* ---------- 2. what we supply: photographs cut into petals ---------- */
 const PETALS = [
   ['f', 'Leather & puff jackets', 'leather-jackets-mixed', categoryUrl('outerwear')],
   ['a', 'Dresses', 'dresses-print-pile', find('dresses', 'ladies')],
@@ -46,7 +41,7 @@ qs('[data-petals]').innerHTML = `<div class="ap__head"><h2>What we supply</h2><p
   <a class="ap__all" href="shop.html"><span aria-hidden="true">SHOP</span><span aria-hidden="true">BY THE</span><span aria-hidden="true">BALE</span><b>Shop all bales</b></a>
   <p class="ap__side" aria-hidden="true">Your next collection <b>starts here</b></p>`;
 
-/* ---------- 4. inside our business: a curved wall of photographs ---------- */
+/* ---------- 3. inside our business: a curved wall of photographs ---------- */
 const WALL = [
   ['container-offloading-gikomba', 'Offloading a container in Gikomba'], ['sneakers-heap-pink', 'Sneakers out of the bale'],
   ['jeans-sorting-staff', 'Sorting jeans'], ['jackets-rail', 'Jackets on the rail'],
@@ -104,18 +99,13 @@ reel.addEventListener('keydown', (e) => {
 qsa('[data-turn]').forEach((b) => { b.innerHTML = b.dataset.turn > 0 ? I.arrow : I.back; b.addEventListener('click', () => turn(Number(b.dataset.turn))); });
 new ResizeObserver(paint).observe(reel);
 
-/* ---------- 5. the bale experience ---------- */
+/* ---------- 4. the bale experience ---------- */
 const film = VIDEOS.find((v) => v.product === 'premium-dresses-bale');
 qs('[data-film]').innerHTML = `<button type="button" data-film-play aria-label="Play our video: ${esc(film.title)}">${pic('dresses-print-colour', { sizes: '(max-width: 760px) 94vw, 66vw', alt: '' })}<span class="az__play">${I.play}</span></button>
   <h2 id="az-title"><span>Opening</span> the bale</h2>`;
 qs('[data-film-play]').addEventListener('click', () => openVideo(film.id, VIDEOS.filter((v) => v.cat === film.cat)));
-qs('[data-book]').innerHTML = `<a class="az__fig az__fig--l" href="${productUrl({ id: 'creme-kids-jeans-bale' })}">${cutout('kids-jeans-pink', { alt: '' })}<span>The<b>Jeans</b></span></a>
-  <div class="az__mid"><p>The<b>Bale</b></p><i aria-hidden="true"></i><a href="shop.html">Browse the<br>collection<em>${I.arrow}</em></a></div>
-  <a class="az__fig az__fig--r" href="${productUrl({ id: 'unisex-designer-sneakers-bale' })}">${cutout('sneakers-blue-hand', { alt: '' })}<span>The<b>Sneakers</b></span></a>`;
-qs('[data-trio]').innerHTML = [['leather-jackets-brown', 'Leather', 'premium-leather-jackets-bale'], ['college-jackets-rail', 'College', 'college-jackets-bale'], ['denim-jackets-orange', 'Denim', 'premium-designer-jackets-bale']]
-  .map(([n, t, id]) => `<a href="${productUrl({ id })}">${pic(n, { sizes: '(max-width: 760px) 60vw, 34vw', alt: '' })}<span>The<b>${t}</b></span></a>`).join('');
 
-/* ---------- 6. find us: diamonds over the market ---------- */
+/* ---------- 5. find us: diamonds over the market ---------- */
 const L = BUSINESS.location;
 qs('[data-find]').innerHTML = `<div class="af__photo">${pic('container-offloading-gikomba', { sizes: '100vw' })}</div>
   <i class="af__tri af__tri--l" aria-hidden="true"></i><i class="af__tri af__tri--r" aria-hidden="true"></i><i class="af__tri af__tri--c" aria-hidden="true"></i><i class="af__base" aria-hidden="true"></i>
@@ -127,7 +117,7 @@ qs('[data-find]').innerHTML = `<div class="af__photo">${pic('container-offloadin
   <i class="af__d af__d--p" aria-hidden="true">${pic('sneakers-heap-red', { sizes: '16vw', alt: '' })}</i>
   <a class="af__mail" href="mailto:${BUSINESS.email}">${BUSINESS.email}</a>`;
 
-/* ---------- 7. connect: our own videos around the words ---------- */
+/* ---------- 6. connect: our own videos around the words ---------- */
 // [photo, x, y, width, height, further back?] in per cent of the stage, read from the reference.
 const CLOUD = [
   ['sneakers-shelves', 17, 17.5, 12.8, 27.5], ['hawaii-shirts-rack', 38, 15.8, 12.6, 13.6], ['kids-sneakers-pink', 51.7, 16.5, 12.6, 13.6],
@@ -145,5 +135,5 @@ qs('[data-cloud]').addEventListener('click', (e) => { const b = e.target.closest
 qs('[data-social]').innerHTML = [['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['instagram', 'Instagram']]
   .map(([k, t]) => `<a href="${BUSINESS.social[k].url}" target="_blank" rel="noopener">${I[k]}${t}</a>`).join('');
 
-/* ---------- 8. closing ---------- */
+/* ---------- 7. closing ---------- */
 qs('[data-man]').innerHTML = `<a href="${productUrl({ id: 'hawaii-shirts-bale' })}" aria-label="See the Hawaii Shirts Bale">${cutout('man-standing', { alt: 'Man in a printed Hawaii shirt from one of our posts' })}</a>`;
