@@ -14,7 +14,7 @@ if (!p || p.published === false) {
 } else {
   setMeta(`Reviews of ${p.name} | 254 Mitumba Bales`, `Ratings and customer reviews of the ${p.name} from 254 Mitumba Bales, Gikomba.`);
   root.innerHTML = `<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="${productUrl(p)}">${esc(p.name)}</a><span aria-hidden="true">/</span><span aria-current="page">Reviews</span></nav>
-  <div class="rv-bale">${productMedia(p, { variant: 'thumb' })}<p><b>${esc(p.name)}</b><span>${priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ', indicative' : ''}` : 'Ask for the price'}</span></p><a class="btn btn--red" href="${productUrl(p)}">View bale</a></div>
+  <div class="rv-bale">${productMedia(p, { variant: 'thumb' })}<p><b>${esc(p.name)}</b><span>${priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ', to confirm' : ''}` : 'Ask for the price'}</span></p><a class="btn btn--red" href="${productUrl(p)}">View bale</a></div>
   <section class="fb-box" aria-labelledby="fb-title" data-feedback></section>`;
   mountFeedback(qs('[data-feedback]', root), p, { full: true, heading: 'h1' });
 }

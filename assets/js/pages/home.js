@@ -62,4 +62,4 @@ qs('[data-from]').textContent = ksh(Math.min(...live.filter((p) => p.price != nu
 /* ---------- the business behind the bales ---------- */
 mountWhy(qs('[data-why]'));
 qsa('[data-wa-general]').forEach((a) => (a.href = generalLink()));
-put('[data-wa-photo]', pic('market-denim', { sizes: '(max-width: 900px) 100vw, 50vw' }) + '<span class="tag">Representative</span>');
+put('[data-wa-photo]', pic('market-denim', { sizes: '(max-width: 900px) 100vw, 50vw' }) + '<span class="tag">Example photo</span>');

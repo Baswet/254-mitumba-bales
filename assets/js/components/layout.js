@@ -4,9 +4,9 @@ import { BUSINESS } from '../data/business.js';
 import { CATEGORIES } from '../data/categories.js';
 import { productById } from '../data/catalogue.js';
 import { I } from './icons.js';
-import { liveRatings } from './rating.js';
 import { pic, productMedia } from './bale-art.js';
 import { basket } from '../lib/basket.js';
+import { orderQuantityText, quantityLabel } from '../lib/quantity.js';
 import { esc, ksh, priceText, qs, qsa, toast, announce, categoryUrl, productUrl } from '../lib/util.js';
 import { generalLink } from '../lib/whatsapp.js';
 import { wireVideos } from './video-modal.js';
@@ -155,7 +155,8 @@ function renderMiniBasket() {
       (l) => `<li class="mini-line">
       <a class="mini-line__img" href="${productUrl(l.product)}">${productMedia(l.product, { variant: 'thumb' })}</a>
       <div class="mini-line__info"><a href="${productUrl(l.product)}"><strong>${esc(l.product.name)}</strong></a>
-        <small>${priceText(l.product) || 'Price on request'}${l.product.market?.includes('price') ? ', indicative' : ''}</small>
+        <small>${priceText(l.product) || 'Price on request'} per bale${l.product.market?.includes('price') ? ', to confirm' : ''}</small>
+        <small>${esc(quantityLabel(l.product))} in each bale</small>
         <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(l.product.name)}">
           <button type="button" data-qty="${l.id}" data-d="-1" aria-label="One fewer">${I.minus}</button><output>${l.qty}</output><button type="button" data-qty="${l.id}" data-d="1" aria-label="One more">${I.plus}</button>
         </div>
@@ -166,6 +167,7 @@ function renderMiniBasket() {
     .join('')}</ul>
   <div class="mini-basket__foot">
     <div class="sumrow"><span>${t.bales} bale${t.bales === 1 ? '' : 's'}</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
+    ${orderQuantityText(lines) ? `<p class="note">Inside: ${esc(orderQuantityText(lines))}.</p>` : ''}
     ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's' : ''} will be priced for you on WhatsApp.</p>` : ''}
     <a class="btn btn--red btn--block" href="basket.html">Review order ${I.arrow}</a>
   </div>`;
@@ -205,7 +207,6 @@ function closeDrawers() {
 export function mountLayout(active) {
   document.body.insertAdjacentHTML('afterbegin', header(active));
   document.body.insertAdjacentHTML('beforeend', footer());
-  liveRatings();
 
   // Keep the header search showing the current query on the shop page.
   const q = new URLSearchParams(location.search).get('q');
@@ -228,11 +229,13 @@ export function mountLayout(active) {
     if (t.dataset.open) openDrawer(t.dataset.open === 'menu' ? 'menu-drawer' : 'basket-drawer');
     else if (t.hasAttribute('data-close')) closeDrawers();
     else if (t.dataset.add) {
+      if (t.classList.contains('is-added')) return; // a second tap within a moment is an accident
       const p = productById(t.dataset.add);
       const qtyInput = t.dataset.qtyFrom ? qs(t.dataset.qtyFrom) : null;
       const qty = qtyInput ? parseInt(qtyInput.value, 10) || 1 : 1;
       basket.add(p.id, qty);
-      toast(`Added to basket: ${p.name}`);
+      const now = basket.lines().find((l) => l.id === p.id)?.qty || qty;
+      toast(`Added to basket: ${p.name}${now > qty ? `. You now have ${now} bales` : ''}`);
       announce(`${p.name} added to basket`);
       t.classList.add('is-added');
       setTimeout(() => t.classList.remove('is-added'), 1200);

@@ -12,7 +12,7 @@ export const VIDEO_CATEGORIES = [
   { slug: 'shoes', name: 'Shoes' },
   { slug: 'bags', name: 'Bags & caps' },
   { slug: 'outerwear', name: 'Jackets' },
-  { slug: 'samples', name: 'Customer samples' },
+  { slug: 'samples', name: 'Customers’ bales' },
   { slug: 'tips', name: 'Buying tips' },
 ];
 

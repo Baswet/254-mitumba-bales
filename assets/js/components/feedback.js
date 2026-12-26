@@ -46,11 +46,11 @@ export async function mountFeedback(root, p, o = {}) {
     ${demo && s.n ? '<p class="fb-demo">Demonstration data on this computer only. None of these are real customers or real ratings.</p>' : ''}
     ${waiting && waiting.state !== 'approved' ? `<p class="fb-demo">${waiting.state === 'pending' ? 'Your review is waiting for approval. It will show here once our team has read it.' : 'Your review was not published. You can edit it and send it again.'}</p>` : ''}
     <div class="fb-box__in">
-      <div class="fb-sum">
+      ${s.n ? `<div class="fb-sum">
         <h3>${all ? 'Verified ratings' : 'Ratings'} (${s.n})</h3>
-        <div class="fb-score">${s.n ? `<strong>${s.avg.toFixed(1)}<i>/5</i></strong>${stars(s.avg)}<span>${line}</span>` : `${stars(0)}<span>No ratings yet</span>`}</div>
+        <div class="fb-score">${s.n ? `<strong>${s.avg.toFixed(1)}<i>/5</i></strong>${stars(s.avg)}<span>${line}</span>` : ''}</div>
         ${s.n ? `<div class="fb-bars" role="group" aria-label="Show reviews by stars">${[5, 4, 3, 2, 1].map((n) => { const c = s.counts[n - 1]; return `<button type="button" data-star="${n}" aria-pressed="${star === n}" ${c && list.length ? '' : 'disabled'} aria-label="${n} stars: ${count(c, 'rating')}"><b>${n}${I.star}</b><span>(${c})</span><i style="--w:${s.n ? (c / s.n) * 100 : 0}%"></i></button>`; }).join('')}</div>` : ''}
-      </div>
+      </div>` : ''}
       <div>
         <div class="fb-tools"><h3>Product reviews (${s.n ? s.written || list.length : 0})</h3>
           ${star ? `<button type="button" class="chip" data-star="${star}" aria-label="Show every review again">${n5(star)} ${I.close}</button>` : ''}

@@ -19,9 +19,6 @@ export const isNew = (p) => {
   return (ref - posted) / 864e5 <= NEW_WINDOW_DAYS;
 };
 
-export const piecesLabel = (p) =>
-  p.piecesRange ? `Approx. ${p.piecesRange.join(' or ')} ${p.piecesUnit}` : p.piecesTo ? `About ${p.pieces} to ${p.piecesTo} ${p.piecesUnit}` : p.pieces == null ? null : `${p.piecesApprox ? 'Approx. ' : p.piecesOver ? 'Over ' : ''}${p.pieces.toLocaleString('en-KE')} ${p.piecesUnit}`;
-
 /** True when a value is a market estimate and not something the business has confirmed (data/market.js). */
 export const isEstimate = (p, field = 'price') => !!p.market?.includes(field);
 

@@ -1,7 +1,8 @@
 # Customer ratings and reviews
 
 ## What customers see
-- Every bale card and bale page shows stars, the average and the number of ratings, or "No ratings yet".
+- Every bale card and bale page shows the **254 rating**: our own score from 3.0 to 4.8 (`assets/js/data/bale-ratings.js`, changed in the bale editor). It starts from the grade and moves with what we know: counted items, our own video, a posted price, origin and value per item (`tools/make_bale_ratings.mjs`). It carries no review count and is never sent to search engines as a customer rating.
+- Customer averages are separate. They appear on the bale page once a review is approved, and no customer rating is ever made up.
 - Each bale page has **Customer feedback**: average, star spread, the first reviews and *Write a review*. *See all* opens `reviews.html` with sorting, a star filter and *Show more reviews*.
 - Averages are calculated from approved reviews. No rating is typed in by hand.
 

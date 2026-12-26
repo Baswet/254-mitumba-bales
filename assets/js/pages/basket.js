@@ -3,8 +3,9 @@ import { productMedia } from '../components/bale-art.js';
 import { I } from '../components/icons.js';
 import { basket } from '../lib/basket.js';
 import { categoryBySlug } from '../data/categories.js';
-import { esc, ksh, priceText, isEstimate, piecesLabel, qs, productUrl, announce } from '../lib/util.js';
+import { esc, ksh, priceText, isEstimate, qs, productUrl, announce } from '../lib/util.js';
 import { basketOrderLink } from '../lib/whatsapp.js';
+import { isGuide, orderQuantityText, quantityLabel } from '../lib/quantity.js';
 
 mountLayout('basket');
 const root = qs('[data-basket-page]');
@@ -35,10 +36,10 @@ function render() {
         return `<article class="bline">
           <a class="bline__img" href="${productUrl(p)}" tabindex="-1" aria-hidden="true">${productMedia(p, { variant: 'thumb' })}</a>
           <div class="bline__info">
-            <p class="pcard__meta"><span>${esc(cat.name)}</span></p>
+            <p class="pcard__meta">${[cat.name, p.grade, p.weightKg && `${isEstimate(p, 'weightKg') ? 'About ' : ''}${p.weightKg} kg`].filter(Boolean).map(esc).join(' · ')}</p>
             <h3><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-            <p class="bline__meta">${[p.grade, piecesLabel(p)].filter(Boolean).map(esc).join(' · ') }</p>
-            <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ', indicative' : ''}` : 'Price on request'}</p>
+            <p class="bline__qty"><b>${esc(quantityLabel(p, true))}</b> in each bale${isGuide(p) ? ' <small>estimate</small>' : ''}</p>
+            <p class="bline__meta">${priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ', to confirm' : ''}` : 'Price on request'}</p>
           </div>
           <div class="bline__side">
             <div class="qty qty--sm" role="group" aria-label="Quantity for ${esc(p.name)}">
@@ -54,8 +55,11 @@ function render() {
 
     <aside class="summary panel" aria-labelledby="sum-title">
       <h2 id="sum-title">Order summary</h2>
-      <div class="sumrow"><span>Priced bales</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
+      <div class="sumrow sumrow--sm"><span>Bales</span><strong>${t.bales}</strong></div>
+      ${orderQuantityText(lines) ? `<div class="sumrow sumrow--sm"><span>Items inside</span><strong>${esc(orderQuantityText(lines))}</strong></div>` : ''}
+      <div class="sumrow"><span>Total${t.unpriced ? ' for priced bales' : ''}</span><strong>${t.total ? ksh(t.total) : '—'}</strong></div>
       ${t.unpriced ? `<p class="note">${t.unpriced} bale type${t.unpriced > 1 ? 's have' : ' has'} no price yet. We will send it on WhatsApp.</p>` : ''}
+      ${lines.some((l) => isGuide(l.product)) ? '<p class="note">Item counts are estimates. The exact number differs from bale to bale.</p>' : ''}
       <p class="note">Collection or delivery is arranged with our team.</p>
       <form class="form" novalidate data-order-form>
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required value="${esc(c.name || '')}"><p class="field__err" id="e-name"></p></div>

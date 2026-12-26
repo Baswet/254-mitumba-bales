@@ -1,4 +1,5 @@
 // The bale editor. Only the fields that differ from the original record are stored, so nothing else is touched.
+import { quantityLabel } from '/assets/js/lib/quantity.js';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const HEAD = { 'x-254': 'campaigns' };
@@ -10,7 +11,7 @@ const val = (f) => (f in draft ? draft[f] : est(f) ? null : orig()[f]);
 let timer;
 const say = (t, bad) => { clearTimeout(timer); $('#say').className = bad ? 'bad' : ''; $('#say').textContent = t; if (!bad) timer = setTimeout(() => ($('#say').textContent = ''), 6000); };
 const pic = (n) => `/assets/images/${media[n].dir}/${n}-${media[n].sizes[0]}.webp`;
-const status = (p) => (p.published === false ? ['Hidden', 'off'] : p.market?.includes('price') ? ['Indicative price', ''] : ['Confirmed price', 'live']);
+const status = (p) => (p.published === false ? ['Hidden', 'off'] : p.market?.includes('price') ? ['Estimated price', ''] : ['Confirmed price', 'live']);
 
 function drawList() {
   const q = $('#find').value.toLowerCase();
@@ -23,14 +24,23 @@ function drawForm() {
   const p = orig(), m = market[at] || {}, opt = (a, v) => a.map(([k, n]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(n)}</option>`).join('');
   const hint = (f, w) => (est(f) && !(f in draft) ? `<small>Showing an estimate: ${esc(w)}. Type the real figure to replace it.</small>` : '');
   const v = val('video');
+  const q = val('quantity') || p.quantity;
   $('#edit').innerHTML = `<h2>${esc(p.name)}</h2><p><a href="/product.html?id=${p.id}" target="_blank">See the bale page</a></p>
-  ${est('price') ? `<p class="st" style="margin-top:12px">This price is a market estimate (KSh ${m.price.toLocaleString('en-KE')}) and customers see it marked “Indicative”. Type the real price below to confirm it.<br><small>${esc(m.basis)}</small></p>` : ''}
+  ${est('price') ? `<p class="st" style="margin-top:12px">This price is a market estimate (KSh ${m.price.toLocaleString('en-KE')}) and customers see it marked “to confirm”. Type the real price below to confirm it.<br><small>${esc(m.basis)}</small></p>` : ''}
   <form>
     <label class="w">Name<input name="name" value="${esc(val('name'))}" maxlength="80"></label>
     <label class="w">Description<textarea name="description" maxlength="400">${esc(val('description'))}</textarea></label>
     <label>Confirmed price (KSh per bale)<input name="price" type="number" min="500" step="1" value="${val('price') ?? ''}">${hint('price', 'KSh ' + m.price)}${p.priceRange ? `<small>Now a range: KSh ${p.priceRange.join(' to ')}</small>` : ''}</label>
     <label>Category<select name="category">${opt(categories, val('category'))}</select></label>
-    <label>Pieces in the bale<input name="pieces" type="number" min="1" step="1" value="${val('pieces') ?? ''}">${hint('pieces', m.pieces)}</label>
+    <fieldset class="w qn"><legend>Items in one bale</legend>
+      <label>How sure is the number?<select name="q.status">${opt([['confirmed', 'Confirmed: counted for this bale'], ['approximate', 'Approximate: about this many'], ['varies', 'Quantity varies by bale']], q.status)}</select></label>
+      <label>Counted in<select name="q.unit">${opt([['pcs', 'Pieces'], ['pairs', 'Pairs'], ['sets', 'Sets'], ['rolls', 'Rolls']], q.unit)}</select></label>
+      <label>Usual number<input name="q.typical" type="number" min="1" step="1" value="${q.typical ?? ''}"></label>
+      <label>Fewest<input name="q.min" type="number" min="1" step="1" value="${q.min ?? ''}"></label>
+      <label>Most<input name="q.max" type="number" min="1" step="1" value="${q.max ?? ''}"></label>
+      <p class="w"><small>Customers see: <b data-q-say>${esc(quantityLabel({ quantity: q }, true))}</b>.${est('pieces') && !draft.quantity ? ' <span data-q-est>This is an estimate from Kenyan wholesale listings. Type the real figures to replace it.</span>' : ''} For one exact number, fill in only “Usual number”.</small></p>
+    </fieldset>
+    <label>254 rating (our own score, out of 5)<input name="rating" type="number" min="1" max="5" step="0.1" value="${val('rating') ?? ''}"><small>Shown on every card. Customer reviews are counted separately.</small></label>
     <label>Weight (kg)<input name="weightKg" type="number" min="1" step="1" value="${val('weightKg') ?? ''}">${hint('weightKg', m.weightKg)}</label>
     <label>Sizes or ages<input name="sizes" value="${esc(val('sizes') ?? '')}" maxlength="60">${hint('sizes', m.sizes)}</label>
     <label>Grade<input name="grade" value="${esc(val('grade') ?? '')}" maxlength="40"></label>
@@ -54,7 +64,14 @@ $('#edit').addEventListener('input', (e) => {
   const n = e.target.name, v = e.target.value.trim();
   if (!n) return;
   touch();
-  if (['price', 'pieces', 'weightKg'].includes(n)) { if (v === '') delete draft[n]; else draft[n] = Number(v); if (n === 'pieces') draft.piecesApprox = false; }
+  if (n.startsWith('q.')) {
+    const f = $('form', $('#edit')), get = (k) => f.elements[`q.${k}`].value, num = (k) => (get(k) === '' ? null : Number(get(k)));
+    // Changing the usual number of a bale with one exact figure moves its limits along with it.
+    if (n === 'q.typical') { const old = (draft.quantity || orig().quantity); if (old.min === old.max && old.min === old.typical) { f.elements['q.min'].value = v; f.elements['q.max'].value = v; } }
+    const q = { typical: num('typical'), min: num('min') ?? num('typical'), max: num('max') ?? num('typical'), unit: get('unit'), status: get('status') };
+    draft.quantity = q;
+    $('[data-q-say]').textContent = quantityLabel({ quantity: q }, true); $('[data-q-est]')?.remove();
+  } else if (['price', 'rating', 'weightKg'].includes(n)) { if (v === '') delete draft[n]; else draft[n] = Number(v); }
   else if (n === 'published') draft.published = v === 'yes';
   else if (n === 'featured') draft.featured = e.target.checked;
   else if (n === 'file' || n === 'similar') { const f = $('form', $('#edit')); draft.video = f.file.value ? { file: f.file.value, ...(f.similar.checked ? { similar: true } : {}) } : null; }

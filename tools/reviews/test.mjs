@@ -5,6 +5,9 @@ import { createServer } from 'node:http';
 import { openStore, Wrong } from './store.mjs';
 import { reviewApi } from './api.mjs';
 import { demoRows, LABEL } from './demo.mjs';
+import { RATINGS, REVIEWS } from '../../assets/js/data/ratings.js';
+import { PRODUCTS } from '../../assets/js/data/catalogue.js';
+import { quantityLabel, QUANTITY_STATUS, UNITS } from '../../assets/js/lib/quantity.js';
 
 const BALES = [{ id: 'a', name: 'A', category: 'shoes' }, { id: 'b', name: 'B', category: 'kids' }];
 const open = () => openStore(':memory:', (id) => BALES.some((b) => b.id === id));
@@ -73,4 +76,17 @@ test('web addresses', async () => {
   assert.equal((await go('/reviews?product=a'))[1].reviews.length, 1); assert.equal((await go('/reviews?product=a&demo=1'))[1].reviews.length, 1, 'demo is off on a server');
   demo = true; assert.ok((await go('/reviews?product=a&demo=1'))[1].reviews.every((r) => r.demo));
   srv.close();
+});
+
+test('every bale says how many items are inside', () => {
+  for (const p of PRODUCTS) {
+    const q = p.quantity; assert.ok(QUANTITY_STATUS.includes(q.status) && UNITS[q.unit], p.id);
+    assert.match(quantityLabel(p), /\d/, p.id); assert.equal(q.unit === 'pairs', p.category === 'shoes' || p.id === 'premium-socks-bale', p.id);
+    if (q.status !== 'confirmed') assert.match(quantityLabel(p, true), /approximately|typically|varies/i);
+  }
+});
+test('every bale has our own rating, 3.0 to 4.8, and it is not a customer average', () => {
+  for (const p of PRODUCTS) assert.ok(p.rating >= 3 && p.rating <= 4.8, p.id);
+  assert.ok(new Set(PRODUCTS.map((p) => p.rating)).size >= 10);
+  assert.equal(Object.keys(RATINGS).length, Object.values(REVIEWS).filter((r) => r.length).length);
 });

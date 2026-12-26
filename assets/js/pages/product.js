@@ -12,9 +12,10 @@ import { categoryStrip } from '../components/banner.js';
 import { categoryTiles } from '../components/collection.js';
 import { mountFeedback } from '../components/feedback.js';
 import { ratingOf, online } from '../lib/ratings.js';
-import { stars, count, liveRatings } from '../components/rating.js';
+import { stars, count } from '../components/rating.js';
+import { isGuide, quantityLabel } from '../lib/quantity.js';
 import { playBale } from '../components/bale-player.js';
-import { esc, ksh, priceText, piecesLabel, weightLabel, isEstimate, isNew, compact, formatDate, qs, qsa, categoryUrl, onSwipe, AVAILABILITY } from '../lib/util.js';
+import { esc, ksh, priceText, weightLabel, isEstimate, isNew, compact, formatDate, qs, qsa, categoryUrl, onSwipe, AVAILABILITY } from '../lib/util.js';
 import { productEnquiryLink } from '../lib/whatsapp.js';
 import { seen, remember } from '../lib/seen.js';
 
@@ -34,7 +35,7 @@ if (!p || p.published === false) {
 function render(p) {
   const cat = categoryBySlug(p.category);
   const av = AVAILABILITY[p.availability] || AVAILABILITY.confirm;
-  const pcs = piecesLabel(p);
+  const pcs = quantityLabel(p, true);
   const weight = weightLabel(p);
   const [garment, about, suits] = DETAILS[p.id] || [cat.name, p.description, ''];
   const typical = (f) => (isEstimate(p, f) ? ' <small class="typ">typical</small>' : '');
@@ -78,12 +79,12 @@ function render(p) {
       <h1 class="px__title">${esc(p.name)}</h1>
       <p class="rate rate--big" data-rate-big></p>
       <div class="px__price">
-        ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>${isEstimate(p) ? '<em class="px__ind">Indicative wholesale price. We confirm it for the current batch.</em>' : ''}` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
+        ${p.price != null ? `<strong>${ksh(p.price)}</strong><small>per bale${p.priceNote ? ` · ${esc(p.priceNote)}` : ''}</small>${isEstimate(p) ? '<em class="px__ind">Estimated wholesale price. We confirm it for the current batch.</em>' : ''}` : p.priceRange ? `<strong>${priceText(p)}</strong><small>per bale</small>` : '<strong class="is-ask">Price on request</strong><small>Ask us for the current price</small>'}
       </div>
+      <p class="px__qty">${I.box}<span><b>${esc(pcs)}</b><small>${p.quantity.status === 'confirmed' ? 'in each bale' : p.quantity.status === 'varies' ? 'a guide only: we confirm the count for the current bale' : 'in each bale. An estimate: the exact count differs from bale to bale'}</small></span></p>
       <p class="px__short">${esc(p.description)}</p>
       ${av.label ? `<p class="px__stock px__stock--${av.tone}">${esc(av.label)}</p>` : ''}
       <dl class="px__facts">
-        ${pcs ? `<div><dt>Contents</dt><dd>${esc(pcs)}${typical('pieces')}</dd></div>` : ''}
         ${p.grade || p.tagGrade ? `<div><dt>Grade</dt><dd>${esc(p.grade || `${p.tagGrade} on the bale tag`)}</dd></div>` : ''}
         ${p.sizes ? `<div><dt>Sizes / ages</dt><dd>${esc(p.sizes)}${typical('sizes')}</dd></div>` : ''}
         ${p.origin ? `<div><dt>Origin</dt><dd>${esc(p.origin)}</dd></div>` : ''}
@@ -97,7 +98,7 @@ function render(p) {
             <input id="qty" type="number" inputmode="numeric" min="1" max="20" value="1">
             <button type="button" data-step="1" aria-label="One more bale">${I.plus}</button>
           </div>
-          <button class="btn btn--red btn--lg" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''}>${I.bag} Add to basket</button>
+          <button class="btn btn--red btn--lg" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''}>${I.cart} Add to basket</button>
         </div>
         <a class="btn btn--wa btn--lg btn--block" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}">${I.whatsapp} Enquire on WhatsApp</a>
         <div class="px__two"><a class="btn btn--ghost" data-wa-about="stock" target="_blank" rel="noopener" href="${productEnquiryLink(p, 1, '', 'stock')}">Confirm availability</a><a class="btn btn--ghost" data-wa-about="delivery" target="_blank" rel="noopener" href="${productEnquiryLink(p, 1, '', 'delivery')}">Ask about delivery</a></div>
@@ -131,7 +132,7 @@ function render(p) {
     <div class="about-bale__specs">
       <h2 id="sp-title">Bale details</h2>
       <table aria-labelledby="sp-title"><tbody>
-        ${[['Product', esc(garment)], ['Category', `<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a>`], ['Bale selection', p.grade ? esc(p.grade) : ''], ['Number on the bale tag', p.tagGrade && esc(p.tagGrade)], ['Quantity', pcs ? esc(pcs) + typical('pieces') : ''], ['Weight', weight ? esc(weight) + typical('weightKg') : ''], ['Sizes / ages', p.sizes ? esc(p.sizes) + typical('sizes') : ''], ['Origin', p.origin ? esc(p.origin) : ''], ['Price', priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ' <small class="typ">indicative</small>' : ''}` : ''], ['Posted', p.postedAt && formatDate(p.postedAt)]].filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
+        ${[['Product', esc(garment)], ['Category', `<a href="${categoryUrl(cat.slug)}">${esc(cat.name)}</a>`], ['Bale selection', p.grade ? esc(p.grade) : ''], ['Number on the bale tag', p.tagGrade && esc(p.tagGrade)], ['Items in the bale', esc(pcs) + (isGuide(p) ? ' <small class="typ">estimate</small>' : '')], ['Weight', weight ? esc(weight) + typical('weightKg') : ''], ['Sizes / ages', p.sizes ? esc(p.sizes) + typical('sizes') : ''], ['Origin', p.origin ? esc(p.origin) : ''], ['Price', priceText(p) ? `${priceText(p)} per bale${isEstimate(p) ? ' <small class="typ">to confirm</small>' : ''}` : ''], ['Posted', p.postedAt && formatDate(p.postedAt)]].filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}
       </tbody></table>
     </div>
   </section>
@@ -174,15 +175,15 @@ function render(p) {
   <section class="shelf shelf--slim" aria-labelledby="oc-title"><div class="shelf__head"><h2 id="oc-title">Other collections</h2></div>${categoryTiles(cat.slug)}</section>
 
   <div class="mobile-buy" aria-label="Quick order">
-    <span class="price ${p.price == null ? 'price--ask' : ''}">${priceText(p) || 'Ask price'}${isEstimate(p) ? '<small>Indicative</small>' : ''}</span>
-    <button class="btn btn--red" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.bag} Add</button>
+    <span class="price ${p.price == null ? 'price--ask' : ''}">${priceText(p) || 'Ask price'}${isEstimate(p) ? '<small>To confirm</small>' : ''}</span>
+    <button class="btn btn--red" type="button" data-add="${esc(p.id)}" data-qty-from="#qty" ${soldOut ? 'disabled' : ''} aria-label="Add to basket">${I.cart} Add</button>
     <a class="btn btn--wa" data-wa-order target="_blank" rel="noopener" href="${productEnquiryLink(p)}" aria-label="Order on WhatsApp">${I.whatsapp} Order</a>
   </div>`;
 
   // Rating beside the name, from the same approved reviews as the feedback section.
-  const rate = (r = ratingOf(p.id)) => { qs('[data-rate-big]', root).innerHTML = `${stars(r.avg)}<a href="#feedback">${r.n ? `${r.avg.toFixed(1)} (${count(r.n, r.verified === r.n ? 'verified rating' : 'rating')})` : 'No ratings yet'}</a>`; };
+  // Our own rating first; what customers say is counted separately and links to their reviews.
+  const rate = (r = ratingOf(p.id)) => { qs('[data-rate-big]', root).innerHTML = `${p.rating ? `${stars(p.rating)}<b>${p.rating.toFixed(1)}</b><span>254 Mitumba Bales rating</span>` : ''}<a href="#feedback">${r.n ? `${count(r.n, 'customer review')}, ${r.avg.toFixed(1)} average` : 'Customer feedback'}</a>`; };
   rate();
-  if (online) liveRatings();
   mountFeedback(qs('[data-feedback]', root), p, { onChange: rate });
 
   // Gallery behaviour. The video loads only after a visitor presses play.

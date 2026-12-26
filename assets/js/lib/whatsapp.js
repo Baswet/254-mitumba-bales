@@ -1,6 +1,7 @@
 // Builds WhatsApp links that always name the exact bale(s) being discussed.
 import { BUSINESS } from '../data/business.js';
-import { isEstimate, ksh, piecesLabel, priceText } from './util.js';
+import { isEstimate, ksh, priceText } from './util.js';
+import { isGuide, orderQuantityText, quantityLabel } from './quantity.js';
 
 const link = (text) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -14,9 +15,10 @@ export const pageUrl = (p) => {
 const productLines = (p, qty) =>
   [
     `• ${p.name}`,
-    `  Price: ${priceText(p) ? priceText(p) + ' per bale' + (isEstimate(p) ? ' (indicative price on your website, please confirm)' : '') : 'please quote'}`,
-    piecesLabel(p) ? `  Contents: ${piecesLabel(p)}` : null,
-    `  Quantity: ${qty} bale${qty > 1 ? 's' : ''}`,
+    `  Price: ${priceText(p) ? priceText(p) + ' per bale' + (isEstimate(p) ? ' (estimated price on your website, please confirm)' : '') : 'please quote'}`,
+    `  In each bale: ${quantityLabel(p, true)}${isGuide(p) ? ' (estimate, please confirm)' : ''}`,
+    `  Number of bales: ${qty}`,
+    p.price != null && qty > 1 ? `  Total for ${qty} bales: ${ksh(p.price * qty)}` : null,
   ]
     .filter(Boolean)
     .join('\n');
@@ -46,7 +48,8 @@ export function basketOrderLink(lines, totals, customer) {
     '',
     ...lines.map((l) => `${productLines(l.product, l.qty)}\n  Link: ${pageUrl(l.product)}`),
     '',
-    totals.total ? `Total${totals.unpriced ? ' for priced bales' : ''}: ${ksh(totals.total)}${lines.some((l) => isEstimate(l.product)) ? ' (includes indicative prices, please confirm)' : ''}` : null,
+    totals.total ? `Total${totals.unpriced ? ' for priced bales' : ''}: ${ksh(totals.total)}${lines.some((l) => isEstimate(l.product)) ? ' (includes estimated prices, please confirm)' : ''}` : null,
+    orderQuantityText(lines) ? `Items in this order: ${orderQuantityText(lines)}` : null,
     totals.unpriced ? `${totals.unpriced} bale type(s) need a price quote.` : null,
     '',
     `Name: ${customer.name}`,

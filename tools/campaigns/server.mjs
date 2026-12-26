@@ -9,6 +9,7 @@ import { execFile } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { QUANTITY_STATUS, UNITS } from '../../assets/js/lib/quantity.js';
 import { openStore } from '../reviews/store.mjs';
 import { reviewApi } from '../reviews/api.mjs';
 import { demoRows } from '../reviews/demo.mjs';
@@ -71,7 +72,7 @@ function save(list) {
 
 // ---- bales ----
 const EDITS = join(root, 'assets/js/data/edits.js');
-const FIELDS = ['name', 'description', 'category', 'grade', 'price', 'pieces', 'piecesApprox', 'weightKg', 'sizes', 'origin', 'availability', 'images', 'video', 'published', 'featured'];
+const FIELDS = ['name', 'description', 'category', 'grade', 'price', 'quantity', 'rating', 'weightKg', 'sizes', 'origin', 'availability', 'images', 'video', 'published', 'featured'];
 const readEdits = () => { const t = readFileSync(EDITS, 'utf8'); return { edits: JSON.parse(/export const EDITS = ([\s\S]*?);\n/.exec(t)[1]), photos: JSON.parse(/export const PHOTOS = ([\s\S]*?);\n/.exec(t)[1]) }; };
 function writeEdits({ edits, photos }) {
   mkdirSync(KEEP, { recursive: true });
@@ -89,7 +90,16 @@ export async function checkBale(id, ch) {
   if ('description' in ch && !String(ch.description || '').trim()) wrong.push('Add a description.');
   if ('category' in ch && !categories.some((c) => c[0] === ch.category)) wrong.push('Choose a category.');
   if ('availability' in ch && !['confirm', 'in-stock', 'sold-out'].includes(ch.availability)) wrong.push('Choose the availability.');
-  num('price', 500, 500000, 'The price'); num('pieces', 1, 5000, 'The number of pieces'); num('weightKg', 1, 200, 'The weight');
+  num('price', 500, 500000, 'The price'); num('weightKg', 1, 200, 'The weight');
+  if ('rating' in ch && !(typeof ch.rating === 'number' && ch.rating >= 1 && ch.rating <= 5 && Math.round(ch.rating * 10) === Number((ch.rating * 10).toFixed(6)))) wrong.push('The 254 rating must be from 1.0 to 5.0, with one decimal at most.');
+  if ('quantity' in ch) {
+    const q = ch.quantity || {}, n = (k, w) => { if (q[k] != null && !(Number.isInteger(q[k]) && q[k] >= 1 && q[k] <= 5000)) wrong.push(`${w} must be a whole number from 1 to 5,000.`); };
+    if (!QUANTITY_STATUS.includes(q.status) || !UNITS[q.unit] || Object.keys(q).some((k) => !['typical', 'min', 'max', 'unit', 'status', 'either', 'over'].includes(k))) wrong.push('Choose how sure the number of items is, and what they are counted in.');
+    n('typical', 'The usual number'); n('min', 'The fewest'); n('max', 'The most');
+    if (q.min != null && q.max != null && q.min > q.max) wrong.push('The fewest items cannot be more than the most.');
+    if (q.typical != null && ((q.min != null && q.typical < q.min) || (q.max != null && q.typical > q.max))) wrong.push('The usual number must be between the fewest and the most.');
+    if (q.status !== 'varies' && q.typical == null && q.min == null) wrong.push('Type how many items are in the bale, or choose “Quantity varies by bale”.');
+  }
   for (const k of ['name', 'description', 'grade', 'sizes', 'origin']) if (ch[k] != null && (typeof ch[k] !== 'string' || ch[k].length > 400 || /[<>]/.test(ch[k]))) wrong.push('Use plain words only, without < or >.');
   if ('images' in ch && (!Array.isArray(ch.images) || !ch.images.length || ch.images.some((n) => !MEDIA[n] && !photos[n]))) wrong.push('Choose at least one photo from the library.');
   if (ch.video && !(/^assets\/videos\/[\w/-]+\.(mp4|webm)$/.test(ch.video.file || '') && existsSync(join(root, ch.video.file)))) wrong.push('The video file is not in assets/videos.');

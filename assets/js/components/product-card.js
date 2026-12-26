@@ -1,6 +1,6 @@
-import { categoryBySlug } from '../data/categories.js';
 import { pic, productMedia, coverName, photoTag } from './bale-art.js';
 import { ratingLine } from './rating.js';
+import { quantityLabel } from '../lib/quantity.js';
 import { I } from './icons.js';
 import { esc, ksh, priceText, isEstimate, isNew, compact, productUrl, AVAILABILITY } from '../lib/util.js';
 
@@ -8,15 +8,15 @@ import { esc, ksh, priceText, isEstimate, isNew, compact, productUrl, AVAILABILI
 export const wasMore = (p) => p.price != null && p.previousPrice > p.price;
 
 /**
- * The one product card used in every grid and rail: photo, name, category, rating, price, add button.
+ * The one product card used in every grid and rail: photo, name, rating, items in the bale and weight, price, cart button.
  * The whole card opens the bale. Sizes and reasoning: research/jumia-compact/README.md
- * @param o {rank: position in a ranking, showViews: the video's views in place of the weight}
+ * @param o {rank: position in a ranking, showViews: one more line with the video's views}
  */
 export function productCard(p, o = {}) {
   const av = AVAILABILITY[p.availability] || AVAILABILITY.confirm;
   const soldOut = p.availability === 'sold-out';
-  // Piece counts are left to the bale page: the owner asked for none on cards or search results.
-  const facts = [categoryBySlug(p.category).name, o.showViews && p.video?.views ? `${compact(p.video.views)} views` : p.weightKg && `${p.weightKg} kg`].filter(Boolean);
+  // How many items are inside always comes first; the weight follows when it is known ("~" marks an estimated weight).
+  const facts = [quantityLabel(p), p.weightKg && `${isEstimate(p, 'weightKg') ? '~' : ''}${p.weightKg} kg`].filter(Boolean);
   const badge = o.rank ? `<b class="is-rank"><span class="sr-only">Number </span>${o.rank}</b>` : wasMore(p) ? `<b class="is-off">Save ${ksh(p.previousPrice - p.price)}</b>` : isNew(p) ? '<b class="is-new">New</b>' : '';
   return `<article class="pcard">
   <div class="pcard__media">
@@ -27,11 +27,12 @@ export function productCard(p, o = {}) {
   </div>
   <div class="pcard__body">
     <h3 class="pcard__title"><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-    <p class="pcard__meta">${facts.map(esc).join(' · ')}</p>
-    ${ratingLine(p.id)}
+    ${ratingLine(p)}
+    <p class="pcard__meta pcard__qty" title="${esc(quantityLabel(p, true))}"><b>${esc(facts[0])}</b>${facts[1] ? ` · ${facts[1]}` : ''}</p>
+    ${o.showViews && p.video?.views ? `<p class="pcard__meta">${compact(p.video.views)} video views</p>` : ''}
     <div class="pcard__buy">
-      <p class="pcard__price">${priceText(p) ? `<strong class="price${p.price == null ? ' price--range' : ''}">${priceText(p)}</strong><small>${wasMore(p) ? `<s class="price-was">${ksh(p.previousPrice)}</s> ` : ''}per bale${isEstimate(p) ? ', indicative' : ''}</small>` : '<strong class="price price--ask">Ask for the price</strong><small>per bale</small>'}${av.label ? `<small class="avail avail--${av.tone}">${esc(av.label)}</small>` : ''}</p>
-      <button class="pcard__add" type="button" data-add="${esc(p.id)}" ${soldOut ? 'disabled' : ''} aria-label="Add ${esc(p.name)} to basket" title="Add to basket">${I.plus}</button>
+      <p class="pcard__price">${priceText(p) ? `<strong class="price${p.price == null ? ' price--range' : ''}">${priceText(p)}</strong><small>${wasMore(p) ? `<s class="price-was">${ksh(p.previousPrice)}</s> ` : ''}per bale${isEstimate(p) ? ', to confirm' : ''}</small>` : '<strong class="price price--ask">Ask for the price</strong><small>per bale</small>'}${av.label ? `<small class="avail avail--${av.tone}">${esc(av.label)}</small>` : ''}</p>
+      <button class="pcard__add" type="button" data-add="${esc(p.id)}" ${soldOut ? 'disabled' : ''} aria-label="Add ${esc(p.name)} to basket" title="Add to basket">${I.cart}${I.check}</button>
     </div>
   </div>
 </article>`;

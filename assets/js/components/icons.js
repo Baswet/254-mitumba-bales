@@ -4,6 +4,8 @@ const s = (d, extra = '') =>
 
 export const I = {
   search: s('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  cart: s('<path d="M2.5 4h2.6l2.3 10.6a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20.4 8H6"/><circle cx="9.6" cy="19.6" r="1.3"/><circle cx="16.6" cy="19.6" r="1.3"/>'),
+  box: s('<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="m3.5 7.5 8.5 4 8.5-4M12 11.5v9"/>'),
   bag: s('<path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
   menu: s('<path d="M4 7h16M4 12h16M4 17h10"/>'),
   close: s('<path d="M6 6l12 12M18 6 6 18"/>'),

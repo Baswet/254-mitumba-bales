@@ -36,7 +36,7 @@ export const LABEL = {
   still: ['', 'From our bale video. Styles and colours vary from bale to bale.'],
   similar: ['Similar pieces', 'From another of our videos. The pieces in your bale will differ.'],
   drawn: ['Drawing', 'A drawing of this kind of clothing. Ask us for photos of the bale.'],
-  rep: ['Representative', 'Example photo. The clothes in your bale will differ.'],
+  rep: ['Example photo', 'Example photo. The clothes in your bale will differ.'],
 };
 /** The photographer's credit, for licences that ask for one. */
 export const photoCredit = (n) => { const c = MEDIA[n].credit; return c ? ` Photo: <a href="${c[3]}" target="_blank" rel="noopener">${c[0]}</a>, <a href="${c[2]}" target="_blank" rel="noopener">${c[1]}</a>.` : ''; };

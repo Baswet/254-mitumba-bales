@@ -53,7 +53,7 @@ export function mountWhy(el) {
         <p>“Wholesale fashion should be something you can see, explore and buy with confidence. We show you our bales, share our prices and make it easy to reach us directly or visit us in Gikomba.”</p>
       </div>
       <div class="why__model">${pic('model-floral-dress-cutout', { sizes: '(max-width: 640px) 34vw, 320px' })}</div>
-      <small class="why__stock">Representative</small>
+      <small class="why__stock">Example photo</small>
     </div>
     <div class="why__reviews" role="group" aria-labelledby="rev-title">
       ${'abcdefg'.split('').map((k) => `<i class="orb orb--${k}" aria-hidden="true"></i>`).join('')}

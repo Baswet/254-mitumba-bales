@@ -6,7 +6,7 @@ import { qs } from '../lib/util.js';
 export function renderHeroArt(el, names) {
   if (!el) return;
   el.innerHTML = names
-    .map((n) => `<div>${pic(n, { sizes: `(max-width: 900px) ${Math.round(100 / names.length)}vw, ${Math.round(56 / names.length)}vw`, alt: '', eager: true })}${MEDIA[n].stock ? '<span class="tag">Representative</span>' : ''}</div>`)
+    .map((n) => `<div>${pic(n, { sizes: `(max-width: 900px) ${Math.round(100 / names.length)}vw, ${Math.round(56 / names.length)}vw`, alt: '', eager: true })}${MEDIA[n].stock ? '<span class="tag">Example photo</span>' : ''}</div>`)
     .join('');
 }
 

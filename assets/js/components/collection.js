@@ -49,5 +49,5 @@ export function wireRails(root) {
 const TILE = { ladies: 'dresses-print-colour', men: 'hawaii-shirts-rack-2', kids: 'kids-jeans-pink', shoes: 'sneakers-shelves', bags: 'backpack-wall', outerwear: 'college-jacket-green', 'home-lifestyle': 'bedding-orange' };
 
 export const categoryTiles = (current) => `<ul class="tiles">${[...CATEGORIES.map((c) => [categoryUrl(c.slug), c.name, TILE[c.slug] || c.cover, c.slug === current]), ['shop.html', 'All bales', 'sneakers-heap-red', false]]
-  .map(([href, name, img, on]) => `<li><a href="${href}"${on ? ' aria-current="page"' : ''}><span class="tiles__pic">${pic(img, { sizes: '(max-width: 760px) 23vw, 145px', alt: '' })}</span><b>${esc(name)}</b>${MEDIA[img].stock ? '<small>Representative</small>' : ''}</a></li>`).join('')}</ul>`;
+  .map(([href, name, img, on]) => `<li><a href="${href}"${on ? ' aria-current="page"' : ''}><span class="tiles__pic">${pic(img, { sizes: '(max-width: 760px) 23vw, 145px', alt: '' })}</span><b>${esc(name)}</b>${MEDIA[img].stock ? '<small>Example photo</small>' : ''}</a></li>`).join('')}</ul>`;
 

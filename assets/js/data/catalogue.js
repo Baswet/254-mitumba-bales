@@ -25,6 +25,8 @@
 // - views:      TikTok view count read on 23 Dec 2026. Used for "Most watched", never as sales.
 // - code:       internal reference only. Never shown to customers, sent in messages or searched.
 
+import { quantityOf } from '../lib/quantity.js';
+import { BALE_RATINGS } from './bale-ratings.js';
 import { withMarket } from './market.js';
 import { EDITS } from './edits.js';
 import { VIDEO_FILES } from './video-files.js';
@@ -257,8 +259,8 @@ const RECORDS = [
     weightKg: null,
     origin: null,
     sizes: null,
-    description: 'Premium children’s winter mix: approximately 300 pieces in one bale. Free delivery. Watch samples from a customer’s bale in Githurai.',
-    highlights: ['Premium', 'Approx. 300 pieces', 'Customer samples in the video', 'Free delivery'],
+    description: 'Premium children’s winter mix: approximately 300 pieces in one bale. Free delivery. Watch pieces from a customer’s bale in Githurai.',
+    highlights: ['Premium', 'Approx. 300 pieces', 'Customer pieces in the video', 'Free delivery'],
     advertisedDelivery: 'Free delivery',
     availability: 'confirm',
     images: ['kids-fleece-close', 'kids-fleece-rail', 'v-kids-fleece-green'],
@@ -278,8 +280,8 @@ const RECORDS = [
     weightKg: null,
     origin: null,
     sizes: null,
-    description: 'Premium mixed dresses, 50 pieces in one bale. Free delivery. Watch samples from a customer’s bale in Eldoret.',
-    highlights: ['Premium', '50 pieces', 'Customer samples in the video', 'Free delivery'],
+    description: 'Premium mixed dresses, 50 pieces in one bale. Free delivery. Watch pieces from a customer’s bale in Eldoret.',
+    highlights: ['Premium', '50 pieces', 'Customer pieces in the video', 'Free delivery'],
     advertisedDelivery: 'Free delivery',
     availability: 'confirm',
     images: ['dresses-print-pile', 'v-dress-floral', 'dresses-print-colour'],
@@ -723,8 +725,8 @@ const RECORDS = [
     weightKg: null,
     origin: null,
     sizes: null,
-    description: 'Super premium ladies’ tops: approximately 350 pieces in one bale. Free delivery. Watch samples from a customer’s bale in Kasarani.',
-    highlights: ['Super premium', 'Approx. 350 pieces', 'Customer samples in the video', 'Free delivery'],
+    description: 'Super premium ladies’ tops: approximately 350 pieces in one bale. Free delivery. Watch pieces from a customer’s bale in Kasarani.',
+    highlights: ['Super premium', 'Approx. 350 pieces', 'Customer pieces in the video', 'Free delivery'],
     advertisedDelivery: 'Free delivery',
     availability: 'confirm',
     images: ['ladies-tops-rail', 'v-ladies-top-red', 'ladies-stripes-rail'],
@@ -1350,7 +1352,7 @@ const RECORDS = [
 // A video counts only when its file is hosted here (data/video-files.js). `similar` = it shows a bale of the same kind.
 const byFile = Object.fromEntries(Object.entries(VIDEO_FILES).map(([id, f]) => [f.file, { id, ...f }]));
 const hosted = (v) => { const f = v && (VIDEO_FILES[v.id] || byFile[v.file] || (v.file && { id: v.file, sound: true })); return f ? { ...f, ...v } : null; };
-export const PRODUCTS = RECORDS.map((p) => ({ ...p, ...EDITS[p.id] })).map((p) => withMarket({ ...p, video: hosted(p.video) }));
+export const PRODUCTS = RECORDS.map((p) => ({ ...p, ...EDITS[p.id] })).map((p) => withMarket({ ...p, video: hosted(p.video) })).map((p) => ({ ...p, quantity: quantityOf(p), rating: p.rating ?? BALE_RATINGS[p.id] }));
 
 // Longer copy for the bale page and the filters is in details.js; bales still waiting for facts are listed in reports/ (local only).
 export const productById = (id) => PRODUCTS.find((p) => p.id === id);

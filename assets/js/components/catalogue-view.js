@@ -39,7 +39,7 @@ const forWhom = (p) => (p.category === 'home-lifestyle' ? '' : p.category === 'l
 
 // How many pieces are in the bale: [value, label, fewest, most]
 const PIECES = [['0-99', 'Under 100', 0, 99], ['100-199', '100 to 199', 100, 199], ['200', '200 or more', 200, Infinity]];
-const piecesIn = (p, v) => { const g = PIECES.find((x) => x[0] === v), n = p.piecesRange || (p.pieces == null ? null : [p.pieces, p.piecesTo || p.pieces]); return !!g && !!n && n[0] <= g[3] && n[1] >= g[2]; };
+const piecesIn = (p, v) => { const g = PIECES.find((x) => x[0] === v), q = p.quantity, lo = q.min ?? q.typical, hi = q.max ?? q.typical ?? lo; return !!g && lo != null && lo <= g[3] && hi >= g[2]; };
 const weightKey = (p) => (p.weightKg ? String(p.weightKg) : '__none');
 
 
