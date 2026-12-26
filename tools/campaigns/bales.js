@@ -40,7 +40,7 @@ function drawForm() {
       <label>Most<input name="q.max" type="number" min="1" step="1" value="${q.max ?? ''}"></label>
       <p class="w"><small>Customers see: <b data-q-say>${esc(quantityLabel({ quantity: q }, true))}</b>.${est('pieces') && !draft.quantity ? ' <span data-q-est>This is an estimate from Kenyan wholesale listings. Type the real figures to replace it.</span>' : ''} For one exact number, fill in only “Usual number”.</small></p>
     </fieldset>
-    <label>254 rating (our own score, out of 5)<input name="rating" type="number" min="1" max="5" step="0.1" value="${val('rating') ?? ''}"><small>Shown on every card. Customer reviews are counted separately.</small></label>
+    <label>254 rating (our own score, 3.0 to 4.8)<input name="rating" type="number" min="3" max="4.8" step="0.1" value="${val('rating') ?? ''}"><small>Shown on every card. Customer reviews are counted separately.</small></label>
     <label>Weight (kg)<input name="weightKg" type="number" min="1" step="1" value="${val('weightKg') ?? ''}">${hint('weightKg', m.weightKg)}</label>
     <label>Sizes or ages<input name="sizes" value="${esc(val('sizes') ?? '')}" maxlength="60">${hint('sizes', m.sizes)}</label>
     <label>Grade<input name="grade" value="${esc(val('grade') ?? '')}" maxlength="40"></label>

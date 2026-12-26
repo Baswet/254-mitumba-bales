@@ -91,7 +91,7 @@ export async function checkBale(id, ch) {
   if ('category' in ch && !categories.some((c) => c[0] === ch.category)) wrong.push('Choose a category.');
   if ('availability' in ch && !['confirm', 'in-stock', 'sold-out'].includes(ch.availability)) wrong.push('Choose the availability.');
   num('price', 500, 500000, 'The price'); num('weightKg', 1, 200, 'The weight');
-  if ('rating' in ch && !(typeof ch.rating === 'number' && ch.rating >= 1 && ch.rating <= 5 && Math.round(ch.rating * 10) === Number((ch.rating * 10).toFixed(6)))) wrong.push('The 254 rating must be from 1.0 to 5.0, with one decimal at most.');
+  if ('rating' in ch && !(typeof ch.rating === 'number' && ch.rating >= 3 && ch.rating <= 4.8 && Math.round(ch.rating * 10) === Number((ch.rating * 10).toFixed(6)))) wrong.push('The 254 rating must be from 3.0 to 4.8, with one decimal at most.');
   if ('quantity' in ch) {
     const q = ch.quantity || {}, n = (k, w) => { if (q[k] != null && !(Number.isInteger(q[k]) && q[k] >= 1 && q[k] <= 5000)) wrong.push(`${w} must be a whole number from 1 to 5,000.`); };
     if (!QUANTITY_STATUS.includes(q.status) || !UNITS[q.unit] || Object.keys(q).some((k) => !['typical', 'min', 'max', 'unit', 'status', 'either', 'over'].includes(k))) wrong.push('Choose how sure the number of items is, and what they are counted in.');
